@@ -1741,7 +1741,11 @@ fr:
     web_user_interface: Interface utilisateur web de BioPortal (incluant la visualisation
       d'ontologies, widgets et UI d'Annotateur)
   projects:
+    call_annotator: "Annoter"
     contacts: Contacts
+    create:
+      error: "Un problème est survenu lors de la création du projet"
+      success: "Projet créé avec succès"
     create_new_project: Créer un nouveau projet
     created: Créé
     creator: Utilisateur
@@ -1749,12 +1753,8 @@ fr:
     delete_admin_only: Supprimer (administrateur seulement)
     delete_confirm: Êtes-vous sûr ?
     description: Description
-    details: Détails
-    edit:
-      cancel: Annuler
-      editing_project: Édition du projet
-      title: Édition du projet %{name}
-      update_project: Mettre à jour le Projet
+    details: "Détails du Projet"
+    edit: "Éditer"
     edit_text: Éditer
     end_date: Date de fin
     error_delete_project: 'Échec de la suppression du projet : %{errors}'
@@ -1768,16 +1768,36 @@ fr:
       show_funded_only: "Afficher uniquement les projets financés"
     filters: "Filtres"
     form:
-      acronym: 'Acronyme : *'
+      acronym: "Acronyme"
       administrators: 'Administrateurs : *'
-      description: Description :*
+      contact: "Contact"
+      coordinator: "Coordinateur"
+      description: "Description"
+      end_date: "Date de Fin"
       errors_on_form: Erreurs dans le formulaire
       example: 'Exemple :'
+      funder: "Financeur"
+      funding_details: "Détails du Financement"
+      funding_program: "Programme de Financement"
+      grant_number: "Numéro de Subvention"
       home_page: 'Page d''accueil : *'
+      homepage: "Site Web du Projet"
+      institution: "Institution"
+      keywords: "Mots-clés"
       name: 'Nom : *'
+      ontologies: "Ontologies"
+      organization: "Organisation"
       select_administrators: Sélectionner les administrateurs
       select_ontologies: Sélectionner les ontologies utilisées
+      start_date: "Date de Début"
+      title: "Titre du Projet"
     funder: Financeur
+    funding_search:
+      datasets: "Jeu de données"
+      description: "Recherchez la source de financement de votre projet."
+      search_button: "Rechercher"
+      source: "Source de financement"
+      title: "Source de Financement"
     grant_number: Grant number
     home_page: Page d'accueil
     index:
@@ -1792,9 +1812,28 @@ fr:
     organization: Organisation
     persons_and_organizations: Personnes et organisations
     project_not_found: 'Projet non trouvé : %{id}'
+    project_search:
+      anr_title: "Recherche de Projet ANR"
+      api_error: "Erreur de connexion au service de recherche"
+      cordis_title: "Recherche de Projet CORDIS"
+      enter_valid_id: "Veuillez entrer un ID de projet valide"
+      enter_valid_term: "Veuillez entrer au moins 3 caractères"
+      id_placeholder: "Entrez l'ID du projet"
+      no_results: "Aucun résultat trouvé"
+      project_id: "ID du Projet"
+      results: "Résultats de recherche"
+      search_by_id: "Rechercher par ID"
+      search_by_term: "Terme de recherche"
+      term_placeholder: "Entrez des mots-clés"
     project_successfully_created: Projet créé
     project_successfully_deleted: Projet supprimé
     project_successfully_updated: Projet mis à jour
+    project_type_selection:
+      description: "Sélectionnez le type de projet que vous souhaitez créer."
+      funded: "Projet financé"
+      not_funded: "Projet non financé"
+      select_type: "Sélectionner le type de projet"
+      title: "Type de Projet"
     search_projects: Rechercher par nom, acronyme ou organisation
     self: Projets
     show:

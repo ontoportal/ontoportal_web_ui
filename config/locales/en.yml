@@ -1692,7 +1692,11 @@ en:
     web_user_interface: BioPortal Web User Interface (including ontology visualization,
       widgets, and Annotator UI)
   projects:
+    call_annotator: "Annotate"
     contacts: Contacts
+    create:
+      error: "There was a problem creating the project"
+      success: "Project created successfully"
     create_new_project: Create new project
     created: Created
     creator: User
@@ -1700,12 +1704,8 @@ en:
     delete_admin_only: Delete (admin only)
     delete_confirm: Are you sure?
     description: Description
-    details: Details
-    edit:
-      cancel: Cancel
-      editing_project: Editing project
-      title: Editing Project %{name}
-      update_project: Update Project
+    details: "Project Details"
+    edit: "Edit"
     edit_text: Edit
     end_date: End date
     error_delete_project: 'Project delete failed: %{errors}'
@@ -1719,16 +1719,36 @@ en:
       show_funded_only: "Show funded projects only"
     filters: "Filters"
     form:
-      acronym: 'Acronym: *'
+      acronym: "Acronym"
       administrators: 'Administrators: *'
-      description: Description:*
+      contact: "Contact"
+      coordinator: "Coordinator"
+      description: "Description"
+      end_date: "End Date"
       errors_on_form: Errors On Form
       example: 'Example:'
+      funder: "Funder"
+      funding_details: "Funding Details"
+      funding_program: "Funding Program"
+      grant_number: "Grant Number"
       home_page: 'Homepage: *'
+      homepage: "Project Website"
+      institution: "Institution"
+      keywords: "Keywords"
       name: 'Name: *'
+      ontologies: "Ontologies"
+      organization: "Organization"
       select_administrators: Select administrators
       select_ontologies: Select ontologies used
+      start_date: "Start Date"
+      title: "Project Title"
     funder: Funder
+    funding_search:
+      datasets: "Dataset"
+      description: "Search for your project's funding source."
+      search_button: "Search"
+      source: "Funding source"
+      title: "Funding Source"
     grant_number: Grant number
     home_page: Homepage
     index:
@@ -1743,9 +1763,28 @@ en:
     organization: Organization
     persons_and_organizations: Persons and organizations
     project_not_found: 'Project not found: %{id}'
+    project_search:
+      anr_title: "ANR Project Search"
+      api_error: "Error connecting to the search service"
+      cordis_title: "CORDIS Project Search"
+      enter_valid_id: "Please enter a valid project ID"
+      enter_valid_term: "Please enter at least 3 characters"
+      id_placeholder: "Enter project ID"
+      no_results: "No results found"
+      project_id: "Project ID"
+      results: "Search Results"
+      search_by_id: "Search by ID"
+      search_by_term: "Search term"
+      term_placeholder: "Enter keywords"
     project_successfully_created: Project successfully created
     project_successfully_deleted: Project successfully deleted
     project_successfully_updated: Project successfully updated
+    project_type_selection:
+      description: "Select the type of project you want to create."
+      funded: "Funded project"
+      not_funded: "Non-funded project"
+      select_type: "Select project type"
+      title: "Project Type"
     search_projects: Search by name, acronym or organization
     self: Projects
     show:
