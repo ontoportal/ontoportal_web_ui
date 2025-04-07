@@ -1774,8 +1774,8 @@ en:
       project_id: "Project ID"
       results: "Search Results"
       search_by_id: "Search by ID"
-      search_by_term: "Search term"
-      term_placeholder: "Enter keywords"
+      search_by_term: "Search by acronym"
+      term_placeholder: "Enter acronym"
     project_successfully_created: Project successfully created
     project_successfully_deleted: Project successfully deleted
     project_successfully_updated: Project successfully updated
