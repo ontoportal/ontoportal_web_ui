@@ -31,6 +31,7 @@ import project_type_selection_controller from '../controllers/project/project_ty
 import project_search_controller from '../controllers/project/project_search_controller'
 import funding_source_selection_controller from '../controllers/project/funding_source_selection_controller'
 import project_creation_controller from '../controllers/project/project_creation_controller'
+import project_summary_controller from "../controllers/project/project_summary_controller"
 
 application.register("rdf-highlighter", RDFHighlighter)
 application.register('turbo-modal', TurboModalController)
@@ -56,3 +57,4 @@ application.register('project-type-selection',project_type_selection_controller)
 application.register('project-search', project_search_controller)
 application.register("funding-source-selection", funding_source_selection_controller)
 application.register("project-creation", project_creation_controller)
+application.register("project-summary", project_summary_controller)

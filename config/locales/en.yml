@@ -1722,26 +1722,26 @@ en:
       acronym: "Acronym"
       administrators: 'Administrators: *'
       contact: "Contact"
-      coordinator: "Coordinator"
       description: "Description"
       end_date: "End Date"
       errors_on_form: Errors On Form
       example: 'Example:'
       funder: "Funder"
-      funding_details: "Funding Details"
-      funding_program: "Funding Program"
       grant_number: "Grant Number"
       home_page: 'Homepage: *'
-      homepage: "Project Website"
-      institution: "Institution"
+      homepage: "Homepage"
       keywords: "Keywords"
+      logo_url: "Logo URL"
       name: 'Name: *'
       ontologies: "Ontologies"
       organization: "Organization"
+      organization_tooltip: "This is the project’s organization coordinator."
       select_administrators: Select administrators
       select_ontologies: Select ontologies used
       start_date: "Start Date"
-      title: "Project Title"
+      summary_confirmation: "Please review your project details before submitting."
+      summary_title: "Project Summary"
+      title: "Title"
     funder: Funder
     funding_search:
       datasets: "Dataset"

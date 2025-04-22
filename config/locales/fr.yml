@@ -1784,12 +1784,16 @@ fr:
       homepage: "Site Web du Projet"
       institution: "Institution"
       keywords: "Mots-clés"
+      logo_url: "URL du logo"
       name: 'Nom : *'
       ontologies: "Ontologies"
       organization: "Organisation"
+      organization_tooltip: "C'est l'organisation coordinatrice du projet."
       select_administrators: Sélectionner les administrateurs
       select_ontologies: Sélectionner les ontologies utilisées
       start_date: "Date de Début"
+      summary_confirmation: "Veuillez vérifier les détails de votre projet avant de soumettre."
+      summary_title: "Résumé du Projet"
       title: "Titre du Projet"
     funder: Financeur
     funding_search:
@@ -1823,8 +1827,8 @@ fr:
       project_id: "ID du Projet"
       results: "Résultats de recherche"
       search_by_id: "Rechercher par ID"
-      search_by_term: "Terme de recherche"
-      term_placeholder: "Entrez des mots-clés"
+      search_by_term: "Rechercher par Mots-clés"
+      term_placeholder: "Entrez l'acronyme"
     project_successfully_created: Projet créé
     project_successfully_deleted: Projet supprimé
     project_successfully_updated: Projet mis à jour
