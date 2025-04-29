@@ -1723,11 +1723,13 @@ en:
       administrators: 'Administrators: *'
       contact: "Contact"
       description: "Description"
-      end_date: "End Date"
+      end_date: "End date"
+      error-submission-message: "Please fill all required fields before submitting"
       errors_on_form: Errors On Form
       example: 'Example:'
+      field_required: "%{field} is required"
       funder: "Funder"
-      grant_number: "Grant Number"
+      grant_number: "Grant number"
       home_page: 'Homepage: *'
       homepage: "Homepage"
       keywords: "Keywords"
@@ -1738,9 +1740,10 @@ en:
       organization_tooltip: "This is the project’s organization coordinator."
       select_administrators: Select administrators
       select_ontologies: Select ontologies used
-      start_date: "Start Date"
+      selection_required: "At least one %{field} must be selected"
+      start_date: "Start date"
       summary_confirmation: "Please review your project details before submitting."
-      summary_title: "Project Summary"
+      summary_title: "Project summary"
       title: "Title"
     funder: Funder
     funding_search:

@@ -1774,8 +1774,10 @@ fr:
       coordinator: "Coordinateur"
       description: "Description"
       end_date: "Date de Fin"
+      error-submission-message: "Veuillez remplir tous les champs obligatoires avant de soumettre"
       errors_on_form: Erreurs dans le formulaire
       example: 'Exemple :'
+      field_required: "%{field} est requis"
       funder: "Financeur"
       funding_details: "Détails du Financement"
       funding_program: "Programme de Financement"
@@ -1791,6 +1793,7 @@ fr:
       organization_tooltip: "C'est l'organisation coordinatrice du projet."
       select_administrators: Sélectionner les administrateurs
       select_ontologies: Sélectionner les ontologies utilisées
+      selection_required: "Au moins un %{field} doit être sélectionné"
       start_date: "Date de Début"
       summary_confirmation: "Veuillez vérifier les détails de votre projet avant de soumettre."
       summary_title: "Résumé du Projet"
