@@ -1705,7 +1705,11 @@ en:
     delete_confirm: Are you sure?
     description: Description
     details: "Project Details"
-    edit: "Edit"
+    edit:
+      title: Editing Project %{name}
+      editing_project: Editing project
+      cancel: Cancel
+      update_project: Update Project
     edit_text: Edit
     end_date: End date
     error_delete_project: 'Project delete failed: %{errors}'

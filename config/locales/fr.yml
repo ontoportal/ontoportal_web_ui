@@ -1754,7 +1754,11 @@ fr:
     delete_confirm: Êtes-vous sûr ?
     description: Description
     details: "Détails du Projet"
-    edit: "Éditer"
+    edit:
+      title: Édition du Projet %{name}
+      editing_project: Édition du projet
+      cancel: Annuler
+      update_project: Mettre à jour le Projet
     edit_text: Éditer
     end_date: Date de fin
     error_delete_project: 'Échec de la suppression du projet : %{errors}'
