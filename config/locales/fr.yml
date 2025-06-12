@@ -1757,6 +1757,13 @@ fr:
     error_delete_project: 'Échec de la suppression du projet : %{errors}'
     error_unique_acronym: Le projet avec l'acronyme %{acronym} existe déjà. Veuillez
       entrer un acronyme différent.
+    filter:
+      all_funders: "Tous les financeurs"
+      funder: "Financeur"
+      not_funded: "Non financés"
+      show_active_only: "Afficher uniquement les projets actifs"
+      show_funded_only: "Afficher uniquement les projets financés"
+    filters: "Filtres"
     form:
       acronym: 'Acronyme : *'
       administrators: 'Administrateurs : *'
@@ -1780,6 +1787,7 @@ fr:
     project_successfully_created: Projet créé
     project_successfully_deleted: Projet supprimé
     project_successfully_updated: Projet mis à jour
+    search_projects: Rechercher par nom, acronyme ou organisation
     self: Projets
     show:
       contacts: 'Contacts :'
@@ -1791,6 +1799,16 @@ fr:
         projet
       ontologies_used: Ontologies utilisées
       title: Projet %{name}
+    showing_projects_count:
+      one: "Affichage d'un projet"
+      other: "Affichage de %{count} projets"
+      zero: "Aucun projet trouvé"
+    sort:
+      acronym: "Trier par acronyme" 
+      end_date: "Trier par date de fin"
+      name: "Trier par nom"
+      ontologies: "Trier par nombre d'ontologies"
+      start_date: "Trier par date de début"
     title: Liste des projets
     view_projects_help: Voir l'aide des projets
   properties:

@@ -1708,6 +1708,13 @@ en:
     error_delete_project: 'Project delete failed: %{errors}'
     error_unique_acronym: Project with acronym %{acronym} already exists.  Please
       enter a unique acronym.
+    filter:
+      all_funders: "All funders"
+      funder: "Funder"
+      not_funded: "Not funded"
+      show_active_only: "Show active projects only"
+      show_funded_only: "Show funded projects only"
+    filters: "Filters"
     form:
       acronym: 'Acronym: *'
       administrators: 'Administrators: *'
@@ -1731,6 +1738,7 @@ en:
     project_successfully_created: Project successfully created
     project_successfully_deleted: Project successfully deleted
     project_successfully_updated: Project successfully updated
+    search_projects: Search by name, acronym or organization
     self: Projects
     show:
       contacts: 'Contacts:'
@@ -1741,6 +1749,16 @@ en:
       no_ontologies_associated: No ontologies are currently associated with this project
       ontologies_used: Ontologies Used
       title: Project %{name}
+    showing_projects_count:
+      one: "Showing 1 project"
+      other: "Showing %{count} projects"
+      zero: "No projects found"
+    sort:
+      acronym: "Sort by acronym" 
+      end_date: "Sort by end date"
+      name: "Sort by name"
+      ontologies: "Sort by number of ontologies"
+      start_date: "Sort by start date"
     title: Projects list
     view_projects_help: View projects help
   properties:
