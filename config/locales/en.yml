@@ -1730,7 +1730,7 @@ en:
       select_ontologies: Select ontologies used
     funder: Funder
     grant_number: Grant number
-    home_page: Home page
+    home_page: Homepage
     index:
       intro: Browse a selection of projects that use %{site} ontologies
     institutions: Institutions
@@ -1752,7 +1752,7 @@ en:
       contacts: 'Contacts:'
       description: 'Description:'
       edit_project: Edit Project
-      home_page: 'Home Page:'
+      home_page: "Homepage:"
       institution: 'Institution:'
       no_ontologies_associated: No ontologies are currently associated with this project
       ontologies_used: Ontologies Used
