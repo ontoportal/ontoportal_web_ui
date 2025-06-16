@@ -1745,15 +1745,18 @@ fr:
     create_new_project: Créer un nouveau projet
     created: Créé
     creator: Utilisateur
+    dates: Dates
     delete_admin_only: Supprimer (administrateur seulement)
     delete_confirm: Êtes-vous sûr ?
     description: Description
+    details: Détails
     edit:
       cancel: Annuler
       editing_project: Édition du projet
       title: Édition du projet %{name}
       update_project: Mettre à jour le Projet
     edit_text: Éditer
+    end_date: Date de fin
     error_delete_project: 'Échec de la suppression du projet : %{errors}'
     error_unique_acronym: Le projet avec l'acronyme %{acronym} existe déjà. Veuillez
       entrer un acronyme différent.
@@ -1774,15 +1777,20 @@ fr:
       name: 'Nom : *'
       select_administrators: Sélectionner les administrateurs
       select_ontologies: Sélectionner les ontologies utilisées
+    funder: Financeur
+    grant_number: Grant number
     home_page: Page d'accueil
     index:
       intro: Parcourez une sélection de projets utilisant les ontologies de %{site}
     institutions: Institutions
+    keywords: Mots-clés
     new:
       create_project: Créer le un nouveau Projet projet
       new_project: Nouveau projet
       title: Ajouter un projet
     ontologies: Ontologies
+    organization: Organisation
+    persons_and_organizations: Personnes et organisations
     project_not_found: 'Projet non trouvé : %{id}'
     project_successfully_created: Projet créé
     project_successfully_deleted: Projet supprimé
@@ -1809,6 +1817,7 @@ fr:
       name: "Trier par nom"
       ontologies: "Trier par nombre d'ontologies"
       start_date: "Trier par date de début"
+    start_date: Date de début
     title: Liste des projets
     view_projects_help: Voir l'aide des projets
   properties:
