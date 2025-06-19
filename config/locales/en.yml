@@ -1792,6 +1792,16 @@ en:
       not_funded: "Non-funded project"
       select_type: "Select project type"
       title: "Project Type"
+    search:
+      connection_failed: "Connection to API failed"
+      error_occurred: "An error occurred"
+      found_projects:
+        one: "Found 1 project"
+        other: "Found %{count} projects"
+      invalid_response_format: "Invalid response format from API"
+      missing_parameters: "Missing required parameters"
+      no_projects_found: "No projects found"
+      no_projects_found_criteria: "No projects found matching search criteria"
     search_projects: Search by name, acronym or organization
     self: Projects
     show:

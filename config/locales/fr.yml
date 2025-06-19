@@ -478,6 +478,7 @@ fr:
   concepts:
     cancel: Annuler
     close: Fermer
+    confirm: Confirmer
     date_sorted_list_error: Les classes ou concepts ne fournissent pas de dates de
       <strong>création</strong> (dc:created) ou de <strong>modification</strong> (cd:modified).
     details: Détails
@@ -1787,7 +1788,7 @@ fr:
       funding_program: "Programme de Financement"
       grant_number: "Numéro de Subvention"
       home_page: 'Page d''accueil : *'
-      homepage: "Site Web du Projet"
+      homepage: "Homepage"
       institution: "Institution"
       keywords: "Mots-clés"
       logo_url: "URL du logo"
@@ -1834,7 +1835,7 @@ fr:
       project_id: "ID du Projet"
       results: "Résultats de recherche"
       search_by_id: "Rechercher par ID"
-      search_by_term: "Rechercher par Mots-clés"
+      search_by_term: "Rechercher par acronyme"
       term_placeholder: "Entrez l'acronyme"
     project_successfully_created: Projet créé
     project_successfully_deleted: Projet supprimé
@@ -1845,6 +1846,16 @@ fr:
       not_funded: "Projet non financé"
       select_type: "Sélectionner le type de projet"
       title: "Type de Projet"
+    search:
+      connection_failed: "Échec de la connexion à l'API"
+      error_occurred: "Une erreur s'est produite"
+      found_projects:
+        one: "1 projet trouvé"
+        other: "%{count} projets trouvés"
+      invalid_response_format: "Format de réponse invalide de l'API"
+      missing_parameters: "Paramètres requis manquants"
+      no_projects_found: "Aucun projet trouvé"
+      no_projects_found_criteria: "Aucun projet trouvé correspondant aux critères de recherche"
     search_projects: Rechercher par nom, acronyme ou organisation
     self: Projets
     show:
