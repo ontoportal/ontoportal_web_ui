@@ -1825,7 +1825,7 @@ en:
       ontologies: "Sort by number of ontologies"
       start_date: "Sort by start date"
     start_date: Start date
-    title: Projects list
+    title: Projects
     view_projects_help: View projects help
   properties:
     definitions: Definitions

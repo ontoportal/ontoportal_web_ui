@@ -1880,7 +1880,7 @@ fr:
       ontologies: "Trier par nombre d'ontologies"
       start_date: "Trier par date de début"
     start_date: Date de début
-    title: Liste des projets
+    title: Projets
     view_projects_help: Voir l'aide des projets
   properties:
     definitions: Définitions
