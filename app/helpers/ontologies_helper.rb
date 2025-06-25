@@ -816,14 +816,16 @@ module OntologiesHelper
     render FieldContainerComponent.new do |f|
       f.label do
         concat t('ontologies.projects_using_ontology', acronym: ontology_acronym)
-        concat new_element_link(t('ontologies.create_new_project'), new_project_path)
+        concat new_element_link(t('ontologies.create_new_project'), edit_ontology_submission_path(ontology_acronym, @submission_latest&.submissionId, section: 'community') )
       end
 
       if projects.empty?
         empty_state_message(t('ontologies.no_projects_using_ontology', acronym: ontology_acronym))
       else
-        horizontal_list_container(projects) do |project|
-          render ChipButtonComponent.new(url: project_path(project.acronym), text: project.name, type: "clickable")
+        content_tag(:div, class: 'mt-3') do
+          horizontal_list_container(projects) do |project|
+            render ProjectChipComponent.new(project: project)
+          end
         end
       end
     end
