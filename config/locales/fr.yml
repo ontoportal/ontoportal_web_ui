@@ -1372,7 +1372,6 @@ fr:
     contact_support: Contacter le support
     contact_support_at: 'Si vous avez des questions ou des problèmes, veuillez envoyer
       un email à l''équipe de support de %{site} à :'
-    create_new_project: Créer un nouveau projet
     create_new_view: Créer une nouvelle vue
     create_new_view_submission: Créer une nouvelle soumission d'une vue
     created_by: 'Créé par :'
@@ -1648,6 +1647,7 @@ fr:
     view_license: Voir la licence
     views: Vues
     your_ontology: votre ontologie
+    add_new_project: Ajouter un nouveau projet
   ontologies_metadata_curator:
     alert_success_submissions: Les soumissions ont été mises à jour
     apply_the_change_for_all: Appliquer le changement pour tous
@@ -1857,6 +1857,7 @@ fr:
       no_projects_found: "Aucun projet trouvé"
       no_projects_found_criteria: "Aucun projet trouvé correspondant aux critères de recherche"
     search_projects: Rechercher par nom, acronyme ou organisation
+    selector_placeholder: Rechercher un projet ...
     self: Projets
     show:
       contacts: 'Contacts :'
@@ -2072,6 +2073,7 @@ fr:
     subjects_notice: "Les 'Subjets' doivent être sélectionnés dans l'ensemble d'ontologies suivant: %{ontologies}. Si vous souhaitez ajouter un autre mot-clé ou terme de vocabulaire, utilisez la propriété 'Mots-clés'."
     attributes:
       description: Description
+    projects: Projets
   submissions:
     vowl: "Visualiser l'ontologie (WebVOWL)"
     actions: Actions

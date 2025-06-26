@@ -1338,7 +1338,6 @@ en:
     contact_support: Contact support
     contact_support_at: 'If you have any questions or problems, please email the %{site}
       support team at:'
-    create_new_project: Create new project
     create_new_view: Create new view
     create_new_view_submission: Create new view submission
     created_by: 'Created by:'
@@ -1600,6 +1599,7 @@ en:
     view_license: View license
     views: Views
     your_ontology: your ontology
+    add_new_project: Add new project
   ontologies_metadata_curator:
     alert_success_submissions: Submissions were successfully updated
     apply_the_change_for_all: Apply the change for all
@@ -1803,6 +1803,7 @@ en:
       no_projects_found: "No projects found"
       no_projects_found_criteria: "No projects found matching search criteria"
     search_projects: Search by name, acronym or organization
+    selector_placeholder: Search a project ...
     self: Projects
     show:
       contacts: 'Contacts:'
@@ -2017,6 +2018,7 @@ en:
     status: 'Status'
     valid: 'Valid date'
     hasOntologyLanguage: 'Representation language'
+    projects: Projects
   submissions:
     vowl: "Visualise the ontology (WebVOWL)"
     actions: Actions
