@@ -946,7 +946,7 @@ module OntologiesHelper
   end
 
   def browse_taxonomy_tooltip(taxonomy_type)
-    return nil unless taxonomy_type.eql?("categories") || taxonomy_type.eql?("groups")
+    return nil unless ["categories", "groups", "projects"].include?(taxonomy_type)
 
     content_tag(:div, class: '') do
       content_tag(:span, t('ontologies.taxonomy_information_tooltip', taxonomy_type: taxonomy_type), class: 'me-1') +
