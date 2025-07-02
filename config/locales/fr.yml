@@ -1774,6 +1774,11 @@ fr:
     filters: "Filtres"
     form:
       acronym: "Acronyme"
+      acronym_validation:
+        capital_letters: "L'acronyme doit être entièrement en majuscules"
+        length: "L'acronyme ne doit pas dépasser seize caractères"
+        special_chars: "L'acronyme ne doit contenir que des lettres, des chiffres, des tirets et des traits de soulignement"
+        start_letter: "L'acronyme doit commencer par une lettre"
       administrators: 'Administrateurs : *'
       contact: "Contact"
       coordinator: "Coordinateur"

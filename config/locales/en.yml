@@ -1724,6 +1724,11 @@ en:
     filters: "Filters"
     form:
       acronym: "Acronym"
+      acronym_validation:
+        capital_letters: "The acronym must be all capital letters"
+        length: "The acronym must be sixteen characters or less"
+        special_chars: "The acronym must only contain letters, numbers, hyphens, and underscores"
+        start_letter: "The acronym must start with a letter"
       administrators: 'Administrators: *'
       contact: "Contact"
       description: "Description"
