@@ -1710,6 +1710,7 @@ en:
       editing_project: Editing project
       cancel: Cancel
       update_project: Update Project
+      not_authorized: You are not authorized to edit this project.
     edit_text: Edit
     end_date: End date
     error_delete_project: 'Project delete failed: %{errors}'

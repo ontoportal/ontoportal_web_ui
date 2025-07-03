@@ -1760,6 +1760,7 @@ fr:
       editing_project: Édition du projet
       cancel: Annuler
       update_project: Mettre à jour le Projet
+      not_authorized: Vous n'êtes pas autorisé à modifier ce projet.
     edit_text: Éditer
     end_date: Date de fin
     error_delete_project: 'Échec de la suppression du projet : %{errors}'
