@@ -1762,6 +1762,7 @@ en:
       search_button: "Search"
       source: "Funding source"
       title: "Funding Source"
+    grant_id: Grant ID
     grant_number: Grant number
     home_page: Homepage
     index:
@@ -1772,6 +1773,8 @@ en:
       create_project: Create project
       new_project: New project
       title: Add a project
+    not_funded: Non funded
+    not_funded_tooltip: This project is not funded
     ontologies: Ontologies
     organization: Organization
     persons_and_organizations: Persons and organizations
