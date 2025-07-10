@@ -1743,6 +1743,7 @@ fr:
       d'ontologies, widgets et UI d'Annotateur)
   projects:
     call_annotator: "Annoter"
+    contact: Contacts
     contacts: Contacts
     create:
       error: "Un problème est survenu lors de la création du projet"
@@ -1756,10 +1757,9 @@ fr:
     description: Description
     details: "Détails du projet"
     edit:
-      title: Édition du projet %{name}
-      editing_project: Édition du projet
+      title: Éditer le projet %{name}
+      editing_project: Éditer le projet
       cancel: Annuler
-      update_project: Mettre à jour le projet
       not_authorized: Vous n'êtes pas autorisé à modifier ce projet.
     edit_text: Éditer
     end_date: Date de fin
@@ -1784,7 +1784,7 @@ fr:
       contact: "Contact"
       coordinator: "Coordinateur"
       description: "Description"
-      end_date: "Date de Fin"
+      end_date: "Date de fin"
       error-submission-message: "Veuillez remplir tous les champs obligatoires avant de soumettre"
       errors_on_form: Erreurs dans le formulaire
       example: 'Exemple :'
@@ -1792,7 +1792,7 @@ fr:
       funder: "Financeur"
       funding_details: "Détails du financement"
       funding_program: "Programme de financement"
-      grant_number: "Numéro de Subvention"
+      grant_number: "Grant number"
       home_page: 'Page d''accueil : *'
       homepage: "Homepage"
       institution: "Institution"
@@ -1805,17 +1805,17 @@ fr:
       select_administrators: Sélectionner les administrateurs
       select_ontologies: Sélectionner les ontologies utilisées
       selection_required: "Au moins un %{field} doit être sélectionné"
-      start_date: "Date de Début"
+      start_date: "Date de début"
       summary_confirmation: "Veuillez vérifier les détails de votre projet avant de soumettre."
       summary_title: "Résumé du projet"
-      title: "Titre du Projet"
+      title: "Titre"
     funder: Financeur
     funding_search:
       datasets: "Jeu de données"
       description: "Recherchez la source de financement de votre projet."
       search_button: "Rechercher"
       source: "Source de financement"
-      title: "Source de Financement"
+      title: "Source de financement"
     grant_id: Grant ID
     grant_number: Grant number
     home_page: Page d'accueil
@@ -1834,9 +1834,9 @@ fr:
     persons_and_organizations: Personnes et organisations
     project_not_found: 'Projet non trouvé : %{id}'
     project_search:
-      anr_title: "Recherche de Projet ANR"
+      anr_title: "Recherche de projet ANR"
       api_error: "Erreur de connexion au service de recherche"
-      cordis_title: "Recherche de Projet CORDIS"
+      cordis_title: "Recherche de projet CORDIS"
       enter_valid_id: "Veuillez entrer un ID de projet valide"
       enter_valid_term: "Veuillez entrer au moins 3 caractères"
       id_placeholder: "Entrez l'ID du projet"
@@ -1854,7 +1854,7 @@ fr:
       funded: "Projet financé"
       not_funded: "Projet non financé"
       select_type: "Sélectionner le type de projet"
-      title: "Type de Projet"
+      title: "Type de projet"
     search:
       connection_failed: "Échec de la connexion à l'API"
       error_occurred: "Une erreur s'est produite"

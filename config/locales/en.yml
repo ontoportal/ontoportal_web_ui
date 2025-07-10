@@ -1693,6 +1693,7 @@ en:
       widgets, and Annotator UI)
   projects:
     call_annotator: "Annotate"
+    contact: Contacts
     contacts: Contacts
     create:
       error: "There was a problem creating the project"
@@ -1706,10 +1707,9 @@ en:
     description: Description
     details: "Project details"
     edit:
-      title: Editing project %{name}
-      editing_project: Editing project
+      title: Edit project %{name}
+      editing_project: Edit project
       cancel: Cancel
-      update_project: Update project
       not_authorized: You are not authorized to edit this project.
     edit_text: Edit
     end_date: End date
@@ -1788,7 +1788,7 @@ en:
       id_placeholder: "Enter project ID"
       no_results: "No results found"
       project_id: "Project ID"
-      results: "Search Results"
+      results: "Search results"
       search_by_id: "Search by ID"
       search_by_term: "Search by acronym"
       term_placeholder: "Enter acronym"
