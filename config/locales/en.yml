@@ -1777,6 +1777,7 @@ en:
     not_funded_tooltip: This project is not funded
     ontologies: Ontologies
     organization: Organization
+    page_description: "Browse, filter, and discover research projects that use or contribute to ontologies in %{portal}."
     persons_and_organizations: Persons and organizations
     project_not_found: 'Project not found: %{id}'
     project_search:
