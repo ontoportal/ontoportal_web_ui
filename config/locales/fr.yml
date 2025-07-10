@@ -1754,12 +1754,12 @@ fr:
     delete_admin_only: Supprimer (administrateur seulement)
     delete_confirm: Êtes-vous sûr ?
     description: Description
-    details: "Détails du Projet"
+    details: "Détails du projet"
     edit:
-      title: Édition du Projet %{name}
+      title: Édition du projet %{name}
       editing_project: Édition du projet
       cancel: Annuler
-      update_project: Mettre à jour le Projet
+      update_project: Mettre à jour le projet
       not_authorized: Vous n'êtes pas autorisé à modifier ce projet.
     edit_text: Éditer
     end_date: Date de fin
@@ -1790,8 +1790,8 @@ fr:
       example: 'Exemple :'
       field_required: "%{field} est requis"
       funder: "Financeur"
-      funding_details: "Détails du Financement"
-      funding_program: "Programme de Financement"
+      funding_details: "Détails du financement"
+      funding_program: "Programme de financement"
       grant_number: "Numéro de Subvention"
       home_page: 'Page d''accueil : *'
       homepage: "Homepage"
@@ -1807,7 +1807,7 @@ fr:
       selection_required: "Au moins un %{field} doit être sélectionné"
       start_date: "Date de Début"
       summary_confirmation: "Veuillez vérifier les détails de votre projet avant de soumettre."
-      summary_title: "Résumé du Projet"
+      summary_title: "Résumé du projet"
       title: "Titre du Projet"
     funder: Financeur
     funding_search:
@@ -1824,7 +1824,7 @@ fr:
     institutions: Institutions
     keywords: Mots-clés
     new:
-      create_project: Créer le un nouveau Projet projet
+      create_project: Créer le projet
       new_project: Nouveau projet
       title: Ajouter un projet
     not_funded: Non financé

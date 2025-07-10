@@ -1704,12 +1704,12 @@ en:
     delete_admin_only: Delete (admin only)
     delete_confirm: Are you sure?
     description: Description
-    details: "Project Details"
+    details: "Project details"
     edit:
-      title: Editing Project %{name}
+      title: Editing project %{name}
       editing_project: Editing project
       cancel: Cancel
-      update_project: Update Project
+      update_project: Update project
       not_authorized: You are not authorized to edit this project.
     edit_text: Edit
     end_date: End date
@@ -1749,7 +1749,7 @@ en:
       organization: "Organization"
       organization_tooltip: "This is the project’s organization coordinator."
       select_administrators: Select administrators
-      select_ontologies: Select ontologies used
+      select_ontologies: Select used ontologies 
       selection_required: "At least one %{field} must be selected"
       start_date: "Start date"
       summary_confirmation: "Please review your project details before submitting."
@@ -1770,7 +1770,7 @@ en:
     institutions: Institutions
     keywords: Keywords
     new:
-      create_project: Create project
+      create_project: Create troject
       new_project: New project
       title: Add a project
     not_funded: Non funded
@@ -1780,9 +1780,9 @@ en:
     persons_and_organizations: Persons and organizations
     project_not_found: 'Project not found: %{id}'
     project_search:
-      anr_title: "ANR Project Search"
+      anr_title: "ANR project Search"
       api_error: "Error connecting to the search service"
-      cordis_title: "CORDIS Project Search"
+      cordis_title: "CORDIS project Search"
       enter_valid_id: "Please enter a valid project ID"
       enter_valid_term: "Please enter at least 3 characters"
       id_placeholder: "Enter project ID"
@@ -1800,7 +1800,7 @@ en:
       funded: "Funded project"
       not_funded: "Non-funded project"
       select_type: "Select project type"
-      title: "Project Type"
+      title: "Project type"
     search:
       connection_failed: "Connection to API failed"
       error_occurred: "An error occurred"
@@ -1821,7 +1821,7 @@ en:
       home_page: "Homepage:"
       institution: 'Institution:'
       no_ontologies_associated: No ontologies are currently associated with this project
-      ontologies_used: Ontologies Used
+      ontologies_used: Used ontologies 
       title: Project %{name}
     showing_projects_count:
       one: "Showing 1 project"
