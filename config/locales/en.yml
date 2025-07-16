@@ -1732,6 +1732,7 @@ en:
         start_letter: "The acronym must start with a letter"
       administrators: 'Administrators: *'
       contact: "Contact"
+      date_range_error: "End date must be after start date"
       description: "Description"
       end_date: "End date"
       error-submission-message: "Please fill all required fields before submitting"

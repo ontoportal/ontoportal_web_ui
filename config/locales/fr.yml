@@ -1783,6 +1783,7 @@ fr:
       administrators: 'Administrateurs : *'
       contact: "Contact"
       coordinator: "Coordinateur"
+      date_range_error: "La date de fin doit être postérieure à la date de début"
       description: "Description"
       end_date: "Date de fin"
       error-submission-message: "Veuillez remplir tous les champs obligatoires avant de soumettre"
