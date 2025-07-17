@@ -1743,6 +1743,7 @@ en:
       grant_number: "Grant number"
       home_page: 'Homepage: *'
       homepage: "Homepage"
+      homepage_uri_error: "Homepage must be a valid URL (e.g., https://example.com)"
       keywords: "Keywords"
       logo_url: "Logo URL"
       name: 'Name: *'

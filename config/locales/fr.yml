@@ -1796,6 +1796,7 @@ fr:
       grant_number: "Grant number"
       home_page: 'Page d''accueil : *'
       homepage: "Homepage"
+      homepage_uri_error: "Homepage doit être une URL valide (ex: https://example.com)"
       institution: "Institution"
       keywords: "Mots-clés"
       logo_url: "URL du logo"
