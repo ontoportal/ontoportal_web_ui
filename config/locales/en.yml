@@ -1695,6 +1695,7 @@ en:
     call_annotator: "Annotate"
     contact: Contacts
     contacts: Contacts
+    copy_grant_number: Copy grant number
     create:
       error: "There was a problem creating the project"
       success: "Project created successfully"
@@ -1748,7 +1749,7 @@ en:
       logo_url: "Logo URL"
       name: 'Name: *'
       ontologies: "Ontologies"
-      organization: "Organization"
+      organization: "Coordinator"
       organization_tooltip: "This is the project’s organization coordinator."
       select_administrators: Select administrators
       select_ontologies: Select used ontologies 
@@ -1778,7 +1779,7 @@ en:
     not_funded: Non funded
     not_funded_tooltip: This project is not funded
     ontologies: Ontologies
-    organization: Organization
+    organization: Coordinator
     page_description: "Browse, filter, and discover research projects that use or contribute to ontologies in %{portal}."
     persons_and_organizations: Persons and organizations
     project_not_found: 'Project not found: %{id}'
@@ -1814,7 +1815,7 @@ en:
       missing_parameters: "Missing required parameters"
       no_projects_found: "No projects found"
       no_projects_found_criteria: "No projects found matching search criteria"
-    search_projects: Search by name, acronym or organization
+    search_projects: Search by name, acronym or coordinator
     selector_placeholder: Search a project ...
     self: Projects
     show:

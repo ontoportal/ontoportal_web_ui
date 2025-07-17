@@ -1745,6 +1745,7 @@ fr:
     call_annotator: "Annoter"
     contact: Contacts
     contacts: Contacts
+    copy_grant_number: Copier le grant number
     create:
       error: "Un problème est survenu lors de la création du projet"
       success: "Projet créé avec succès"
@@ -1802,7 +1803,7 @@ fr:
       logo_url: "URL du logo"
       name: 'Nom : *'
       ontologies: "Ontologies"
-      organization: "Organisation"
+      organization: "Coordinateur"
       organization_tooltip: "C'est l'organisation coordinatrice du projet."
       select_administrators: Sélectionner les administrateurs
       select_ontologies: Sélectionner les ontologies utilisées
@@ -1832,7 +1833,7 @@ fr:
     not_funded: Non financé
     not_funded_tooltip: Ce projet n'est pas financé
     ontologies: Ontologies
-    organization: Organisation
+    organization: Coordinateur
     page_description: "Parcourez, filtrez et découvrez des projets de recherche qui utilisent ou contribuent aux ontologies dans %{portal}."
     persons_and_organizations: Personnes et organisations
     project_not_found: 'Projet non trouvé : %{id}'
