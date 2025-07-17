@@ -1769,6 +1769,7 @@ fr:
       entrer un acronyme différent.
     filter:
       all_funders: "Tous les financeurs"
+      categories: "Catégories"
       funder: "Financeur"
       not_funded: "Non financés"
       show_active_only: "Afficher uniquement les projets actifs"
@@ -1834,7 +1835,7 @@ fr:
     not_funded_tooltip: Ce projet n'est pas financé
     ontologies: Ontologies
     organization: Coordinateur
-    page_description: "Parcourez, filtrez et découvrez des projets de recherche qui utilisent ou contribuent aux ontologies dans %{portal}."
+    page_description: "Parcourez, filtrez et découvrez des projets qui utilisent ou contribuent aux ontologies dans %{portal}."
     persons_and_organizations: Personnes et organisations
     project_not_found: 'Projet non trouvé : %{id}'
     project_search:
