@@ -2062,6 +2062,9 @@ en:
     save_button: Save
     submission: Submission
     submission_updated_successfully: Submission updated successfully
+    project_updates:
+      add_failed_with_projects: "Projects %{projects} require admin approval to add this ontology. Administrators have been notified."
+      remove_failed_with_projects: "Projects %{projects} require admin approval to remove this ontology. Administrators have been notified."
     submitted: Submitted
     toggle_dropdown: Toggle dropdown
     version: Version
