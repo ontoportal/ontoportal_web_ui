@@ -4,6 +4,7 @@ class ProjectsController < ApplicationController
 
   layout :determine_layout
 
+  before_action :check_projects_enabled
   before_action :redirect_to_login_unless_logged_in, only: [:new, :create, :edit, :update, :destroy]
   before_action :load_project_and_authorize_edition, only: [:edit, :update, :destroy]
 
@@ -128,6 +129,12 @@ class ProjectsController < ApplicationController
   def render_edit_with(values)
     Hash(values).slice(*FORM_ATTRIBUTES).each { |attribute, value| @project.send("#{attribute}=", value) }
     render :edit
+  end
+
+  def check_projects_enabled
+    return if helpers.projects_enabled? || current_user_admin?
+
+    redirect_to root_path, alert: t('projects.not_available')
   end
 
   def redirect_to_login_unless_logged_in

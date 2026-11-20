@@ -42,8 +42,10 @@ class UsersController < ApplicationController
     @admin_ontologies = @ontologies.select {|o| o.administeredBy.include? @user.id }
     @accessed_ontologies = @ontologies.select {|o| o.acl.include? @user.id }
 
-    projects = LinkedData::Client::Models::Project.all;
-    @user_projects = projects.select {|p| p.creator.include? @user.id }
+    if helpers.projects_enabled?
+      projects = LinkedData::Client::Models::Project.all
+      @user_projects = projects.select {|p| p.creator.include? @user.id }
+    end
   end
 
   # GET /users/new

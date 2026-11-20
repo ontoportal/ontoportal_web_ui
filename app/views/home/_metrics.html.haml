@@ -25,12 +25,13 @@
           %h4
             = format_number_abbreviated(@metrics[:properties_count])
           %p= t("home.properties")
-      .home-statistics-item
-        %hr/
-        %div
-          %h4
-            = format_number_abbreviated(@metrics[:projects_count])
-          %p= t("home.projects")
+      - if projects_enabled?
+        .home-statistics-item
+          %hr/
+          %div
+            %h4
+              = format_number_abbreviated(@metrics[:projects_count])
+            %p= t("home.projects")
       .home-statistics-item
         %hr/
         %div

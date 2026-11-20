@@ -22,4 +22,12 @@ class ProjectsControllerTest < ActionDispatch::IntegrationTest
     get new_project_path
     assert_redirected_to "/login?redirect=#{CGI.escape(new_project_path)}"
   end
+
+  test 'should hide the projects when the feature is disabled' do
+    Flipper.disable('Projects')
+    get projects_path
+    assert_redirected_to root_path
+  ensure
+    Flipper.enable('Projects')
+  end
 end

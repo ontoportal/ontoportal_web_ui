@@ -131,12 +131,13 @@
                     .account-page-submitted-ontology{data: {controller: 'tooltip'}, title: ont.name}
                       %a{href: "/ontologies/#{view.match(/\/([^\/]+)$/)[1]}"}= view.match(/\/([^\/]+)$/)[1]
 
-        .account-page-card
-          %h4.account-page-card-title= t('users.show.projects_created')
-          .account-page-small-cards-container
-            - if @user_projects.nil? || @user_projects.empty?
-              = t('users.show.no_project_created')
-            - else
-              - @user_projects.each do |project|
-                .account-page-submitted-ontology
-                  %a{href: "/projects/#{project.acronym}"}= project.name
+        - if projects_enabled?
+          .account-page-card
+            %h4.account-page-card-title= t('users.show.projects_created')
+            .account-page-small-cards-container
+              - if @user_projects.nil? || @user_projects.empty?
+                = t('users.show.no_project_created')
+              - else
+                - @user_projects.each do |project|
+                  .account-page-submitted-ontology
+                    %a{href: "/projects/#{project.acronym}"}= project.name

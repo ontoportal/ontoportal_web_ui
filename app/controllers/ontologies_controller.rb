@@ -341,7 +341,7 @@ class OntologiesController < ApplicationController
 
     @metrics = @ontology.explore.metrics rescue []
     #@reviews = @ontology.explore.reviews.sort {|a,b| b.created <=> a.created} || []
-    @projects = @ontology.explore.projects.sort { |a, b| a.name.downcase <=> b.name.downcase } || []
+    @projects = helpers.projects_enabled? ? (@ontology.explore.projects.sort { |a, b| a.name.downcase <=> b.name.downcase } || []) : []
     @analytics = LinkedData::Client::HTTP.get(@ontology.links['analytics'])
 
     # O'FAIRe (declarative) fairness score

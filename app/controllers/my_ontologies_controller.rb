@@ -104,8 +104,8 @@ class MyOntologiesController < ApplicationController
       [t("submissions.filter.sort_by_fair_score"), 'fair'],
       [t("submissions.filter.sort_by_popularity"), 'visits'],
       [t("submissions.filter.sort_by_notes"), 'notes'],
-      [t("submissions.filter.sort_by_projects"), 'projects'],
-    ]
+      ([t("submissions.filter.sort_by_projects"), 'projects'] if helpers.projects_enabled?)
+    ].compact
     languages = fetch_metadata_values("naturalLanguage")
     formality_level = fetch_metadata_values("hasFormalityLevel")
     is_of_type = fetch_metadata_values("isOfType")

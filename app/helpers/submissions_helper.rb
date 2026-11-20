@@ -293,7 +293,7 @@ module SubmissionsHelper
       output += ontology_acronym_input(update: true)
     end
 
-    if selected_attribute?('projects')
+    if selected_attribute?('projects') && projects_enabled?
       output += attribute_form_group_container('projects') do
         ontology_projects_input
       end

@@ -1784,6 +1784,7 @@ en:
     no_details: No details
     no_ontologies_associated: No ontologies associated with this project
     no_people_organizations: No people or organizations
+    not_available: "Projects are not available on this portal"
     not_funded: Non funded
     not_funded_tooltip: This project is not funded
     ontologies: Ontologies

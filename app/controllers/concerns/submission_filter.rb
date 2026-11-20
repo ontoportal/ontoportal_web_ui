@@ -356,8 +356,8 @@ module SubmissionFilter
       [t("submissions.filter.sort_by_fair_score"), 'fair'],
       [t("submissions.filter.sort_by_popularity"), 'visits'],
       [t("submissions.filter.sort_by_notes"), 'notes'],
-      [t("submissions.filter.sort_by_projects"), 'projects'],
-    ]
+      ([t("submissions.filter.sort_by_projects"), 'projects'] if helpers.projects_enabled?)
+    ].compact
 
     init_filters(params)
     # @missingStatus = [
@@ -371,16 +371,16 @@ module SubmissionFilter
     #   {'id' => 'DIFF', 'name' => 'DIFF', 'acronym' => 'DIFF'}
     # ]
 
-    projects = LinkedData::Client::Models::Project.all(display_links: false, display_context: false)
+    projects = helpers.projects_enabled? ? LinkedData::Client::Models::Project.all(display_links: false, display_context: false) : nil
     {
       categories: object_filter(categories, :categories),
       groups: object_filter(groups, :groups),
-      projects: object_filter(projects, :projects, "acronym"), 
+      projects: (object_filter(projects, :projects, 'acronym') if projects),
       naturalLanguage: object_filter(@languages, :naturalLanguage, "value"),
       hasFormalityLevel: object_filter(@formalityLevel, :hasFormalityLevel),
       isOfType: object_filter(@isOfType, :isOfType, "value"),
       # missingStatus: object_filter(@missingStatus, :missingStatus)
-    }
+    }.compact
   end
 
   def check_id(name_value, objects, name_key)
