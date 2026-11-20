@@ -1,3 +1,4 @@
+<% if web_link? %>
 <div class="chip_button_container_clickable">
   <a target="_blank" href="<%= url %>" style="color: var(--primary-color); text-decoration: none;">
     <span style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; color: var(--primary-color);">
@@ -10,3 +11,6 @@
     </span>
   </a>
 </div>
+<% else %>
+  <span><%= text %></span>
+<% end %>
