@@ -13,5 +13,4 @@
 //= require bioportal
 //= require admin/licenses
 //= require bp_admin
-//= require projects
 //= require Chart.min
