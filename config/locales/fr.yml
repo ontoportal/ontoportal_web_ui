@@ -1647,7 +1647,7 @@ fr:
     view_license: Voir la licence
     views: Vues
     your_ontology: votre ontologie
-    add_new_project: Ajouter un nouveau projet
+    add_new_project: "Ajouter un projet"
   ontologies_metadata_curator:
     alert_success_submissions: Les soumissions ont été mises à jour
     apply_the_change_for_all: Appliquer le changement pour tous
@@ -1767,6 +1767,7 @@ fr:
     error_delete_project: 'Échec de la suppression du projet : %{errors}'
     error_unique_acronym: Le projet avec l'acronyme %{acronym} existe déjà. Veuillez
       entrer un acronyme différent.
+    error_update_project: 'Échec de la mise à jour du projet : %{message}'
     filter:
       all_funders: "Tous les financeurs"
       categories: "Catégories"
@@ -1783,6 +1784,7 @@ fr:
         special_chars: "L'acronyme ne doit contenir que des lettres, des chiffres, des tirets et des traits de soulignement"
         start_letter: "L'acronyme doit commencer par une lettre"
       administrators: 'Administrateurs : *'
+      auto_filled: "Pré-rempli"
       contact: "Contact"
       coordinator: "Coordinateur"
       date_range_error: "La date de fin doit être postérieure à la date de début"
@@ -1831,6 +1833,11 @@ fr:
       create_project: Créer le projet
       new_project: Nouveau projet
       title: Ajouter un projet
+    no_dates: Aucune date
+    no_description: Aucune description
+    no_details: Aucun détail
+    no_ontologies_associated: Aucune ontologie associée à ce projet
+    no_people_organizations: Aucune personne ni organisation
     not_funded: Non financé
     not_funded_tooltip: Ce projet n'est pas financé
     ontologies: Ontologies
@@ -1845,11 +1852,14 @@ fr:
       enter_valid_id: "Veuillez entrer un ID de projet valide"
       enter_valid_term: "Veuillez entrer au moins 3 caractères"
       id_placeholder: "Entrez l'ID du projet"
+      invalid_id: "Veuillez saisir un identifiant de projet valide"
       no_results: "Aucun résultat trouvé"
       project_id: "ID du Projet"
+      request_failed: "La recherche a échoué"
       results: "Résultats de recherche"
       search_by_id: "Rechercher par ID"
       search_by_term: "Rechercher par acronyme"
+      short_term: "Veuillez saisir un terme de recherche d’au moins 3 caractères"
       term_placeholder: "Entrez l'acronyme"
     project_successfully_created: Projet créé
     project_successfully_deleted: Projet supprimé
@@ -1861,12 +1871,11 @@ fr:
       select_type: "Sélectionner le type de projet"
       title: "Type de projet"
     search:
-      connection_failed: "Échec de la connexion à l'API"
       error_occurred: "Une erreur s'est produite"
       found_projects:
         one: "1 projet trouvé"
         other: "%{count} projets trouvés"
-      invalid_response_format: "Format de réponse invalide de l'API"
+      invalid_request: "Recherche invalide : %{reason}"
       missing_parameters: "Paramètres requis manquants"
       no_projects_found: "Aucun projet trouvé"
       no_projects_found_criteria: "Aucun projet trouvé correspondant aux critères de recherche"

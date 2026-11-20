@@ -7,18 +7,9 @@
       .text-center
         %h2.mb-2= t('projects.edit.editing_project')
       %div
-  - unless @errors.nil?
-    .alert.alert-danger.mb-4
-      %strong= t('projects.form.errors_on_form')
-      %ul.mb-0.mt-2
-        - @errors = @errors[:error] if @errors[:error]
-        - @errors.each do |key, message|
-          <style>#project_#{key} { border: 1px solid #dc3545; }</style>
-          %li= message.values.join(',')
+  = render 'projects/errors'
               
   - @edit_mode = true
-  - @force_readonly = ['acronym', 'grant_number']
-  - @hide_fields = ['funder']
   
   .mb-4
     

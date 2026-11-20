@@ -1599,7 +1599,7 @@ en:
     view_license: View license
     views: Views
     your_ontology: your ontology
-    add_new_project: Add new project
+    add_new_project: "Add a project"
   ontologies_metadata_curator:
     alert_success_submissions: Submissions were successfully updated
     apply_the_change_for_all: Apply the change for all
@@ -1717,6 +1717,7 @@ en:
     error_delete_project: 'Project delete failed: %{errors}'
     error_unique_acronym: Project with acronym %{acronym} already exists.  Please
       enter a unique acronym.
+    error_update_project: 'Project update failed: %{message}'
     filter:
       all_funders: "All funders"
       categories: "Categories"
@@ -1733,6 +1734,7 @@ en:
         special_chars: "The acronym must only contain letters, numbers, hyphens, and underscores"
         start_letter: "The acronym must start with a letter"
       administrators: 'Administrators: *'
+      auto_filled: "Auto-filled"
       contact: "Contact"
       date_range_error: "End date must be after start date"
       description: "Description"
@@ -1777,6 +1779,11 @@ en:
       create_project: Create troject
       new_project: New project
       title: Add a project
+    no_dates: No dates
+    no_description: No description
+    no_details: No details
+    no_ontologies_associated: No ontologies associated with this project
+    no_people_organizations: No people or organizations
     not_funded: Non funded
     not_funded_tooltip: This project is not funded
     ontologies: Ontologies
@@ -1791,11 +1798,14 @@ en:
       enter_valid_id: "Please enter a valid project ID"
       enter_valid_term: "Please enter at least 3 characters"
       id_placeholder: "Enter project ID"
+      invalid_id: "Please enter a valid project ID"
       no_results: "No results found"
       project_id: "Project ID"
+      request_failed: "The search request failed"
       results: "Search results"
       search_by_id: "Search by ID"
       search_by_term: "Search by acronym"
+      short_term: "Please enter a search term with at least 3 characters"
       term_placeholder: "Enter acronym"
     project_successfully_created: Project successfully created
     project_successfully_deleted: Project successfully deleted
@@ -1807,12 +1817,11 @@ en:
       select_type: "Select project type"
       title: "Project type"
     search:
-      connection_failed: "Connection to API failed"
       error_occurred: "An error occurred"
       found_projects:
         one: "Found 1 project"
         other: "Found %{count} projects"
-      invalid_response_format: "Invalid response format from API"
+      invalid_request: "Invalid search: %{reason}"
       missing_parameters: "Missing required parameters"
       no_projects_found: "No projects found"
       no_projects_found_criteria: "No projects found matching search criteria"

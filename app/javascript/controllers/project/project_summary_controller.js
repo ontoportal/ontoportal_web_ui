@@ -9,20 +9,10 @@ export default class extends Controller {
     connect() {
         this.modal = new UseModal()
         this.boundHide = this.hide.bind(this)
-        this.boundShowSummaryManually = this.showSummaryManually.bind(this)
-        
-        this.modal.onClose(this.element, this.boundHide)
-        document.addEventListener('show-summary-modal', this.boundShowSummaryManually)
-        document.addEventListener('shown.bs.modal', this.handleModalShown.bind(this))
-        
-        this.setupModalObserver()
-    }
 
-    handleModalShown(event) {
-        if (event.target.id === 'submissionModal') {
-            this.populateSummary()
-            this.validateRequiredFields()
-        }
+        this.modal.onClose(this.element, this.boundHide)
+        // the modal is opened with jQuery (Bootstrap 4), its events don't reach native listeners
+        this.setupModalObserver()
     }
 
     setupModalObserver() {
@@ -43,26 +33,10 @@ export default class extends Controller {
 
     disconnect() {
         this.modal.onCloseRemoveEvent(this.element, this.boundHide)
-        document.removeEventListener('show-summary-modal', this.boundShowSummaryManually)
-        
+
         if (this.modalObserver) {
             this.modalObserver.disconnect()
         }
-    }
-
-    showSummaryManually() {
-        const modalElement = document.getElementById('submissionModal')
-        if (!modalElement) return
-        
-        const bsModal = new bootstrap.Modal(modalElement)
-        const onceShown = () => {
-            this.populateSummary()
-            this.validateRequiredFields()
-            modalElement.removeEventListener('shown.bs.modal', onceShown)
-        }
-        
-        modalElement.addEventListener('shown.bs.modal', onceShown)
-        bsModal.show()
     }
 
     cancel(event) {
@@ -162,16 +136,16 @@ export default class extends Controller {
     
     updateOntologiesList() {
         const ontologySelect = document.querySelector('[name="project[ontologyUsed][]"], #project_ontologies')
-        let ontologiesHtml = '<li class="text-muted">/</li>'
-        
-        if (ontologySelect?.selectedOptions?.length > 0) {
-            ontologiesHtml = Array.from(ontologySelect.selectedOptions)
-                .map(option => `<li>${option.textContent}</li>`)
-                .join('')
-        }
-        
         const ontologiesElement = document.querySelector('#summary-ontologies')
-        if (ontologiesElement) ontologiesElement.innerHTML = ontologiesHtml
+        if (!ontologiesElement) return
+
+        const names = Array.from(ontologySelect?.selectedOptions || []).map(option => option.textContent)
+        ontologiesElement.replaceChildren(...(names.length > 0 ? names : ['/']).map(name => {
+            const item = document.createElement('li')
+            item.textContent = name
+            if (names.length === 0) item.classList.add('text-muted')
+            return item
+        }))
     }
 
     validateRequiredFields() {
@@ -290,7 +264,7 @@ export default class extends Controller {
             el.classList.add('d-none')
         })
         
-        const highlightedElements = document.querySelectorAll('.text-danger')
+        const highlightedElements = document.querySelectorAll('[id^="summary-"].text-danger')
         highlightedElements.forEach(el => {
             el.classList.remove('text-danger')
         })
@@ -304,10 +278,8 @@ export default class extends Controller {
     validateUri(uri) {
         if (!uri || uri === '/') return true;
         
-        if (!uri.match(/^https:\/\//)) {
-            return false;
-        }
-        if (uri === 'https://' || uri.match(/^https:\/\/\s*$/)) {
+        // same rule as the API: web links only
+        if (!/^https?:\/\//i.test(uri)) {
             return false;
         }
 

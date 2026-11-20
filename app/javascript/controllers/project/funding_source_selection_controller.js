@@ -23,7 +23,6 @@ export default class extends Controller {
     this.setProjectType('not_funded')
     this.clearSourceField()
     this.hideSearchContainer()
-    this.clearStoredProjectData()
     this.clearFundingFormData()
     this.dispatchProjectTypeEvent('not_funded')
   }
@@ -36,7 +35,6 @@ export default class extends Controller {
   }
 
   setProjectType(type) {
-    localStorage.setItem('project_type', type)
     const projectTypeField = document.querySelector('[data-project-creation-target="projectTypeField"]')
     if (projectTypeField) {
       projectTypeField.value = type
@@ -62,10 +60,6 @@ export default class extends Controller {
     if (searchContainer) {
       searchContainer.classList.remove('d-none')
     }
-  }
-
-  clearStoredProjectData() {
-    localStorage.removeItem('selectedProjectData')
   }
 
   updateSearchApiValue(sourceValue) {

@@ -495,7 +495,7 @@
 }
 
 // Project Summary Modal
-#submissionModal[data-controller="project-summary"] {
+#submissionModal.project-summary-modal {
   .modal-dialog {
     max-width: 1400px;
     width: 70vw;

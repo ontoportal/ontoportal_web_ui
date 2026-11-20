@@ -1,0 +1,7 @@
+- if @errors.present?
+  .alert.alert-danger.mb-4
+    %strong= t('projects.form.errors_on_form')
+    %ul.mb-0.mt-2
+      - @errors.each_value do |messages|
+        - Array(messages.is_a?(Hash) ? messages.values : messages).each do |message|
+          %li= message

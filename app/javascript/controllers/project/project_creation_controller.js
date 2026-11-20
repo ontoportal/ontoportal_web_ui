@@ -2,52 +2,45 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = [
-    "projectData", "name", "acronym", "description", 
-    "startDate", "endDate", "organization", "contact", 
-    "homePage", "keywords", "grantNumber", "funder",
-    "isFunded", "fundingSource", "steps", "progressBar", "progressItem"
+    "name", "acronym", "description", "startDate", "endDate",
+    "homePage", "keywords", "grantNumber", "funder"
   ]
-  
+
   static values = {
-    currentStep: Number
+    autoFilledLabel: { type: String, default: 'Auto-filled' }
   }
-   
+
   connect() {
-    document.addEventListener('project-type-selected', this.handleProjectTypeSelection.bind(this))
-    document.addEventListener("project-selected", this.handleProjectSelection.bind(this))
-    document.addEventListener("skip-to-step", this.handleSkipToStep.bind(this))
-    
-    if (this.element) {
-      this.element.addEventListener("populate-project-form", this.populateProjectForm.bind(this))
-      this.element.addEventListener("show-summary-modal", this.showSubmissionSummary.bind(this))
-    }
-    
-    this.initializeForm()
+    // The funded project picked in the search step, kept for this page only
+    this.selectedProject = null
+    this.appliedProject = null
+
+    this.boundProjectTypeSelection = this.handleProjectTypeSelection.bind(this)
+    this.boundProjectSelection = this.handleProjectSelection.bind(this)
+    this.boundFundingSourceChange = this.handleFundingSourceChange.bind(this)
+    this.boundPopulateProjectForm = this.populateProjectForm.bind(this)
+    this.boundUpdateLogoPreview = this.updateLogoPreview.bind(this)
+
+    document.addEventListener('project-type-selected', this.boundProjectTypeSelection)
+    document.addEventListener("project-selected", this.boundProjectSelection)
+    document.addEventListener("funding-source-changed", this.boundFundingSourceChange)
+    document.addEventListener("progress-pages:page-shown", this.boundPopulateProjectForm)
+
     this.setupLogoPreview()
-    this.currentStepValue = parseInt(new URLSearchParams(window.location.search).get('step') || 1)
-    this.updateStepsVisibility()
-    this.updateProgressUI()
-    setTimeout(() => this.populateProjectForm(), 300)
+
+    // The funding source controller may have connected before this one and its event was missed
+    const fundingSourceSelect = document.querySelector('[data-funding-source-selection-target="sourceSelect"]')
+    if (fundingSourceSelect?.value === 'not_funded') this.hideFundingFields()
   }
   
   disconnect() {
-    document.removeEventListener('project-type-selected', this.handleProjectTypeSelection.bind(this))
-    document.removeEventListener("project-selected", this.handleProjectSelection.bind(this))
-    document.removeEventListener("skip-to-step", this.handleSkipToStep.bind(this))
-    
-    const logoInput = this.element.querySelector('input[name="project[logo]"]')
-    if (logoInput) logoInput.removeEventListener('input', this.updateLogoPreview.bind(this))
-    
-    if (this.element) {
-      this.element.removeEventListener("populate-project-form", this.populateProjectForm.bind(this))
-      this.element.removeEventListener("show-summary-modal", this.showSubmissionSummary.bind(this))
-    }
-  }
+    document.removeEventListener('project-type-selected', this.boundProjectTypeSelection)
+    document.removeEventListener("project-selected", this.boundProjectSelection)
+    document.removeEventListener("funding-source-changed", this.boundFundingSourceChange)
+    document.removeEventListener("progress-pages:page-shown", this.boundPopulateProjectForm)
 
-  initializeForm() {
-    if (this.hasIsFundedTarget) this.isFundedTarget.value = "false"
-    if (this.hasFundingSourceTarget) this.fundingSourceTarget.value = ""
-    if (this.hasProjectDataTarget) this.projectDataTarget.value = "{}"
+    const logoInput = this.element.querySelector('input[name="project[logo]"]')
+    if (logoInput) logoInput.removeEventListener('input', this.boundUpdateLogoPreview)
   }
 
   setupLogoPreview() {
@@ -58,62 +51,47 @@ export default class extends Controller {
     if (!logoInput) return
     
     logoInput.setAttribute('data-project-creation-target', 'logoInput')
-    logoInput.addEventListener('input', this.updateLogoPreview.bind(this))
+    logoInput.addEventListener('input', this.boundUpdateLogoPreview)
     if (logoInput.value) setTimeout(() => this.updateLogoPreview(), 100)
-  }
-  
-  showSubmissionSummary() {
-    const modal = document.getElementById("submissionModal")
-    if (modal) new bootstrap.Modal(modal).show()
-  }
-  
-  submitProjectForm() {
-    const form = this.element.closest('form')
-    if (form) {
-      const modal = bootstrap.Modal.getInstance(document.getElementById('submissionModal'))
-      if (modal) modal.hide()
-      form.requestSubmit()
-    }
   }
   
   handleProjectSelection(event) {
     if (!event.detail?.projectData) return
-    
-    const projectData = event.detail.projectData
-    localStorage.setItem('project_type', 'funded')
-    
+
+    this.selectedProject = event.detail.projectData
+
     const projectTypeField = document.querySelector('[data-project-creation-target="projectTypeField"]')
     if (projectTypeField) projectTypeField.value = 'funded'
-    
-    if (this.hasProjectDataTarget) this.projectDataTarget.value = JSON.stringify(projectData)
-    this.storeSelectedProject(projectData)
   }
-  
-  storeSelectedProject(projectData) {
-    if (!projectData) return
-    
-    const projectDataField = document.querySelector('input[name="project_data"]')
-    if (projectDataField) projectDataField.value = JSON.stringify(projectData)
-    localStorage.setItem('selectedProject', JSON.stringify(projectData))
+
+  handleFundingSourceChange() {
+    this.selectedProject = null
+    this.clearAutoFilledFields()
   }
-  
+
+  // Called when a page of the wizard is shown, fills the form only with a newly selected funded project
   populateProjectForm() {
-    if (!this.element.dataset.mode || this.element.dataset.mode === "edit") return
-    
-    const projectType = localStorage.getItem('project_type')
-    const storedData = localStorage.getItem('selectedProjectData')
-    
+    if (this.element.dataset.mode !== "create") return
+    if (!this.selectedProject || this.selectedProject === this.appliedProject) return
+
     this.clearFormFields()
     this.makeFieldsEditable()
-    
-    if (projectType === 'funded' && storedData) {
-      this.populateFundedProjectData(JSON.parse(storedData))
-    }
+    this.populateFundedProjectData(this.selectedProject)
+    this.appliedProject = this.selectedProject
+  }
+
+  // Only undo what was filled from a funded project, never what the user typed or the server rendered
+  clearAutoFilledFields() {
+    if (!this.appliedProject) return
+
+    this.clearFormFields()
+    this.makeFieldsEditable()
+    this.appliedProject = null
   }
 
   clearFormFields() {
     const fields = [
-      'name', 'acronym', 'description', 'contact', 'homePage', 'grantNumber'
+      'name', 'acronym', 'description', 'homePage', 'grantNumber'
     ]
     
     fields.forEach(field => {
@@ -124,6 +102,12 @@ export default class extends Controller {
     
     if (this.hasStartDateTarget) this.fillDateField(this.startDateTarget, "")
     if (this.hasEndDateTarget) this.fillDateField(this.endDateTarget, "")
+
+    // everything populateFundedProjectData can fill
+    this.populateKeywordsData({ keywords: [] })
+    this.populateOrganizationData({})
+    this.populateFunderData({ funder: { id: "", name: "" } })
+    this.setSourceField({ source: "" })
   }
 
   makeFieldsEditable() {
@@ -140,7 +124,6 @@ export default class extends Controller {
       name: 'name',
       acronym: 'acronym', 
       description: 'description',
-      contact: 'contact',
       homePage: 'homePage',
       grantNumber: 'grant_number'
     }
@@ -166,10 +149,10 @@ export default class extends Controller {
       const funderInput = this.funderTarget.querySelector('input[name="project_funder_display"]')
       const funderIdField = document.getElementById("project_funders_attributes_0_id")
       
-      if (funderIdField) funderIdField.value = projectData.funder.id 
+      if (funderIdField) funderIdField.value = projectData.funder['@id'] || projectData.funder.id || ""
       if (funderInput) {
-        funderInput.value = projectData.funder.name
-        funderInput.readOnly = true
+        funderInput.value = projectData.funder.name || ""
+        funderInput.readOnly = Boolean(projectData.funder.name)
       }
     }
   }
@@ -222,7 +205,7 @@ export default class extends Controller {
 
   setSourceField(projectData) {
     const sourceField = document.getElementById('project_source')
-    if (sourceField && projectData.source) sourceField.value = projectData.source
+    if (sourceField) sourceField.value = projectData.source || ""
   }
 
   makeReadOnlyFields() {
@@ -257,11 +240,11 @@ export default class extends Controller {
   }
 
   addAutoFilledBadge(container) {
-    const label = container.querySelector('label')
+    const label = container.querySelector('label, .text-input-label')
     if (label && !label.querySelector('.badge')) {
       const badge = document.createElement('span')
-      badge.className = 'badge bg-secondary ms-2 small'
-      badge.textContent = 'Auto-filled'
+      badge.className = 'badge badge-secondary ml-2'
+      badge.textContent = this.autoFilledLabelValue
       label.appendChild(badge)
     }
   }
@@ -279,7 +262,7 @@ export default class extends Controller {
     const container = targetElement.closest('.upload-ontology-input-field-container')
     if (container) {
       container.classList.remove('readonly-field')
-      const badge = container.querySelector('label .badge')
+      const badge = container.querySelector('label .badge, .text-input-label .badge')
       if (badge) badge.remove()
     }
   }
@@ -327,68 +310,12 @@ export default class extends Controller {
     }
   }
   
-  handleSkipToStep(event) {
-    if (!event.detail?.step) return
-    this.skipToStep(event.detail.step)
-  }
-  
-  skipToStep(stepNumber) {
-    this.currentStepValue = stepNumber
-    this.updateStepsVisibility()
-    this.updateProgressUI()
-    this.updateURL()
-    window.scrollTo({
-      top: this.element.offsetTop - 20,
-      behavior: 'smooth'
-    })
-  }
-  
-  updateStepsVisibility() {
-    if (this.hasStepsTarget) {
-      this.stepsTargets.forEach((step, index) => {
-        step.classList.toggle('d-none', index + 1 !== this.currentStepValue)
-      })
-    }
-  }
-  
-  updateProgressUI() {
-    if (this.hasProgressItemTarget) {
-      this.progressItemTargets.forEach((item, index) => {
-        const itemStep = index + 1
-        item.classList.toggle('active', itemStep === this.currentStepValue)
-        item.classList.toggle('completed', itemStep < this.currentStepValue)
-      })
-    }
-    
-    if (this.hasProgressBarTarget) {
-      const totalSteps = this.progressItemTargets?.length || 4
-      const percentComplete = ((this.currentStepValue - 1) / (totalSteps - 1)) * 100
-      this.progressBarTarget.style.width = `${percentComplete}%`
-    }
-  }
-  
-  updateURL() {
-    const url = new URL(window.location)
-    url.searchParams.set('step', this.currentStepValue)
-    history.pushState({}, '', url)
-  }
-  
-  nextStep() {
-    this.skipToStep(this.currentStepValue + 1)
-  }
-  
-  previousStep() {
-    if (this.currentStepValue === 3 && this.hasIsFundedTarget && this.isFundedTarget.value === "false") {
-      this.skipToStep(1)
-    } else {
-      this.skipToStep(this.currentStepValue - 1)
-    }
-  }
-
   handleProjectTypeSelection(event) {
     const { projectType } = event.detail
     
     if (projectType === 'not_funded') {
+      this.selectedProject = null
+      this.clearAutoFilledFields()
       this.hideFundingFields()
     } else {
       this.showFundingFields()

@@ -14,9 +14,6 @@ export default class extends Controller {
     }
     navigateNext(){
         this.navigateForm('next')
-        if (this.currentForm === 2) {
-            setTimeout(() => this.triggerFormPopulation(), 100)
-        }
     }
 
     navigateForm(direction) {
@@ -45,15 +42,7 @@ export default class extends Controller {
             }
 
         }
-
-    }
-
-    triggerFormPopulation() {
-        const projectCreationElement = document.querySelector('[data-controller="project-creation"]')
-        if (projectCreationElement) {
-            const populateEvent = new CustomEvent('populate-project-form')
-            projectCreationElement.dispatchEvent(populateEvent)
-        }
+        this.element.dispatchEvent(new CustomEvent('progress-pages:page-shown', { bubbles: true, detail: { page: targetForm } }))
     }
 
     updateProgressBar(targetForm) {

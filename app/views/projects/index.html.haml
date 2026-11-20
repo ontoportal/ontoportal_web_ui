@@ -14,6 +14,9 @@
           - btn.icon_left do
             = inline_svg_tag "json.svg"
 
+    %a#back_top_btn.btn.btn-primary.btn-floating.btn-lg
+      %i.fas.fa-arrow-up.text-white
+
     :javascript
       const btn = document.getElementById("back_top_btn");
       window.addEventListener("scroll", function() {
@@ -32,7 +35,7 @@
         });
       });
 
-    %div{data: { controller: "turbo-frame history browse-filters" , "turbo-frame-url-value": "/projects/projects_filter?page=1&#{request.original_url.split('?').last}", action: "change->browse-filters#dispatchFilterEvent changed->history#updateURL changed->turbo-frame#updateFrame"}}
+    %div{data: { controller: "turbo-frame history browse-filters" , "turbo-frame-url-value": "/projects/projects_filter?page=1&#{request.query_string}", action: "change->browse-filters#dispatchFilterEvent changed->history#updateURL changed->turbo-frame#updateFrame"}}
       .browse-sub-container
         .browse-first-row
           %div.pt-1
@@ -48,10 +51,10 @@
             %p.browse-filters-title= t("projects.filters")
             
             %div.browse-filter
-              = switch_input(id:'filter-active', name:'active_only', label: t("projects.filter.show_active_only"))
+              = switch_input(id:'filter-active', name:'active_only', checked: @active_only, label: t("projects.filter.show_active_only"))
               
             %div.browse-filter
-              = switch_input(id:'filter-funded', name:'funded_only', label: t("projects.filter.show_funded_only"))
+              = switch_input(id:'filter-funded', name:'funded_only', checked: @funded_only, label: t("projects.filter.show_funded_only"))
             
 
             - if @funder_options.present?
@@ -87,10 +90,6 @@
                   = options_for_select(@sorts_options, @sort_by)
           
           .browse-projects
-            = render TurboFrameComponent.new(id: "projects_list_view-page-1", src: "/projects/projects_filter?page=1&#{request.original_url.split('?').last}", data:{"turbo-frame-target":"frame", "turbo-frame-url-value": "/projects/projects_filter"}) do |list|
+            = render TurboFrameComponent.new(id: "projects_list_view-page-1", src: "/projects/projects_filter?page=1&#{request.query_string}", data:{"turbo-frame-target":"frame", "turbo-frame-url-value": "/projects/projects_filter"}) do |list|
               - list.loader do
                 = browser_counter_loader
-              
-              -# Initial content that will be replaced by turbo frame
-              = turbo_frame_tag "projects_list_view-page-1" do
-                = render partial: 'projects_list', locals: { projects: @projects }

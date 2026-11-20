@@ -1,14 +1,18 @@
 .funding-source-selection-container.d-flex.flex-column{"data-controller" => "funding-source-selection", "data-funding-source-selection-target" => "content"}
   .funding-sources-options
-    - funding_sources = Rails.configuration.respond_to?(:funding_sources) ? Rails.configuration.funding_sources : [        { id: "cordis", name: "European Union" },        { id: "ANR_FRANCE2030", name: "ANR (France 2030)" },        { id: "ANR_AAPG", name: "ANR (AAPG)" }      ]
+    - funding_sources = project_funding_sources
     - select_options = funding_sources.map { |src| [src[:name], src[:id]] }
     - select_options.push([t("projects.project_type_selection.not_funded"), "not_funded"])
+    -# keep the submitted choice when the form is rendered again after an error
+    - submitted_source = params.dig(:project, :project_type) == 'not_funded' ? 'not_funded' : params.dig(:project, :source).to_s
+    - selected_source = select_options.map(&:last).find { |id| id.casecmp?(submitted_source) } || select_options.first[1]
     .funding-source-select.my-4
-      = render Input::SelectComponent.new( id: "funding_source_select", name: "funding_source", value: select_options, selected: select_options.first[1], data: { action: "change->funding-source-selection#handleSourceSelect", "funding-source-selection-target": "sourceSelect", "project-creation-target": "fundingSourceSelect" })
+      = render Input::SelectComponent.new( id: "funding_source_select", name: "funding_source", value: select_options, selected: selected_source, data: { action: "change->funding-source-selection#handleSourceSelect", "funding-source-selection-target": "sourceSelect", "project-creation-target": "fundingSourceSelect" })
 
   .project-search-container.mt-3#project-search-section{"data-funding-source-selection-target" => "searchContainer",
     "data-controller" => "project-search",
-    "data-project-search-api-value" => funding_sources.first[:id],
+    "data-project-search-api-value" => funding_sources.first&.dig(:id),
+    "data-project-search-messages-value" => { invalidId: t("projects.project_search.invalid_id"), shortTerm: t("projects.project_search.short_term"), requestFailed: t("projects.project_search.request_failed") }.to_json,
     "data-funding-source-selection-target" => "searchComponent"
   }
     = render TabsContainerComponent.new do |c|
@@ -34,7 +38,7 @@
 
     .text-center.py-3.d-none{"data-project-search-target" => "loading"}
       .spinner-border.text-primary.spinner-border-sm{role: "status"}
-        %span.visually-hidden= t("common.loading")
+        %span.sr-only= t("components.loading")
 
     .error-container.d-none{"data-project-search-target" => "errorContainer"}
       = render Display::AlertComponent.new(message: "", type: "info", closable: true)
@@ -43,7 +47,7 @@
       .results-header.d-flex.justify-content-between.align-items-center.mb-2
         %small.text-muted
           = t("projects.project_search.results")
-          %span.ms-1{"data-project-search-target" => "resultsCount"}
+          %span.ml-1{"data-project-search-target" => "resultsCount"}
 
       .results-scrollable-container{style: "max-height: 300px; overflow-y: auto; border-radius: 0.25rem;"}
         .list-group.project-results{"data-project-search-target" => "resultsList"}
@@ -51,5 +55,5 @@
 
       .no-results.text-center.py-3.d-none{"data-project-search-target" => "noResults"}
         .text-muted.small
-          %i.bi.bi-search.d-block.mb-1
+          %i.fas.fa-search.d-block.mb-1
           = t("projects.project_search.no_results")

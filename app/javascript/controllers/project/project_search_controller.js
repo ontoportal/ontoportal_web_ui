@@ -7,7 +7,7 @@ export default class extends Controller {
   ]
   static values = {
     api: String,
-    datasetParam: String
+    messages: { type: Object, default: {} }
   }
   
   connect() {
@@ -41,7 +41,7 @@ export default class extends Controller {
     event.preventDefault()
     const projectId = this.projectIdInputTarget.value.trim()
     if (!projectId) {
-      this.showError("Please enter a valid project ID")
+      this.showError(this.message('invalidId', "Please enter a valid project ID"))
       return
     }
     this.performSearch(projectId, 'id')
@@ -50,26 +50,17 @@ export default class extends Controller {
   searchByTerm(event) {
     event.preventDefault()
     const searchTerm = this.searchTermInputTarget.value.trim()
-    if (!searchTerm || searchTerm.length < 2) {
-      this.showError("Please enter a valid search term with at least 3 characters")
+    if (!searchTerm || searchTerm.length < 3) {
+      this.showError(this.message('shortTerm', "Please enter a valid search term with at least 3 characters"))
       return
     }
     this.performSearch(searchTerm, 'acronym')
   }
 
-  getCurrentDataset() {
-    if (this.datasetParamValue) return this.datasetParamValue
-    const source = this.apiValue
-    const datasetInput = document.querySelector(`input[name="${source}_dataset"]:checked`)
-    return datasetInput ? datasetInput.value : ''
-  }
-  
   async performSearch(term, type) {
     this.resetSearch()
     this.showLoading()
-    let source = this.apiValue
-    const dataset = this.getCurrentDataset()
-    if (dataset) source = dataset
+    const source = this.apiValue
     const params = new URLSearchParams()
     params.append('source', source)
     params.append('term', term)
@@ -93,10 +84,10 @@ export default class extends Controller {
           this.showNoResults()
         }
       } else {
-        this.showError(data.message || "The search request failed")
+        this.showError(data.message || this.message('requestFailed', "The search request failed"))
       }
     } catch (error) {
-      this.showError(`Error: ${error.message}`)
+      this.showError(this.message('requestFailed', "The search request failed"))
     } finally {
       this.hideLoading()
     }
@@ -108,7 +99,7 @@ export default class extends Controller {
     const alertElement = this.errorContainerTarget.querySelector('.alert-container')
     if (alertElement) {
       const messageElement = alertElement.querySelector('.alert-message')
-      if (messageElement) messageElement.innerHTML = message
+      if (messageElement) messageElement.textContent = message
     }
     this.resultsTarget.classList.add("d-none")
     this.noResultsTarget.classList.add("d-none")
@@ -152,13 +143,13 @@ export default class extends Controller {
       <div class="d-flex justify-content-between align-items-start">
         <div class="flex-grow-1">
           <div class="d-flex align-items-center mb-1">
-            <h5 class="mb-0 me-2">${this.escapeHtml(acronym)}</h5>
-            <span class="badge bg-light text-dark project-id">${this.escapeHtml(grantNumber)}</span>
+            <h5 class="mb-0 mr-2">${this.escapeHtml(acronym)}</h5>
+            <span class="badge badge-light project-id">${this.escapeHtml(grantNumber)}</span>
           </div>
           <div class="project-title" title="${this.escapeHtml(fullName)}">${this.escapeHtml(name)}</div>
-          <div class="meta-info small d-flex flex-wrap gap-1">
-            ${project.coordinator ? `<span><i class="bi bi-person me-1"></i>${this.escapeHtml(project.coordinator)}</span>` : ''}
-            ${project.start_date ? `<span><i class="bi bi-calendar me-1"></i>${this.escapeHtml(this.formatDates(project.start_date, project.end_date))}</span>` : ''}
+          <div class="meta-info small d-flex flex-wrap">
+            ${project.organization?.name ? `<span class="mr-3"><i class="fas fa-building mr-1"></i>${this.escapeHtml(project.organization.name)}</span>` : ''}
+            ${project.start_date ? `<span><i class="far fa-calendar-alt mr-1"></i>${this.escapeHtml(this.formatDates(project.start_date, project.end_date))}</span>` : ''}
           </div>
         </div>
       </div>
@@ -181,16 +172,14 @@ export default class extends Controller {
     projectCard.classList.add('selected')
     const projectData = this.findProjectById(projectId)
     if (!projectData) return
-    const source = this.apiValue || this.datasetParamValue || ''
+    const source = this.apiValue || ''
     const projectWithSource = { ...projectData, source }
-    localStorage.setItem('project_type', 'funded')
-    
+
     const projectTypeField = document.querySelector('[data-project-creation-target="projectTypeField"]')
     if (projectTypeField) {
       projectTypeField.value = 'funded'
     }
-    
-    localStorage.setItem('selectedProjectData', JSON.stringify(projectWithSource))
+
     document.dispatchEvent(new CustomEvent('project-selected', {
       bubbles: true,
       detail: { projectData: projectWithSource }
@@ -205,38 +194,6 @@ export default class extends Controller {
       (project.acronym && project.acronym === id) ||
       (project.grant_number && project.grant_number === id)
     ))
-  }
-  
-  filterResults(event) {
-    const filterText = event.target.value.toLowerCase()
-    const cards = this.resultsListTarget.querySelectorAll('.single-project-card')
-    let visibleCount = 0
-    cards.forEach(card => {
-      const title = card.querySelector('.project-title')?.textContent.toLowerCase() || ''
-      const desc = card.querySelector('.project-description')?.textContent.toLowerCase() || ''
-      const id = card.querySelector('.project-id')?.textContent.toLowerCase() || ''
-      if (title.includes(filterText) || desc.includes(filterText) || id.includes(filterText)) {
-        card.style.display = ''
-        visibleCount++
-      } else {
-        card.style.display = 'none'
-      }
-    })
-    this.resultsCountTarget.textContent = `(${visibleCount})`
-    if (visibleCount === 0) {
-      this.noResultsTarget.classList.remove('d-none')
-    } else {
-      this.noResultsTarget.classList.add('d-none')
-    }
-  }
-  
-  clearFilter(event) {
-    const filterInput = event.target.closest('.input-group').querySelector('input')
-    filterInput.value = ''
-    const cards = this.resultsListTarget.querySelectorAll('.single-project-card')
-    cards.forEach(card => card.style.display = '')
-    this.resultsCountTarget.textContent = `(${cards.length})`
-    this.noResultsTarget.classList.add('d-none')
   }
   
   showLoading() {
@@ -286,6 +243,10 @@ export default class extends Controller {
     }
   }
   
+  message(key, fallback) {
+    return this.messagesValue[key] || fallback
+  }
+
   escapeHtml(unsafe) {
     if (!unsafe) return ''
     return String(unsafe)

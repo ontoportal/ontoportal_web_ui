@@ -3,7 +3,7 @@
 
 - if !@edit_mode
   = form_with(**form_options) do
-    .project-form-card.mb-4{"data-controller" => "project-creation","data-mode" => "create"}
+    .project-form-card.mb-4{"data-controller" => "project-creation","data-mode" => "create", "data-project-creation-auto-filled-label-value" => t("projects.form.auto_filled")}
       .card-body
         = render partial: 'projects/form_fields'
 - else 

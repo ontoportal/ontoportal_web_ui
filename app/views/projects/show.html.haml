@@ -84,18 +84,17 @@
               - l.row do
                 = render FieldContainerComponent.new(label: t('projects.funder')) do
                   = funder_chip_component(@project.funder)
-              - unless @project.contact.present? || @project.organization.present? || @project.funder.present?
-                - l.row do
-                  %em.text-muted= t('projects.no_people_organizations')
+            - unless @project.contact.present? || @project.organization.present? || @project.funder.present?
+              - l.row do
+                %em.text-muted= t('projects.no_people_organizations')
 
         = dropdown_component(id: 'dates', title: t('projects.dates'), is_open: true) do
           = render Layout::ListComponent.new do |l|
-            - if @dates_properties.is_a?(Hash)
+            - if @dates_properties.any?
               - @dates_properties.each do |key, v|
                 - l.row do
                   = render FieldContainerComponent.new(label: t("projects.#{key}")) do
                     = render DateTimeFieldComponent.new(value: v)
             - else
               - l.row do
-                = render FieldContainerComponent.new(label: t('projects.date')) do
-                  = render DateTimeFieldComponent.new(value: @dates_properties)
+                %em.text-muted= t('projects.no_dates')
