@@ -43,173 +43,35 @@ module OntologyUpdater
   def handle_project_updates(new_project_acronyms)
     return { success: [], warning: [] } unless @ontology
 
-    old_project_uris = load_ontology_projects(@ontology)
-    new_project_acronyms = (new_project_acronyms || []).reject(&:blank?)
-    
-    ontology_uri = @ontology.id.to_s
-    normalized_ontology_uri = normalize_uri(ontology_uri)
+    new_acronyms = Array(new_project_acronyms).reject(&:blank?).map { |p| p.to_s.split('/').last }
+    old_acronyms = load_ontology_projects(@ontology).map { |uri| uri.split('/').last }
 
-    invalid_projects = []
-    new_project_acronyms.each do |project_acronym|
-      next if project_acronym.blank?
-      begin
-        projects = LinkedData::Client::Models::Project.find_by_acronym(project_acronym)
-        if projects.nil? || projects.empty?
-          invalid_projects << project_acronym
-        end
-      rescue
-        invalid_projects << project_acronym
-      end
-    end
+    warnings = (new_acronyms - old_acronyms).filter_map { |acronym| update_ontology_project(acronym, :add) }
+    warnings += (old_acronyms - new_acronyms).filter_map { |acronym| update_ontology_project(acronym, :remove) }
 
-    if invalid_projects.any?
-      return {
-        success: [],
-        warning: ["Invalid project(s): #{invalid_projects.join(', ')}. Please ensure all projects exist before saving."]
-      }
-    end
-
-    successful_additions = []
-    failed_additions = []
-    successful_removals = []
-    failed_removals = []
-
-    # Add new projects
-    new_project_acronyms.each do |project_acronym|
-      next if project_acronym.blank?
-      begin
-        projects = LinkedData::Client::Models::Project.find_by_acronym(project_acronym)
-        next if projects.nil? || projects.empty?
-        
-        project = projects.first
-        project.ontologyUsed ||= []
-        project_ontology_uris = project.ontologyUsed.map { |uri| normalize_uri(uri) }
-        
-        unless project_ontology_uris.include?(normalized_ontology_uri)
-          project.ontologyUsed << ontology_uri
-          normalize_project_references(project)
-          
-          result = project.update(values: { ontologyUsed: project.ontologyUsed })
-          if result && !result.is_a?(FalseClass) && !(result.respond_to?(:errors) && result.errors&.any?)
-            successful_additions << project
-          else
-            failed_additions << project
-          end
-        else
-          successful_additions << project
-        end
-      rescue => e
-        failed_project = projects&.first || OpenStruct.new(acronym: project_acronym)
-        failed_additions << failed_project
-        project = failed_project
-        admin_emails = []
-        creator_email = nil
-        if project.respond_to?(:admin) && project.admin
-          admin_emails = Array(project.admin).map do |admin_id|
-            user = LinkedData::Client::Models::User.find(admin_id).first rescue nil
-            user&.email
-          end.compact
-        end
-        if project.respond_to?(:creator) && project.creator
-          creator_id = Array(project.creator).first
-          user = LinkedData::Client::Models::User.find(creator_id).first rescue nil
-          creator_email = user&.email
-        end
-        recipients = (admin_emails + [creator_email]).compact.uniq
-
-        OntologyProjectRequestMailer.project_access_request(
-          project: project,
-          ontology: @ontology,
-          user: (defined?(current_user) ? current_user : nil),
-          action: 'add',
-          recipients: recipients
-        ).deliver_later if recipients.any?
-      end
-    end
-
-    # Remove old projects
-    old_project_uris = Array(old_project_uris).compact.reject(&:blank?).select { |uri| uri.is_a?(String) && uri.include?('/') }
-    old_project_acronyms = old_project_uris.map { |uri| uri.split('/').last }.compact
-    removed_project_acronyms = old_project_acronyms - new_project_acronyms
-
-    removed_project_acronyms.each do |project_acronym|
-      next if project_acronym.blank?
-      begin
-        projects = LinkedData::Client::Models::Project.find_by_acronym(project_acronym)
-        next if projects.nil? || projects.empty?
-        
-        project = projects.first
-        project.ontologyUsed ||= []
-        
-        if project.ontologyUsed.any? { |uri| normalize_uri(uri) == normalized_ontology_uri }
-          project.ontologyUsed = project.ontologyUsed.reject { |uri| normalize_uri(uri) == normalized_ontology_uri }
-          normalize_project_references(project)
-          
-          result = project.update(values: { ontologyUsed: project.ontologyUsed })
-          if result && !result.is_a?(FalseClass) && !(result.respond_to?(:errors) && result.errors&.any?)
-            successful_removals << project
-          else
-            failed_removals << project
-          end
-        else
-          successful_removals << project
-        end
-      rescue => e
-        failed_project = projects&.first || OpenStruct.new(acronym: project_acronym)
-        failed_removals << failed_project
-        project = failed_project
-        admin_emails = []
-        creator_email = nil
-        if project.respond_to?(:admin) && project.admin
-          admin_emails = Array(project.admin).map do |admin_id|
-            user = LinkedData::Client::Models::User.find(admin_id).first rescue nil
-            user&.email
-          end.compact
-        end
-        if project.respond_to?(:creator) && project.creator
-          creator_id = Array(project.creator).first
-          user = LinkedData::Client::Models::User.find(creator_id).first rescue nil
-          creator_email = user&.email
-        end
-        recipients = (admin_emails + [creator_email]).compact.uniq
-
-        OntologyProjectRequestMailer.project_access_request(
-          project: project,
-          ontology: @ontology,
-          user: (defined?(current_user) ? current_user : nil),
-          action: 'remove',
-          recipients: recipients
-        ).deliver_later if recipients.any?
-
-      end
-    end
-
-    build_project_update_messages(successful_additions, failed_additions, successful_removals, failed_removals)
+    { success: [], warning: warnings }
   end
 
-  def build_project_update_messages(successful_additions, failed_additions, successful_removals, failed_removals)
-    messages = { success: [], warning: [] }
+  # The API lets the ontology administrators add or remove their ontology in any project, returns a warning if it failed
+  def update_ontology_project(project_acronym, action)
+    path = "/ontologies/#{@ontology.acronym}/projects/#{CGI.escape(project_acronym)}"
+    response = action == :add ? LinkedData::Client::HTTP.put(path, {}) : LinkedData::Client::HTTP.delete(path)
+    return nil unless response_error?(response)
 
-    if failed_additions.any?
-      project_names = failed_additions.map { |p| p.acronym }.join(', ')
-      messages[:warning] << I18n.t('submissions.project_updates.add_failed_with_projects', projects: project_names)
-    end
-
-    if failed_removals.any?
-      project_names = failed_removals.map { |p| p.acronym }.join(', ')
-      messages[:warning] << I18n.t('project_updates.remove_failed_with_projects', projects: project_names)
-    end
-
-    messages
+    reason = error_messages(response_errors(response)).join(', ')
+    t("submissions.project_updates.#{action}_failed", project: project_acronym, reason: reason)
+  rescue StandardError => e
+    t("submissions.project_updates.#{action}_failed", project: project_acronym, reason: e.message)
   end
 
-  def normalize_uri(uri)
-    uri.to_s.chomp('/').split('#').first.split('?').first
-  end
-
-  def normalize_project_references(project)
-    project.organization = project.organization&.id if project.organization.respond_to?(:id)
-    project.funder = project.funder&.id if project.funder.respond_to?(:id)
+  # API errors come as nested hashes or structs depending on the client call, keep only the messages
+  def error_messages(errors)
+    case errors
+    when Hash then errors.values.flat_map { |e| error_messages(e) }
+    when OpenStruct then error_messages(errors.to_h)
+    when Array then errors.flat_map { |e| error_messages(e) }
+    else [errors.to_s]
+    end
   end
 
   def load_ontology_projects(ontology)
