@@ -6,10 +6,6 @@ export default class extends Controller {
     "homePage", "keywords", "grantNumber", "funder"
   ]
 
-  static values = {
-    autoFilledLabel: { type: String, default: 'Auto-filled' }
-  }
-
   connect() {
     // The funded project picked in the search step, kept for this page only
     this.selectedProject = null
@@ -233,20 +229,7 @@ export default class extends Controller {
     input.classList.add('bg-light')
     
     const container = targetElement.closest('.upload-ontology-input-field-container')
-    if (container) {
-      container.classList.add('readonly-field')
-      this.addAutoFilledBadge(container)
-    }
-  }
-
-  addAutoFilledBadge(container) {
-    const label = container.querySelector('label, .text-input-label')
-    if (label && !label.querySelector('.badge')) {
-      const badge = document.createElement('span')
-      badge.className = 'badge badge-secondary ml-2'
-      badge.textContent = this.autoFilledLabelValue
-      label.appendChild(badge)
-    }
+    if (container) container.classList.add('readonly-field')
   }
   
   makeFieldEditable(targetElement) {
@@ -260,11 +243,7 @@ export default class extends Controller {
     input.classList.remove('bg-light')
     
     const container = targetElement.closest('.upload-ontology-input-field-container')
-    if (container) {
-      container.classList.remove('readonly-field')
-      const badge = container.querySelector('label .badge, .text-input-label .badge')
-      if (badge) badge.remove()
-    }
+    if (container) container.classList.remove('readonly-field')
   }
   
   fillField(targetElement, value) {

@@ -1734,7 +1734,6 @@ en:
         special_chars: "The acronym must only contain letters, numbers, hyphens, and underscores"
         start_letter: "The acronym must start with a letter"
       administrators: 'Administrators: *'
-      auto_filled: "Auto-filled"
       contact: "Contact"
       date_range_error: "End date must be after start date"
       description: "Description"

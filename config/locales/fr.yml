@@ -1784,7 +1784,6 @@ fr:
         special_chars: "L'acronyme ne doit contenir que des lettres, des chiffres, des tirets et des traits de soulignement"
         start_letter: "L'acronyme doit commencer par une lettre"
       administrators: 'Administrateurs : *'
-      auto_filled: "Pré-rempli"
       contact: "Contact"
       coordinator: "Coordinateur"
       date_range_error: "La date de fin doit être postérieure à la date de début"
