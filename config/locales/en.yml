@@ -1729,10 +1729,6 @@ en:
     form:
       acronym: "Acronym"
       acronym_validation:
-        capital_letters: "The acronym must be all capital letters"
-        length: "The acronym must be sixteen characters or less"
-        special_chars: "The acronym must only contain letters, numbers, hyphens, and underscores"
-        start_letter: "The acronym must start with a letter"
       administrators: 'Administrators: *'
       contact: "Contact"
       date_range_error: "End date must be after start date"
@@ -1746,7 +1742,6 @@ en:
       grant_number: "Grant number"
       home_page: 'Homepage: *'
       homepage: "Homepage"
-      homepage_uri_error: "Homepage must be a valid URL (e.g., https://example.com)"
       keywords: "Keywords"
       logo_url: "Logo URL"
       name: 'Name: *'

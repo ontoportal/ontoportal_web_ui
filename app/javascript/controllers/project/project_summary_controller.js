@@ -3,7 +3,7 @@ import { UseModal } from "../../mixins/useModal"
 
 export default class extends Controller {
     static values = {
-        targetModal: { type: String, default: '#submissionModal' }
+        targetModal: { type: String, default: '#projectSummaryModal' }
     }
 
     connect() {
@@ -16,7 +16,7 @@ export default class extends Controller {
     }
 
     setupModalObserver() {
-        const modalElement = document.getElementById('submissionModal')
+        const modalElement = document.querySelector(this.targetModalValue)
         if (!modalElement) return
         
         this.modalObserver = new MutationObserver(() => {
@@ -148,92 +148,53 @@ export default class extends Controller {
         }))
     }
 
+    // Quick checks before submitting; the API validates the values (acronym, homepage, dates) and its errors are shown on the form
     validateRequiredFields() {
-    const requiredFields = [
-        { name: 'project[name]', display: 'Project Title', summaryId: 'title', errorId: 'title-error' },
-        { name: 'project[acronym]', display: 'Project Acronym', summaryId: 'acronym', errorId: 'acronym-error' },
-        { name: 'project[description]', display: 'Project Description', summaryId: 'description', errorId: 'description-error' },
-        { name: 'project[homePage]', display: 'Homepage', summaryId: 'homepage', errorId: 'homepage-error' }
-    ]
-    
-    const ontologySelect = document.querySelector('[name="project[ontologyUsed][]"], #project_ontologies')
-    const ontologiesSelected = ontologySelect?.selectedOptions?.length > 0
-    
-    const keywordsSelect = document.querySelector('[name="project[keywords][]"]')
-    const keywordsSelected = keywordsSelect?.selectedOptions?.length > 0 || 
-                            (keywordsSelect?.value && keywordsSelect.value.trim() !== '')
-    
-    this.clearValidationWarnings()
-    
-    const missingFields = []
-    let hasErrors = false
-    
-    requiredFields.forEach(field => {
-        const el = document.querySelector(`[name="${field.name}"]`)
-        const value = el ? el.value?.trim() : ''
-        
-        if (!value) {
-            missingFields.push(field)
-            this.showFieldError(field.summaryId, field.errorId)
-            hasErrors = true
-        } else if (field.name === 'project[acronym]') {
-            const acronymErrors = this.validateAcronym(value)
-            if (acronymErrors.length > 0) {
-                acronymErrors.forEach(error => {
-                    this.showFieldError('acronym', `acronym-${error[0]}-error`)
-                })
+        const requiredFields = [
+            { name: 'project[name]', summaryId: 'title', errorId: 'title-error' },
+            { name: 'project[acronym]', summaryId: 'acronym', errorId: 'acronym-error' },
+            { name: 'project[description]', summaryId: 'description', errorId: 'description-error' },
+            { name: 'project[homePage]', summaryId: 'homepage', errorId: 'homepage-error' }
+        ]
+
+        this.clearValidationWarnings()
+        let hasErrors = false
+
+        requiredFields.forEach(field => {
+            if (!document.querySelector(`[name="${field.name}"]`)?.value?.trim()) {
+                this.showFieldError(field.summaryId, field.errorId)
                 hasErrors = true
             }
-        }
-    })
-    
-    if (!ontologiesSelected) {
-        missingFields.push({ display: 'Ontologies', errorId: 'ontologies-error' })
-        this.showFieldError('ontologies', 'ontologies-error')
-        hasErrors = true
-    }
-    
-    if (!keywordsSelected) {
-        missingFields.push({ display: 'Keywords', errorId: 'keywords-error' })
-        this.showFieldError('keywords', 'keywords-error')
-        hasErrors = true
-    }
-    
+        })
 
-    const startDateInput = document.querySelector('[name="project[start_date]"]')
-    const endDateInput = document.querySelector('[name="project[end_date]"]')
-    
-    if (startDateInput?.value && endDateInput?.value) {
-        const startDate = new Date(startDateInput.value)
-        const endDate = new Date(endDateInput.value)
-    
-        if (startDate > endDate) {
+        const ontologySelect = document.querySelector('[name="project[ontologyUsed][]"], #project_ontologies')
+        if (!(ontologySelect?.selectedOptions?.length > 0)) {
+            this.showFieldError('ontologies', 'ontologies-error')
+            hasErrors = true
+        }
+
+        const keywordsSelect = document.querySelector('[name="project[keywords][]"]')
+        if (!(keywordsSelect?.selectedOptions?.length > 0 || keywordsSelect?.value?.trim())) {
+            this.showFieldError('keywords', 'keywords-error')
+            hasErrors = true
+        }
+
+        const startDate = document.querySelector('[name="project[start_date]"]')?.value
+        const endDate = document.querySelector('[name="project[end_date]"]')?.value
+        if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
             this.showFieldError('end-date', 'date-range-error')
             hasErrors = true
         }
-    }
 
-
-    const homepageInput = document.querySelector('[name="project[homePage]"]');
-    if (homepageInput?.value?.trim() && homepageInput.value !== '/') {
-        if (!this.validateUri(homepageInput.value.trim())) {
-            this.showFieldError('homepage', 'homepage-uri-error');
-            hasErrors = true;
+        if (hasErrors) {
+            this.showValidationAlert()
+            const confirmBtn = document.querySelector('#submit-project-btn')
+            if (confirmBtn) confirmBtn.disabled = true
         }
+
+        return !hasErrors
     }
 
-    if (hasErrors) {
-        this.showValidationAlert()
-        
-        const confirmBtn = document.querySelector('#submit-project-btn')
-        if (confirmBtn) {
-            confirmBtn.disabled = true
-        }
-    }
-    
-    return !hasErrors
-}
-    
     showFieldError(summaryId, errorId) {
         const summaryEl = document.querySelector(`#summary-${summaryId}`)
         if (summaryEl) {
@@ -274,44 +235,6 @@ export default class extends Controller {
             confirmBtn.disabled = false
         }
     }    
-
-    validateUri(uri) {
-        if (!uri || uri === '/') return true;
-        
-        // same rule as the API: web links only
-        if (!/^https?:\/\//i.test(uri)) {
-            return false;
-        }
-
-        try {
-            const url = new URL(uri);
-            return url.hostname && url.hostname.length > 0;
-        } catch (e) {
-            return false;
-        }
-    }
-
-    validateAcronym(acronym) {
-    const errors = []
-    
-    if (!acronym.match(/^[a-zA-Z]/)) {
-        errors.push(['start-letter'])
-    }
-    
-    if (acronym.match(/[a-z]/)) {
-        errors.push(['capital-letters'])
-    }
-    
-    if (acronym.match(/[^-_0-9a-zA-Z]/)) {
-        errors.push(['special-chars'])
-    }
-    
-    if (acronym.length > 16) {
-        errors.push(['length'])
-    }
-    
-    return errors
-}
 
     updateSummaryField(id, value) {
         if (id === 'homepage') {

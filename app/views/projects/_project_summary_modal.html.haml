@@ -1,6 +1,6 @@
-.modal-content{'data-controller': 'project-summary', 'data-project-summary-target-modal-value': '#submissionModal'}
+.modal-content{'data-controller': 'project-summary', 'data-project-summary-target-modal-value': '#projectSummaryModal'}
   .modal-header
-    %h5.modal-title#submissionModalLabel
+    %h5.modal-title#projectSummaryModalLabel
       %i.fas.fa-clipboard-check.mr-2
       = t("projects.form.summary_title")
     %button.close{ style: "position: absolute; top: 10px; right: 10px;", data: { dismiss: 'modal' }, aria: { label: 'Close' } }
@@ -18,17 +18,12 @@
         .text-muted.small#summary-acronym /
         .invalid-feedback.d-none#title-error= t("projects.form.field_required", field: t("projects.form.title"))
         .invalid-feedback.d-none#acronym-error= t("projects.form.field_required", field: t("projects.form.acronym"))
-        .invalid-feedback.d-none#acronym-start-letter-error= t("projects.form.acronym_validation.start_letter")
-        .invalid-feedback.d-none#acronym-capital-letters-error= t("projects.form.acronym_validation.capital_letters")
-        .invalid-feedback.d-none#acronym-special-chars-error= t("projects.form.acronym_validation.special_chars")
-        .invalid-feedback.d-none#acronym-length-error= t("projects.form.acronym_validation.length")
     %hr
     .row
       .col-md-6.mb-3
         %span.fw-bold= t("projects.form.homepage") + ":"
         %a.ml-2#summary-homepage.text-break{href: "#", target: "_blank"} /
         .invalid-feedback.d-none#homepage-error= t("projects.form.field_required", field: t("projects.form.homepage"))
-        .invalid-feedback.d-none#homepage-uri-error= t("projects.form.homepage_uri_error")
       .col-md-6.mb-3
         %span.fw-bold= t("projects.form.keywords") + ":"
         %span.ml-2#summary-keywords.text-break /

@@ -17,12 +17,12 @@
               %hr#register-title-line/
             %div
           .upload-ontology-progress
-            = render Layout::ProgressPagesComponent.new(pages_title: [t("projects.funding_search.title"), t("projects.details")]) do |c|
+            = render Layout::ProgressPagesComponent.new(pages_title: [t("projects.funding_search.title"), t("projects.details")], confirm_modal: "#projectSummaryModal") do |c|
               - c.page do
                 .project-step-content= render partial: 'projects/steps/funding_search'
               - c.page do
                 .project-step-content= render partial: 'projects/steps/project_form'
 
-#submissionModal.modal.fade.project-summary-modal
+#projectSummaryModal.modal.fade.project-summary-modal
   .modal-dialog
     = render partial: 'projects/project_summary_modal'

@@ -1779,10 +1779,6 @@ fr:
     form:
       acronym: "Acronyme"
       acronym_validation:
-        capital_letters: "L'acronyme doit être entièrement en majuscules"
-        length: "L'acronyme ne doit pas dépasser seize caractères"
-        special_chars: "L'acronyme ne doit contenir que des lettres, des chiffres, des tirets et des traits de soulignement"
-        start_letter: "L'acronyme doit commencer par une lettre"
       administrators: 'Administrateurs : *'
       contact: "Contact"
       coordinator: "Coordinateur"
@@ -1799,7 +1795,6 @@ fr:
       grant_number: "Grant number"
       home_page: 'Page d''accueil : *'
       homepage: "Homepage"
-      homepage_uri_error: "Homepage doit être une URL valide (ex: https://example.com)"
       institution: "Institution"
       keywords: "Mots-clés"
       logo_url: "URL du logo"
