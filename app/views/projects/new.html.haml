@@ -1,13 +1,13 @@
 - @title = t("projects.new.title")
 
-%div{:style => "margin:50px;"}
+.project-new-page
   .project-creation-container{data: { controller: 'project-creation', action: 'project-search:selected->project-creation#selectProject progress-pages:page-shown->project-creation#populateProjectForm' }}
     - if @errors
-      .mb-4{:style => "width:650px; margin:auto"}
+      .mb-4.project-new-errors
         = render 'projects/errors'
     
-    %div{:style => "display: flex; justify-content: center;"}
-      .upload-ontology-card{:style => "width:650px;"}
+    .d-flex.justify-content-center
+      .upload-ontology-card.project-new-card
         .upload-ontology-center
           .d-flex.justify-content-between
             %a{:href => "javascript:history.go(-1)"}

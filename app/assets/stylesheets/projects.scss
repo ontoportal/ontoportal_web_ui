@@ -33,7 +33,7 @@
   }
 }
 
-.browse-ontology-container {
+.browse-ontology-container.project-browse-card {
   .browse-uploaded {
     max-width: 540px; 
     justify-content: flex-start;
@@ -66,7 +66,7 @@
 }
 
 @media only screen and (max-width: 1250px) {
-  .browse-ontology-container {
+  .browse-ontology-container.project-browse-card {
     .browse-ontology-description {
       width: 60vw;
     }
@@ -78,7 +78,7 @@
 }
 
 @media only screen and (max-width: 1005px) {
-  .browse-ontology-container {
+  .browse-ontology-container.project-browse-card {
     .browse-ontology-description {
       width: 70vw;
     }
@@ -90,7 +90,7 @@
 }
 
 @media only screen and (max-width: 893px) {
-  .browse-ontology-container {
+  .browse-ontology-container.project-browse-card {
     display: block;
     
     .browse-ontology-description {
@@ -116,7 +116,7 @@
 }
 
 @media only screen and (max-width: 576px) {
-  .browse-ontology-container {
+  .browse-ontology-container.project-browse-card {
     padding: 12px 15px;
     
     .browse-ontology-title-bar {
@@ -249,8 +249,9 @@
     margin-right: 10px;
     
     > span {
-      font-size: 17px;
-      font-weight: 500;
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-left: 0.5rem;
     }
   }
 }
@@ -283,7 +284,8 @@
   }
 }
 
-.browse-desc-text {
+.project-center .browse-desc-text,
+.project-browse-card .browse-desc-text {
   text-align: justify;
   text-justify: inter-word;
 }
@@ -341,7 +343,7 @@
   }
 }
 
-.pill-button:hover .text-primary {
+.project-details-header-right-container .pill-button:hover .text-primary {
   color: #fff !important;
 }
 
@@ -390,20 +392,6 @@
     gap: 8px;
   }
 
-  .funding-sources-options {
-    .funding-source-option {
-      padding: 10px 14px;
-      border-radius: 6px;
-      transition: all 0.2s ease;
-      &:hover { 
-        background-color: #f8f9fa; 
-      }
-    }
-    .dataset-container { 
-      margin: 8px 0; 
-    }
-  }
-
   .project-search-container {
     .nav-tabs {
       margin-bottom: 15px;
@@ -422,6 +410,7 @@
     .results-scrollable-container {
       max-height: 300px;
       overflow-y: auto;
+      border-radius: 0.25rem;
     }
     .no-results {
       padding: 15px;
@@ -430,14 +419,12 @@
       border-radius: 6px;
     }
   }
+}
 
-  .logo-preview {
-    img.img-thumbnail {
-      object-fit: contain;
-      max-height: 100px;
-      max-width: 200px;
-    }
-  }
+.logo-url-container .logo-preview img.img-thumbnail {
+  object-fit: contain;
+  max-height: 100px;
+  max-width: 200px;
 }
 
 // Project Card Selection
@@ -522,8 +509,10 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .btn-close { 
-      margin-top: -0.5rem; 
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
     }
   }
   
@@ -541,6 +530,10 @@
       color: #555;
       font-weight: 400;
       word-break: break-word;
+    }
+    .summary-logo-box {
+      height: 80px;
+      width: 120px;
     }
     #summary-logo-img {
       border-radius: 6px;
@@ -587,9 +580,6 @@
       min-width: 100px;
       font-weight: 500;
     }
-    .me-auto { 
-      margin-right: auto !important; 
-    }
   }
   
   .invalid-feedback {
@@ -598,39 +588,19 @@
       display: block;
     }
   }
+
+  #submit-project-btn:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    pointer-events: auto !important;
+    box-shadow: none !important;
+  }
   
   .text-danger {
     color: var(--bs-danger) !important;
   }
 }
 
-// Form Validation
-.invalid-feedback {
-  display: block;
-  color: var(--bs-danger);
-  font-size: 0.875rem;
-  margin-top: 0.25rem;
-  &.d-none {
-    display: none !important;
-  }
-}
-
-// Button States
-#submit-project-btn:disabled,
-button:disabled,
-.btn[disabled] {
-  opacity: 0.6 !important;
-  cursor: not-allowed !important;
-  pointer-events: auto !important;
-  box-shadow: none !important;
-}
-
-// Utility Classes
-.pointer-cursor,
-.pointer-cursor .form-check-input,
-.pointer-cursor .form-check-label {
-  cursor: pointer;
-}
 
 
 // Project chip  component
@@ -720,22 +690,97 @@ button:disabled,
   line-height: 1.3;
 }
 
-// Homepage icon styling (matching ontology icons)
-a[href] svg path {
-  fill: var(--primary-color);
+.project-browse-card {
+  .disabled-icon svg path {
+    fill: #888;
+  }
+
+  .browse-ontology-cards a svg path {
+    fill: var(--primary-color);
+  }
+
+  .browse-ontology-cards .disabled-icon svg path {
+    fill: #888;
+  }
+
+  .project-browse-logo {
+    width: 60px;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid #e9ecef;
+  }
+
+  .project-browse-name {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #666;
+    line-height: 1.2;
+    margin-top: 2px;
+  }
+
+  .project-browse-homepage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    padding: 8px;
+    width: 40px;
+    height: 40px;
+    &.disabled-icon {
+      cursor: not-allowed;
+    }
+  }
+
+  .project-browse-metadata {
+    gap: 12px;
+  }
+
+  .project-grant-icon {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .identifier-value {
+    vertical-align: middle;
+  }
+
+  .project-grant-copy {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
 }
 
-.disabled-icon svg path {
-  fill: #888;
+.project-details-header-right-container .project-edit-icon {
+  vertical-align: middle;
+  margin-right: 6px;
 }
 
-// Or more specific targeting
-.browse-ontology-cards a svg path {
-  fill: var(--primary-color);
+.projects-filters {
+  margin-top: 30px;
 }
 
-.browse-ontology-cards .disabled-icon svg path {
-  fill: #888;
+.project-funder-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.project-new-page {
+  margin: 50px;
+}
+
+.project-new-errors {
+  width: 650px;
+  margin: auto;
+}
+
+.project-new-card {
+  width: 650px;
 }
 
 /* Hide "No results found" in keywords dropdown */

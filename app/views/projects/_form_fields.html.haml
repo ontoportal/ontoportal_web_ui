@@ -40,7 +40,7 @@
   .logo-preview.mt-2
     - has_logo = @project&.logo.present?
     .logo-preview-placeholder{"data-project-creation-target" => "logoPlaceholder", class: has_logo ? "d-none" : ""}
-    %img.img-thumbnail{"data-project-creation-target" => "logoPreview", style: "max-height: 100px; max-width: 200px;", src: @project&.logo, class: has_logo ? "" : "d-none"}
+    %img.img-thumbnail{"data-project-creation-target" => "logoPreview", src: @project&.logo, class: has_logo ? "" : "d-none"}
 
 -# a non funded project has no grant to show when it is edited
 .row.mt-4.funding-related-field{class: ('d-none' if @edit_mode && @project&.projectType == 'NonFundedProject'), "data-project-creation-target" => "fundingFields"}

@@ -1,28 +1,28 @@
 - if project
-  .browse-ontology-container
+  .browse-ontology-container.project-browse-card
     .d-flex
       .browse-ontology-description
         .browse-ontology-title-bar
           = link_to project_link, class: 'browse-ontology-title text-decoration-none', data: {'turbo': 'false'} do
             .d-flex.align-items-center
               - if project.logo.present?
-                = image_tag project.logo, class: 'mr-2', style: 'width: 60px; object-fit: contain; border-radius: 4px; border: 1px solid #e9ecef;'
+                = image_tag project.logo, class: 'mr-2 project-browse-logo'
               .d-flex.flex-column
                 %span= project.acronym
-                %span.browse-desc-text{style: 'font-size: 0.9rem; font-weight: 400; color: #666; line-height: 1.2; margin-top: 2px;'}= project.name
+                %span.browse-desc-text.project-browse-name= project.name
 
       .browse-ontology-cards
         = render SquareBadgeComponent.new(label: t('projects.ontologies'),
                                           count: ontology_count,
                                           link: "#{project_link}#ontologies_section")
         - if helpers.link?(project.homePage)
-          = link_to project.homePage, target: "_blank", rel: "nofollow", class: "text-decoration-none", style: "display: flex; align-items: center; justify-content: center; border-radius: 8px; padding: 8px; width: 40px; height: 40px;", data: {controller: "tooltip"}, title: "#{t('projects.home_page')}<br>#{link_to(project.homePage, target: '_blank')}".html_safe do
+          = link_to project.homePage, target: "_blank", rel: "nofollow", class: "text-decoration-none project-browse-homepage", data: {controller: "tooltip"}, title: "#{t('projects.home_page')}<br>#{link_to(project.homePage, target: '_blank')}".html_safe do
             = inline_svg("summary/homepage.svg", width: "25", height: '25')
         - else
-          %span.disabled-icon{style: "display: flex; align-items: center; justify-content: center; cursor: not-allowed;", data: {controller: "tooltip"}, title: t('projects.home_page')}
+          %span.disabled-icon.project-browse-homepage{ data: {controller: "tooltip"}, title: t('projects.home_page')}
             = inline_svg("summary/homepage.svg", width: "25", height: '25')
 
-    .d-flex.w-100.mt-3.flex-wrap.align-items-center{style: 'gap: 12px;'}
+    .d-flex.w-100.mt-3.flex-wrap.align-items-center.project-browse-metadata
       - if project.start_date.present? || project.end_date.present?
         .chip-button-component-container{data: {controller: "tooltip"}}
           %span.chip_button_container_clickable
@@ -40,10 +40,10 @@
       - if project.grant_number.present?
         .chip-button-component-container{data: {controller: "tooltip"}}
           %span.chip_button_container_clickable
-            %span{style: 'display: inline-flex; align-items: center; margin-right: 6px; vertical-align: middle;'}
+            %span.project-grant-icon
               = inline_svg("icons/orcid.svg", width: "16", height: '16')
-            %span.identifier-value.font-monospace{style: 'vertical-align: middle;'}= project.grant_number
-            %span{style: 'display: inline-flex; align-items: center; vertical-align: middle; margin-left: 6px;'}
+            %span.identifier-value.font-monospace= project.grant_number
+            %span.project-grant-copy
               = render ClipboardComponent.new(title: t('projects.copy_grant_number'), message: project.grant_number, show_content: false)
 
       - if project.organization.present?

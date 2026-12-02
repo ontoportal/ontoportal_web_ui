@@ -8,16 +8,16 @@
       %div= @project.acronym
 
     .project-details-header-sub-container
-      .project-details-header-left-container{style:'width: 70%'}
+      .project-details-header-left-container
         .project-details-name-bar
           %div
             = @project.name
-            %span{title: @project.acronym, style: "font-size: 1.1rem; font-weight: 400; margin-left: 0.5rem;"}= "(#{@project.acronym})"
-      .project-details-header-right-container{style: 'display: flex; align-items: center; justify-content: flex-end; width: 30%; gap: 1rem;'}
+            %span{title: @project.acronym}= "(#{@project.acronym})"
+      .project-details-header-right-container
         = render RoundedButtonComponent.new(link: "#{@project.id}?apikey=#{get_apikey}", target: '_blank', size: 'medium', title: t('ontologies.go_to_api'))
         - if session[:user] && (Array(@project.creator).include?(session[:user].id) || session[:user].admin?)
           = link_to edit_project_path(@project.acronym), class: 'pill-button d-flex align-items-center ml-1' do
-            = inline_svg_tag('edit.svg', style: 'vertical-align: middle; margin-right: 6px;')
+            = inline_svg_tag('edit.svg', class: 'project-edit-icon')
             %span.text-primary= t('projects.show.edit_project')
 
     .project-container
@@ -26,7 +26,7 @@
           .browse-desc-container.mb-4.py-4{data:{controller:"text-truncate", 'text-truncate-more-text-value': t('components.see_more'), 'text-truncate-less-text-value': t('components.see_less'), 'text-truncate-expanded-value': 'true'}, style: '--read-more-line-clamp: 6; position: relative;'}
             - if @project.logo.present?
               .project-logo-container.text-center.mb-4
-                = image_tag @project.logo, class: 'description_img', style: 'width: 140px; object-fit: contain; display: inline-block;'
+                = image_tag @project.logo, class: 'description_img'
             %span.browse-desc-text.mb-2{'data-text-truncate-target': 'content'}
               = @project.description
             %span.browse-show-more-button.mt-3{data:{'text-truncate-target': 'button', 'action':"click->text-truncate#toggle"}}

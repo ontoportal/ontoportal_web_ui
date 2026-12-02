@@ -47,7 +47,7 @@
               = render Buttons::RegularButtonComponent.new(id: "add-project-button", value: t("projects.create_new_project"), variant: "secondary", state: "regular", href: new_project_path) do |btn|
                 - btn.icon_left do
                   = inline_svg_tag "icons/plus.svg"
-          %div{style:'margin-top: 30px'}
+          .projects-filters
             %p.browse-filters-title= t("projects.filters")
             
             %div.browse-filter
@@ -61,7 +61,7 @@
               %div{id: "funders_filter_container", data:{controller: "browse_filters"}}
                 = dropdown_component(id: "browse-funders-filter", is_open: false) do |d|
                   - d.title { content_tag(:div, t('projects.filter.funder'), class: 'browse-filter-title-bar p-3') }
-                  .radios{'data-action': 'change->browse-filters#dispatchFilterEvent', style: 'display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1rem;'}
+                  .radios.project-funder-choices{'data-action': 'change->browse-filters#dispatchFilterEvent'}
                     - check_all = params[:funder].blank? || params[:funder] == ''
                     .funder-choice
                       = render Input::RadioChipComponent.new(label: t('projects.filter.all_funders'), name: 'funder', value: '', checked: check_all)
