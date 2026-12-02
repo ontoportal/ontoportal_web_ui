@@ -1,7 +1,7 @@
 - @title = t("projects.new.title")
 
 %div{:style => "margin:50px;"}
-  .project-creation-container
+  .project-creation-container{data: { controller: 'project-creation', action: 'project-search:selected->project-creation#selectProject progress-pages:page-shown->project-creation#populateProjectForm' }}
     - if @errors
       .mb-4{:style => "width:650px; margin:auto"}
         = render 'projects/errors'

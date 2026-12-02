@@ -1,4 +1,4 @@
-.funding-source-selection-container.d-flex.flex-column{"data-controller" => "funding-source-selection", "data-funding-source-selection-target" => "content"}
+.funding-source-selection-container.d-flex.flex-column
   .funding-sources-options
     - funding_sources = project_funding_sources
     - select_options = funding_sources.map { |src| [src[:name], src[:id]] }
@@ -7,20 +7,19 @@
     - submitted_source = params.dig(:project, :project_type) == 'not_funded' ? 'not_funded' : params.dig(:project, :source).to_s
     - selected_source = select_options.map(&:last).find { |id| id.casecmp?(submitted_source) } || select_options.first[1]
     .funding-source-select.my-4
-      = render Input::SelectComponent.new( id: "funding_source_select", name: "funding_source", value: select_options, selected: selected_source, data: { action: "change->funding-source-selection#handleSourceSelect", "funding-source-selection-target": "sourceSelect", "project-creation-target": "fundingSourceSelect" })
+      = render Input::SelectComponent.new( id: "funding_source_select", name: "funding_source", value: select_options, selected: selected_source, data: { action: "change->project-creation#changeSource", "project-creation-target": "sourceSelect" })
 
-  .project-search-container.mt-3#project-search-section{"data-funding-source-selection-target" => "searchContainer",
+  .project-search-container.mt-3#project-search-section{"data-project-creation-target" => "search",
     "data-controller" => "project-search",
     "data-project-search-api-value" => funding_sources.first&.dig(:id),
-    "data-project-search-messages-value" => { invalidId: t("projects.project_search.invalid_id"), shortTerm: t("projects.project_search.short_term"), requestFailed: t("projects.project_search.request_failed") }.to_json,
-    "data-funding-source-selection-target" => "searchComponent"
+    "data-project-search-messages-value" => { invalidId: t("projects.project_search.invalid_id"), shortTerm: t("projects.project_search.short_term"), requestFailed: t("projects.project_search.request_failed") }.to_json
   }
     = render TabsContainerComponent.new do |c|
       - c.item(title: t("projects.project_search.search_by_id"), path: "#search-by-id", selected: true, page_name: "search-by-id")
       - c.item_content do
         .search-input-container.d-flex.my-4
           .flex-grow-1.mr-2
-            = render Input::TextInputComponent.new(placeholder: t("projects.project_search.id_placeholder"), name: "project_id", data: { "project-search-target" => "projectIdInput", "action" => "keypress->project-search#handleIdKeypress" })
+            = render Input::TextInputComponent.new(placeholder: t("projects.project_search.id_placeholder"), name: "project_id", data: { "project-search-target" => "projectIdInput", "action" => "keydown.enter->project-search#searchById" })
           .d-flex.align-items-end{'data-action': "click->project-search#searchById"}
             = render Buttons::RegularButtonComponent.new(id: 'search-by-id-button', value: t('projects.funding_search.search_button'), size: 'slim', state: 'regular') do |btn|
               - btn.icon_right do
@@ -30,7 +29,7 @@
       - c.item_content do
         .search-input-container.d-flex.my-4
           .flex-grow-1.mr-2
-            = render Input::TextInputComponent.new(placeholder: t("projects.project_search.term_placeholder"), name: "search_term", data: { "project-search-target" => "searchTermInput", "action" => "keypress->project-search#handleTermKeypress" })
+            = render Input::TextInputComponent.new(placeholder: t("projects.project_search.term_placeholder"), name: "search_term", data: { "project-search-target" => "searchTermInput", "action" => "keydown.enter->project-search#searchByTerm" })
           .d-flex.align-items-end{'data-action': "click->project-search#searchByTerm"}
             = render Buttons::RegularButtonComponent.new(id: 'search-by-term-button', value: t('projects.funding_search.search_button'), size: 'slim', state: 'regular') do |btn|
               - btn.icon_right do
@@ -43,7 +42,7 @@
     .error-container.d-none{"data-project-search-target" => "errorContainer"}
       = render Display::AlertComponent.new(message: "", type: "info", closable: true)
 
-    .search-results.mt-2.d-none{"data-project-search-target" => "results", "data-funding-source-selection-target" => "resultsContainer"}
+    .search-results.mt-2.d-none{"data-project-search-target" => "results"}
       .results-header.d-flex.justify-content-between.align-items-center.mb-2
         %small.text-muted
           = t("projects.project_search.results")

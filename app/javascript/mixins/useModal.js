@@ -16,5 +16,13 @@ export class UseModal {
     onCloseRemoveEvent(element, callback){
         return element.removeEventListener('hidden.bs.modal', callback)
     }
+
+    onShow(element, callback) {
+        return $(element).on('shown.bs.modal', callback)
+    }
+
+    onShowRemoveEvent(element, callback) {
+        return $(element).off('shown.bs.modal', callback)
+    }
 }
 

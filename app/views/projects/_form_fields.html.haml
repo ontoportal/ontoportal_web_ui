@@ -1,6 +1,5 @@
-.upload-ontology-input-field-container{"data-project-creation-target" => "source"}
-  = hidden_field_tag "project[source]", @project&.source || "", id: "project_source"
-= hidden_field_tag "project[project_type]", "", data: { "project-creation-target": "projectTypeField" }
+= hidden_field_tag "project[source]", @project&.source || "", id: "project_source", data: { "project-creation-target": "source" }
+= hidden_field_tag "project[project_type]", "", data: { "project-creation-target": "projectType" }
 .upload-ontology-input-field-container{"data-project-creation-target" => "name"}
   = render Input::TextInputComponent.new(label: label_required(t("projects.form.title")), name: "project[name]", value: @project&.name)
 .upload-ontology-input-field-container{"data-project-creation-target" => "acronym"}
@@ -17,7 +16,7 @@
       - end_date = @project&.end_date&.to_s&.split('T')&.first
       = render Input::DateComponent.new(label: t("projects.form.end_date"), name: "project[end_date]", value: end_date)
 
-.upload-ontology-input-field-container.organization-project-input-field{"data-project-creation-target" => "organizations"}
+.upload-ontology-input-field-container.organization-project-input-field{"data-project-creation-target" => "organization"}
   - random_id = rand(100_000..999_999).to_s
   = render Input::InputFieldComponent.new(name: '', label: t("projects.form.organization"), error_message: nil) do
     = render TurboFrameComponent.new(id: "project_organization_#{random_id}") do
@@ -36,7 +35,7 @@
     = label_required(t("projects.form.keywords"))
   - keywords_array = @project&.keywords.is_a?(Array) ? @project.keywords : (@project&.keywords.to_s.split(',').map(&:strip) rescue [])
   = render SelectInputComponent.new(id: "project_keywords", name: "project[keywords][]", values: keywords_array, selected: keywords_array, multiple: true, open_to_add_values: true)
-.upload-ontology-input-field-container.logo-url-container
+.upload-ontology-input-field-container.logo-url-container{data: { action: "input->project-creation#updateLogoPreview" }}
   = render Input::UrlComponent.new(label: t("projects.form.logo_url"), name: "project[logo]", value: @project&.logo)
   .logo-preview.mt-2
     - has_logo = @project&.logo.present?

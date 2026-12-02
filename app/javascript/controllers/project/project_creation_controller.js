@@ -1,79 +1,87 @@
 import { Controller } from "@hotwired/stimulus"
 
+// Connects to data-controller="project-creation"
+// Owns the project form: on the new page it wraps the whole wizard (funding source, funded project search, form),
+// on the edit page only the form.
 export default class extends Controller {
   static targets = [
-    "name", "acronym", "description", "startDate", "endDate",
-    "homePage", "keywords", "grantNumber", "funder"
+    "sourceSelect", "search", "projectType", "source",
+    "name", "acronym", "description", "startDate", "endDate", "homePage", "keywords", "organization",
+    "fundingFields", "grantNumber", "funder",
+    "logoPreview", "logoPlaceholder"
   ]
 
+  static values = { mode: { type: String, default: "create" } }
+
+  // fields filled from a funded project that the user can't change
+  static lockedFields = ["acronym", "grantNumber", "funder"]
+
   connect() {
-    // The funded project picked in the search step, kept for this page only
+    // the funded project picked in the search step, kept for this page only
     this.selectedProject = null
     this.appliedProject = null
-
-    this.boundProjectTypeSelection = this.handleProjectTypeSelection.bind(this)
-    this.boundProjectSelection = this.handleProjectSelection.bind(this)
-    this.boundFundingSourceChange = this.handleFundingSourceChange.bind(this)
-    this.boundPopulateProjectForm = this.populateProjectForm.bind(this)
-    this.boundUpdateLogoPreview = this.updateLogoPreview.bind(this)
-
-    document.addEventListener('project-type-selected', this.boundProjectTypeSelection)
-    document.addEventListener("project-selected", this.boundProjectSelection)
-    document.addEventListener("funding-source-changed", this.boundFundingSourceChange)
-    document.addEventListener("progress-pages:page-shown", this.boundPopulateProjectForm)
-
-    this.setupLogoPreview()
-
-    // The funding source controller may have connected before this one and its event was missed
-    const fundingSourceSelect = document.querySelector('[data-funding-source-selection-target="sourceSelect"]')
-    if (fundingSourceSelect?.value === 'not_funded') this.hideFundingFields()
-  }
-  
-  disconnect() {
-    document.removeEventListener('project-type-selected', this.boundProjectTypeSelection)
-    document.removeEventListener("project-selected", this.boundProjectSelection)
-    document.removeEventListener("funding-source-changed", this.boundFundingSourceChange)
-    document.removeEventListener("progress-pages:page-shown", this.boundPopulateProjectForm)
-
-    const logoInput = this.element.querySelector('input[name="project[logo]"]')
-    if (logoInput) logoInput.removeEventListener('input', this.boundUpdateLogoPreview)
+    this.applySource()
   }
 
-  setupLogoPreview() {
-    const logoUrlContainer = this.element.querySelector('.logo-url-container')
-    if (!logoUrlContainer) return
-    
-    const logoInput = logoUrlContainer.querySelector('input[name="project[logo]"]')
-    if (!logoInput) return
-    
-    logoInput.setAttribute('data-project-creation-target', 'logoInput')
-    logoInput.addEventListener('input', this.boundUpdateLogoPreview)
-    if (logoInput.value) setTimeout(() => this.updateLogoPreview(), 100)
-  }
-  
-  handleProjectSelection(event) {
-    if (!event.detail?.projectData) return
-
-    this.selectedProject = event.detail.projectData
-
-    const projectTypeField = document.querySelector('[data-project-creation-target="projectTypeField"]')
-    if (projectTypeField) projectTypeField.value = 'funded'
-  }
-
-  handleFundingSourceChange() {
+  // The funding source select changed
+  changeSource() {
     this.selectedProject = null
     this.clearAutoFilledFields()
+    this.applySource()
   }
 
-  // Called when a page of the wizard is shown, fills the form only with a newly selected funded project
+  // project-search:selected
+  selectProject(event) {
+    this.selectedProject = event.detail.project
+    this.projectTypeTarget.value = "funded"
+  }
+
+  // progress-pages:page-shown, fills the form only with a newly selected funded project
   populateProjectForm() {
-    if (this.element.dataset.mode !== "create") return
+    if (this.modeValue !== "create") return
     if (!this.selectedProject || this.selectedProject === this.appliedProject) return
 
     this.clearFormFields()
-    this.makeFieldsEditable()
-    this.populateFundedProjectData(this.selectedProject)
+    this.unlockFields()
+    this.fillFromFundedProject(this.selectedProject)
     this.appliedProject = this.selectedProject
+  }
+
+  updateLogoPreview(event) {
+    if (!this.hasLogoPreviewTarget || !this.hasLogoPlaceholderTarget) return
+
+    const url = event.target.value.trim()
+    const showPreview = (visible) => {
+      this.logoPreviewTarget.classList.toggle("d-none", !visible)
+      this.logoPlaceholderTarget.classList.toggle("d-none", visible)
+    }
+
+    if (!url) return showPreview(false)
+
+    this.logoPreviewTarget.onload = () => showPreview(true)
+    this.logoPreviewTarget.onerror = () => showPreview(false)
+    this.logoPreviewTarget.src = url
+  }
+
+  applySource() {
+    if (!this.hasSourceSelectTarget) return
+
+    const source = this.sourceSelectTarget.value
+    const funded = source !== "not_funded"
+
+    this.projectTypeTarget.value = funded ? "funded" : "not_funded"
+    if (this.hasSearchTarget) {
+      this.searchTarget.classList.toggle("d-none", !funded)
+      if (funded) this.searchTarget.dataset.projectSearchApiValue = source
+    }
+    this.fundingFieldsTargets.forEach(field => field.classList.toggle("d-none", !funded))
+
+    if (!funded) {
+      // a non funded project has no source, grant or funder
+      this.sourceTarget.value = ""
+      this.fillField("grantNumber", "")
+      this.fillFunder({ id: "", name: "" })
+    }
   }
 
   // Only undo what was filled from a funded project, never what the user typed or the server rendered
@@ -81,233 +89,109 @@ export default class extends Controller {
     if (!this.appliedProject) return
 
     this.clearFormFields()
-    this.makeFieldsEditable()
+    this.unlockFields()
     this.appliedProject = null
   }
 
   clearFormFields() {
-    const fields = [
-      'name', 'acronym', 'description', 'homePage', 'grantNumber'
-    ]
-    
-    fields.forEach(field => {
-      if (this[`has${field.charAt(0).toUpperCase() + field.slice(1)}Target`]) {
-        this.fillField(this[`${field}Target`], "")
-      }
-    })
-    
-    if (this.hasStartDateTarget) this.fillDateField(this.startDateTarget, "")
-    if (this.hasEndDateTarget) this.fillDateField(this.endDateTarget, "")
-
-    // everything populateFundedProjectData can fill
-    this.populateKeywordsData({ keywords: [] })
-    this.populateOrganizationData({})
-    this.populateFunderData({ funder: { id: "", name: "" } })
-    this.setSourceField({ source: "" })
+    this.fillFromFundedProject({}, { lock: false })
   }
 
-  makeFieldsEditable() {
-    const editableFields = ['acronym', 'grantNumber', 'funder']
-    editableFields.forEach(field => {
-      if (this[`has${field.charAt(0).toUpperCase() + field.slice(1)}Target`]) {
-        this.makeFieldEditable(this[`${field}Target`])
-      }
-    })
+  fillFromFundedProject(project, { lock = true } = {}) {
+    this.fillField("name", project.name)
+    this.fillField("acronym", project.acronym)
+    this.fillField("description", project.description)
+    this.fillField("homePage", project.homePage)
+    this.fillField("grantNumber", project.grant_number)
+    this.fillDate("startDate", project.start_date)
+    this.fillDate("endDate", project.end_date)
+    this.fillFunder(project.funder || { id: "", name: "" })
+    this.fillOrganization(project.organization?.name)
+    this.fillKeywords(project.all_keywords || project.keywords || [], project.keywords || [])
+    this.sourceTarget.value = project.source || ""
+
+    if (lock) this.lockFields()
   }
 
-  populateFundedProjectData(projectData) {
-    const fieldMappings = {
-      name: 'name',
-      acronym: 'acronym', 
-      description: 'description',
-      homePage: 'homePage',
-      grantNumber: 'grant_number'
-    }
+  fillField(name, value) {
+    const input = this.inputOf(name, "input, textarea, select")
+    if (!input) return
 
-    Object.entries(fieldMappings).forEach(([targetField, dataField]) => {
-      if (this[`has${targetField.charAt(0).toUpperCase() + targetField.slice(1)}Target`]) {
-        this.fillField(this[`${targetField}Target`], projectData[dataField] || "")
-      }
-    })
-
-    if (this.hasStartDateTarget) this.fillDateField(this.startDateTarget, projectData.start_date || "")
-    if (this.hasEndDateTarget) this.fillDateField(this.endDateTarget, projectData.end_date || "")
-
-    this.populateFunderData(projectData)
-    this.populateOrganizationData(projectData)
-    this.populateKeywordsData(projectData)
-    this.setSourceField(projectData)
-    this.makeReadOnlyFields()
+    input.value = value || ""
+    this.triggerInputEvents(input)
   }
 
-  populateFunderData(projectData) {
-    if (projectData.funder && this.hasFunderTarget) {
-      const funderInput = this.funderTarget.querySelector('input[name="project_funder_display"]')
-      const funderIdField = document.getElementById("project_funders_attributes_0_id")
-      
-      if (funderIdField) funderIdField.value = projectData.funder['@id'] || projectData.funder.id || ""
-      if (funderInput) {
-        funderInput.value = projectData.funder.name || ""
-        funderInput.readOnly = Boolean(projectData.funder.name)
-      }
-    }
+  fillDate(name, value) {
+    const input = this.inputOf(name, 'input[type="date"]')
+    if (!input) return
+
+    input.value = (value || "").split("T")[0]
+    input.dispatchEvent(new Event("change", { bubbles: true }))
   }
 
-  populateOrganizationData(projectData) {
-    const organizationField = this.element.querySelector('.organization-project-input-field')
-    const searchInput = organizationField?.querySelector('input[type="text"]')
-    
-    if (searchInput) {
-      searchInput.value = ""
+  fillFunder(funder) {
+    if (!this.hasFunderTarget) return
+
+    const idInput = this.funderTarget.querySelector('input[name="project[funders_attributes][0][id]"]')
+    const nameInput = this.funderTarget.querySelector('input[name="project_funder_display"]')
+    if (idInput) idInput.value = funder["@id"] || funder.id || ""
+    if (nameInput) nameInput.value = funder.name || ""
+  }
+
+  fillOrganization(name) {
+    const searchInput = this.inputOf("organization", 'input[type="text"]')
+    if (!searchInput) return
+
+    searchInput.value = name || ""
+    if (name) {
+      // shows the matching agents so the user picks the organization
       this.triggerInputEvents(searchInput)
-      
-      if (projectData.organization?.name) {
-        searchInput.value = projectData.organization.name
-        this.triggerInputEvents(searchInput)
-      }
-    }
-  }
-
-  populateKeywordsData(projectData) {
-    if (!this.hasKeywordsTarget) return
-    
-    const select = this.keywordsTarget.querySelector('select')
-    if (!select) return
-    
-    select.innerHTML = ''
-    const allKeywords = projectData.all_keywords || projectData.keywords || []
-    const selectedKeywords = projectData.keywords || []
-    
-    allKeywords.forEach(keyword => {
-      const option = document.createElement('option')
-      option.value = keyword
-      option.text = keyword
-      if (selectedKeywords.includes(keyword)) option.selected = true
-      select.appendChild(option)
-    })
-    
-    if (select.tomselect) {
-      select.tomselect.clear()
-      allKeywords.forEach(keyword => {
-        if (!select.tomselect.options[keyword]) {
-          select.tomselect.addOption({ value: keyword, text: keyword })
-        }
-      })
-      select.tomselect.setValue(selectedKeywords)
     } else {
-      select.dispatchEvent(new Event('change', { bubbles: true }))
+      // an empty agent search fails, only close the results
+      searchInput.dispatchEvent(new Event("blur"))
     }
   }
 
-  setSourceField(projectData) {
-    const sourceField = document.getElementById('project_source')
-    if (sourceField) sourceField.value = projectData.source || ""
+  fillKeywords(allKeywords, selectedKeywords) {
+    const select = this.inputOf("keywords", "select")
+    if (!select) return
+
+    select.replaceChildren(...allKeywords.map(keyword => new Option(keyword, keyword, false, selectedKeywords.includes(keyword))))
+
+    const tomSelect = select.tomselect
+    if (!tomSelect) {
+      select.dispatchEvent(new Event("change", { bubbles: true }))
+      return
+    }
+    tomSelect.clear()
+    allKeywords.forEach(keyword => {
+      if (!tomSelect.options[keyword]) tomSelect.addOption({ value: keyword, text: keyword })
+    })
+    tomSelect.setValue(selectedKeywords)
   }
 
-  makeReadOnlyFields() {
-    const readOnlyFields = ['acronym', 'grantNumber', 'funder']
-    readOnlyFields.forEach(field => {
-      if (this[`has${field.charAt(0).toUpperCase() + field.slice(1)}Target`]) {
-        this.makeFieldReadOnly(this[`${field}Target`])
-      }
-    })
+  lockFields() {
+    this.constructor.lockedFields.forEach(name => this.setLocked(name, true))
+  }
+
+  unlockFields() {
+    this.constructor.lockedFields.forEach(name => this.setLocked(name, false))
+  }
+
+  setLocked(name, locked) {
+    const input = this.inputOf(name, 'input:not([type="hidden"]), textarea')
+    if (!input) return
+
+    input.readOnly = locked
+    input.classList.toggle("bg-light", locked)
+  }
+
+  inputOf(name, selector) {
+    return this.targets.find(name)?.querySelector(selector)
   }
 
   triggerInputEvents(element) {
-    element.dispatchEvent(new Event('change', { bubbles: true }))
-    element.dispatchEvent(new Event('input', { bubbles: true }))
-  }
-  
-  makeFieldReadOnly(targetElement) {
-    if (!targetElement) return
-    
-    const input = targetElement.querySelector('input, textarea')
-    if (!input) return
-    
-    input.setAttribute('readonly', 'readonly')
-    input.readOnly = true
-    input.classList.add('bg-light')
-    
-    const container = targetElement.closest('.upload-ontology-input-field-container')
-    if (container) container.classList.add('readonly-field')
-  }
-  
-  makeFieldEditable(targetElement) {
-    if (!targetElement) return
-    
-    const input = targetElement.querySelector('input, textarea')
-    if (!input) return
-    
-    input.removeAttribute('readonly')
-    input.readOnly = false
-    input.classList.remove('bg-light')
-    
-    const container = targetElement.closest('.upload-ontology-input-field-container')
-    if (container) container.classList.remove('readonly-field')
-  }
-  
-  fillField(targetElement, value) {
-    const input = targetElement.querySelector('input, textarea, select')
-    if (input) {
-      input.value = value
-      this.triggerInputEvents(input)
-    }
-  }
-  
-  fillDateField(targetElement, dateValue) {
-    const formattedDate = dateValue.includes('T') ? dateValue.split('T')[0] : dateValue
-    const input = targetElement.querySelector('input[type="date"]')
-    if (input) {
-      input.value = formattedDate
-      input.dispatchEvent(new Event('change', { bubbles: true }))
-    }
-  }
-
-  updateLogoPreview() {
-    const logoInput = this.element.querySelector('[data-project-creation-target="logoInput"]')
-    if (!logoInput) return
-    
-    const url = logoInput.value.trim()
-    const previewImg = this.element.querySelector('[data-project-creation-target="logoPreview"]')
-    const placeholder = this.element.querySelector('[data-project-creation-target="logoPlaceholder"]')
-    
-    if (!previewImg || !placeholder) return
-    
-    if (url) {
-      previewImg.src = url
-      previewImg.onload = () => {
-        previewImg.classList.remove('d-none')
-        placeholder.classList.add('d-none')
-      }
-      previewImg.onerror = () => {
-        previewImg.classList.add('d-none')
-        placeholder.classList.remove('d-none')
-      }
-    } else {
-      previewImg.classList.add('d-none')
-      placeholder.classList.remove('d-none')
-    }
-  }
-  
-  handleProjectTypeSelection(event) {
-    const { projectType } = event.detail
-    
-    if (projectType === 'not_funded') {
-      this.selectedProject = null
-      this.clearAutoFilledFields()
-      this.hideFundingFields()
-    } else {
-      this.showFundingFields()
-    }
-  }
-
-  hideFundingFields() {
-    const fundingFields = document.querySelectorAll('.funding-related-field')
-    fundingFields.forEach(field => field.classList.add('d-none'))
-  }
-
-  showFundingFields() {
-    const fundingFields = document.querySelectorAll('.funding-related-field')
-    fundingFields.forEach(field => field.classList.remove('d-none'))
+    element.dispatchEvent(new Event("change", { bubbles: true }))
+    element.dispatchEvent(new Event("input", { bubbles: true }))
   }
 }

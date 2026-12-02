@@ -1,5 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
+// Connects to data-controller="project-search"
+// Searches the funded projects of a source (CORDIS, ANR, ...) and dispatches project-search:selected with the picked one
 export default class extends Controller {
   static targets = [
     "loading", "errorContainer", "results", "resultsList", "resultsCount",
@@ -9,34 +11,15 @@ export default class extends Controller {
     api: String,
     messages: { type: Object, default: {} }
   }
-  
+
   connect() {
-    this.selectedProject = null
     this.currentResults = []
   }
 
   apiValueChanged() {
     this.resetSearch()
   }
-  
-  handleIdKeypress(event) {
-    if (event.key === 'Enter') {
-      event.preventDefault()
-      event.stopPropagation()
-      this.searchById(event)
-      return false
-    }
-  }
 
-  handleTermKeypress(event) {
-    if (event.key === 'Enter') {
-      event.preventDefault()
-      event.stopPropagation()
-      this.searchByTerm(event)
-      return false
-    }
-  }
-  
   searchById(event) {
     event.preventDefault()
     const projectId = this.projectIdInputTarget.value.trim()
@@ -46,11 +29,11 @@ export default class extends Controller {
     }
     this.performSearch(projectId, 'id')
   }
-  
+
   searchByTerm(event) {
     event.preventDefault()
     const searchTerm = this.searchTermInputTarget.value.trim()
-    if (!searchTerm || searchTerm.length < 3) {
+    if (searchTerm.length < 3) {
       this.showError(this.message('shortTerm', "Please enter a valid search term with at least 3 characters"))
       return
     }
@@ -60,14 +43,9 @@ export default class extends Controller {
   async performSearch(term, type) {
     this.resetSearch()
     this.showLoading()
-    const source = this.apiValue
-    const params = new URLSearchParams()
-    params.append('source', source)
-    params.append('term', term)
-    params.append('type', type)
-    const url = `/projects/search_external?${params.toString()}`
+    const params = new URLSearchParams({ source: this.apiValue, term, type })
     try {
-      const response = await fetch(url, {
+      const response = await fetch(`/projects/search_external?${params}`, {
         headers: {
           'Accept': 'application/json',
           'X-Requested-With': 'XMLHttpRequest'
@@ -75,16 +53,12 @@ export default class extends Controller {
       })
       if (!response.ok) throw new Error(`Server responded with status: ${response.status}`)
       const data = await response.json()
-      this.errorContainerTarget.classList.add("d-none")
-      if (data.success) {
-        const projects = data.results || []
-        if (projects.length > 0) {
-          this.displayResults(projects)
-        } else {
-          this.showNoResults()
-        }
-      } else {
+      if (!data.success) {
         this.showError(data.message || this.message('requestFailed', "The search request failed"))
+      } else if (data.results?.length > 0) {
+        this.displayResults(data.results)
+      } else {
+        this.showNoResults()
       }
     } catch (error) {
       this.showError(this.message('requestFailed', "The search request failed"))
@@ -92,49 +66,30 @@ export default class extends Controller {
       this.hideLoading()
     }
   }
-    
+
   showError(message) {
     if (!message) return
     this.errorContainerTarget.classList.remove("d-none")
-    const alertElement = this.errorContainerTarget.querySelector('.alert-container')
-    if (alertElement) {
-      const messageElement = alertElement.querySelector('.alert-message')
-      if (messageElement) messageElement.textContent = message
-    }
+    const messageElement = this.errorContainerTarget.querySelector('.alert-container .alert-message')
+    if (messageElement) messageElement.textContent = message
     this.resultsTarget.classList.add("d-none")
     this.noResultsTarget.classList.add("d-none")
   }
-  
+
   displayResults(projects) {
-    if (!projects || projects.length === 0) {
-      this.showNoResults()
-      return
-    }
     this.currentResults = projects
     this.resultsTarget.classList.remove('d-none')
     this.errorContainerTarget.classList.add('d-none')
     this.noResultsTarget.classList.add('d-none')
     this.resultsCountTarget.textContent = `(${projects.length})`
-    this.resultsListTarget.innerHTML = ''
-    projects.forEach(project => {
-      try {
-        const card = this.createProjectCard(project)
-        this.resultsListTarget.appendChild(card)
-      } catch (error) {}
-    })
-    this.resultsListTarget.style.opacity = '0'
-    setTimeout(() => {
-      this.resultsListTarget.style.transition = 'opacity 0.3s ease'
-      this.resultsListTarget.style.opacity = '1'
-    }, 50)
+    this.resultsListTarget.replaceChildren(...projects.map((project, index) => this.createProjectCard(project, index)))
   }
-  
-  createProjectCard(project) {
+
+  createProjectCard(project, index) {
     const card = document.createElement("div")
     card.className = "single-project-card p-3 border rounded"
-    const projectId = project.id || project.acronym || project.grant_number || `project-${Math.random().toString(36).substring(2, 10)}`
-    card.dataset.projectId = projectId
-    card.addEventListener('click', this.selectProject.bind(this))
+    card.dataset.index = index
+    card.dataset.action = "click->project-search#selectProject"
     const acronym = project.acronym || 'N/A'
     const grantNumber = project.grant_number || 'No ID'
     const fullName = project.name || 'Untitled Project'
@@ -156,93 +111,48 @@ export default class extends Controller {
     `
     return card
   }
-  
+
   selectProject(event) {
-    if (event.target.tagName === 'BUTTON' || event.target.closest('button') || 
-        event.target.tagName === 'A' || event.target.closest('a')) {
-      event.preventDefault()
-    }
-    const projectCard = event.target.closest('.single-project-card')
-    if (!projectCard) return
-    const projectId = projectCard.dataset.projectId
-    if (!projectId) return
-    document.querySelectorAll('.single-project-card').forEach(card => {
-      card.classList.remove('selected')
-    })
-    projectCard.classList.add('selected')
-    const projectData = this.findProjectById(projectId)
-    if (!projectData) return
-    const source = this.apiValue || ''
-    const projectWithSource = { ...projectData, source }
+    const projectCard = event.currentTarget
+    const project = this.currentResults[projectCard.dataset.index]
+    if (!project) return
 
-    const projectTypeField = document.querySelector('[data-project-creation-target="projectTypeField"]')
-    if (projectTypeField) {
-      projectTypeField.value = 'funded'
-    }
-
-    document.dispatchEvent(new CustomEvent('project-selected', {
-      bubbles: true,
-      detail: { projectData: projectWithSource }
-    }))
+    this.resultsListTarget.querySelectorAll('.single-project-card').forEach(card => card.classList.toggle('selected', card === projectCard))
+    this.dispatch('selected', { detail: { project: { ...project, source: this.apiValue || '' } } })
   }
 
-  findProjectById(id) {
-    const results = this.currentResults || []
-    if (!results || !Array.isArray(results)) return null
-    return results.find(project => (
-      (project.id && project.id.toString() === id) ||
-      (project.acronym && project.acronym === id) ||
-      (project.grant_number && project.grant_number === id)
-    ))
-  }
-  
   showLoading() {
     this.loadingTarget.classList.remove("d-none")
   }
-  
+
   hideLoading() {
     this.loadingTarget.classList.add("d-none")
   }
-  
+
   resetSearch() {
     this.resultsTarget.classList.add("d-none")
     this.noResultsTarget.classList.add("d-none")
-    if (this.hasErrorContainerTarget) {
-      this.errorContainerTarget.classList.add("d-none")
-      const alertElement = this.errorContainerTarget.querySelector('.alert')
-      if (alertElement) {
-        const messageElement = alertElement.querySelector('.alert-message')
-        if (messageElement) messageElement.textContent = ""
-      }
-    }
-    this.resultsListTarget.innerHTML = ''
+    this.errorContainerTarget.classList.add("d-none")
+    const messageElement = this.errorContainerTarget.querySelector('.alert-message')
+    if (messageElement) messageElement.textContent = ""
+    this.resultsListTarget.replaceChildren()
     this.resultsCountTarget.textContent = ''
-    this.selectedProject = null
     this.currentResults = []
   }
-    
+
   showNoResults() {
     this.resultsTarget.classList.remove("d-none")
     this.noResultsTarget.classList.remove("d-none")
     this.errorContainerTarget.classList.add("d-none")
     this.resultsCountTarget.textContent = '(0)'
   }
-  
+
   formatDates(start, end) {
     if (!start) return ''
-    try {
-      const startDate = new Date(start)
-      let result = startDate.toLocaleDateString()
-      if (end) {
-        const endDate = new Date(end)
-        result += ` - ${endDate.toLocaleDateString()}`
-      }
-      return result
-    } catch (e) {
-      return start + (end ? ` - ${end}` : '')
-    }
+    const format = (date) => new Date(date).toLocaleDateString()
+    return end ? `${format(start)} - ${format(end)}` : format(start)
   }
-  
+
   message(key, fallback) {
     return this.messagesValue[key] || fallback
   }
