@@ -1692,6 +1692,15 @@ en:
     web_user_interface: BioPortal Web User Interface (including ontology visualization,
       widgets, and Annotator UI)
   projects:
+    api_errors:
+      capital_letters: The acronym must be all capital letters
+      existence: '%{field} is required'
+      http_url: '%{field} must be an http or https URL'
+      invalid_date_range: The end date must be after the start date
+      length: The acronym must be sixteen characters or less
+      special_characters: The acronym must only contain letters, numbers, hyphens and underscores
+      start_with_letter: The acronym must start with a letter
+      uri: '%{field} must be a valid URL'
     call_annotator: "Annotate"
     contact: Contacts
     contacts: Contacts

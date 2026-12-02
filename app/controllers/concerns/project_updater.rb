@@ -5,6 +5,10 @@ module ProjectUpdater
   FORM_ATTRIBUTES = %i[name description homePage keywords logo start_date end_date ontologyUsed].freeze
   # Attributes set when the project is created, read only afterwards
   CREATION_ATTRIBUTES = %i[acronym grant_number source].freeze
+  # Form label (projects.form.*) of the attributes the API can reject
+  ERROR_LABELS = { name: :title, acronym: :acronym, description: :description, homePage: :homepage,
+                   keywords: :keywords, ontologyUsed: :ontologies, start_date: :start_date,
+                   end_date: :end_date, logo: :logo_url }.freeze
 
   private
 
@@ -57,7 +61,18 @@ module ProjectUpdater
     end
 
     errors = response_errors(response)
-    errors[:error].is_a?(Hash) ? errors[:error] : errors
+    translate_project_errors(errors[:error].is_a?(Hash) ? errors[:error] : errors)
+  end
+
+  # The API answers in English as { attribute: { error_key: message } }, show the known keys in the user's language
+  def translate_project_errors(errors)
+    errors.to_h do |attribute, messages|
+      next [attribute, messages] unless messages.is_a?(Hash)
+
+      label = ERROR_LABELS[attribute.to_sym]
+      field = label ? t("projects.form.#{label}") : attribute.to_s
+      [attribute, messages.to_h { |key, message| [key, t("projects.api_errors.#{key}", field: field, default: message.to_s)] }]
+    end
   end
 
   def project_params
