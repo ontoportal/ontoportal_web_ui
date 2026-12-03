@@ -22,6 +22,7 @@ class ProjectFlowsTest < ActionDispatch::IntegrationTest
     delete_project
     reset_api_client_session
     delete_user(@user)
+    WebMock.enable!
   end
 
   test 'should create a non funded project' do
