@@ -1843,7 +1843,6 @@ fr:
     no_people_organizations: Aucune personne ni organisation
     not_available: "Les projets ne sont pas disponibles sur ce portail"
     not_funded: Non financé
-    not_funded_tooltip: Ce projet n'est pas financé
     ontologies: Ontologies
     organization: Coordinateur
     page_description: "Parcourez, filtrez et découvrez des projets qui utilisent ou contribuent aux ontologies dans %{portal}."

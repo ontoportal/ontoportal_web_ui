@@ -325,41 +325,6 @@ module AgentHelper
     chip_is_clickable ? link_to(chip, url, class: 'text-decoration-none', target: target, rel: 'noopener noreferrer') : chip
   end
 
-
-  def funder_chip_component(funder)
-    funder_icon = inline_svg_tag 'icons/funder.svg', class: 'agent-type-icon'
-    if funder.is_a?(String)
-      name = funder
-      title = nil
-      url = nil
-    else
-      name = funder.respond_to?(:acronym) && funder.acronym.present? ? funder.acronym : (funder.respond_to?(:name) ? funder.name : funder.to_s)
-      title = funder_tooltip(funder) if funder.respond_to?(:agentType)
-      url = funder.respond_to?(:id) && funder.id ? agents_path + "/#{funder.id.split('/').last}" : nil
-    end
-    render_chip_component(title, funder_icon, name, url)
-  end
-
-  def funder_tooltip(funder)
-    return nil unless funder.respond_to?(:name)
-    
-    name = funder.name
-    type = funder.respond_to?(:agentType) ? funder.agentType : 'funder'
-    identifiers = funder.respond_to?(:identifiers) ? display_identifiers(funder.identifiers, link: false) : nil
-    
-    funder_icon = inline_svg_tag 'icons/funder.svg', class: 'agent-type-icon'
-    
-    generate_agent_tooltip(funder_icon, name, nil, identifiers, nil, nil)
-  end
-
-  def non_funded_tooltip
-    non_funded_icon = inline_svg_tag 'icons/non_funded.svg', class: 'agent-type-icon'
-    name = t('projects.not_funded')
-    description = t('projects.not_funded_tooltip')
-    generate_agent_tooltip(non_funded_icon, name, description, nil, nil, nil)
-  end
-
-
   def orcid_number(orcid)
     return orcid.split("/").last
   end

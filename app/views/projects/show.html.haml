@@ -83,7 +83,7 @@
             - if @project.funder.present?
               - l.row do
                 = render FieldContainerComponent.new(label: t('projects.funder')) do
-                  = funder_chip_component(@project.funder)
+                  = agent_chip_component(@project.funder)
             - unless @project.contact.present? || @project.organization.present? || @project.funder.present?
               - l.row do
                 %em.text-muted= t('projects.no_people_organizations')

@@ -1789,7 +1789,6 @@ en:
     no_people_organizations: No people or organizations
     not_available: "Projects are not available on this portal"
     not_funded: Non funded
-    not_funded_tooltip: This project is not funded
     ontologies: Ontologies
     organization: Coordinator
     page_description: "Browse, filter, and discover projects that use or contribute to ontologies in %{portal}."
