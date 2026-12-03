@@ -1833,7 +1833,6 @@ fr:
     institutions: Institutions
     keywords: Mots-clés
     new:
-      create_project: Créer le projet
       new_project: Nouveau projet
       title: Ajouter un projet
     no_dates: Aucune date
