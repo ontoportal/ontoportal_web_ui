@@ -4,3 +4,36 @@ $color-links: var(--primary-color);
 $color-warning: #ffc107;
 @import "../lirmm/main";
 @import "search";
+
+.nav-echoes-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.nav-echoes-logo img {
+  display: block;
+  width: 90px;
+  height: 40px;
+  object-fit: contain;
+}
+
+// Textes et liens en bleu foncé
+.browse-ontology-container .chip_button_container_clickable,
+.browse-ontology-container .chip_button_container_clickable a,
+.browse-ontology-cards a,
+.summary-page-center a {
+  color: #06578E !important;
+}
+
+
+// Navigation : liens plus visibles et en gras
+.nav-items > ul > li > a {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.nav-items > ul > li > a.active {
+  font-weight: 700;
+}

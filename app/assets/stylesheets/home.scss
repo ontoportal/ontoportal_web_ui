@@ -570,6 +570,17 @@ i.fa.fa-caret-square-o-down {
     height: 100px;
   }
   
+/* Agrandir uniquement les logos UE, UKRI et ECHOES */
+.home-support-items {
+  img[src*="EN_Logo"],
+  img[src*="UKRI_Logo"],
+  img[src*="ECHOES_Logo"] {
+    width: 250px;
+    height: 100px;
+    object-fit: contain;
+  }
+}
+
 }
 .home-logo-instances{
   width: 81px;

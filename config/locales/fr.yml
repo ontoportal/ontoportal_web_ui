@@ -786,7 +786,7 @@ fr:
       about_us: À propos de nous
       acknowledgments: Remerciements
       agreements: Légal
-      agro_documentation: Documentation d'AgroPortal
+      agro_documentation: Documentation de CHPortal
       api: API
       cite_us: Nous citer
       contact_us: Contactez-nous
@@ -1166,9 +1166,8 @@ fr:
       étapes de traitement ont échoué, voici les statuts actuels : %{status}'
     ontology_processing_failed: 'Le traitement de l''ontologie a échoué, avec les
       statuts suivants : %{status}'
-    ontology_search_prompt: Rechercher une ontologie ou un terme (e.g., hauteur de
-      plante)
-    class_search_prompt: Rechercher une classe (e.g., hauteur de plante)
+    ontology_search_prompt: Rechercher une ontologie ou un terme (ex. CIDOC CRM)
+    class_search_prompt: Rechercher une classe (ex. objet archéologique)
     ontology_submitted: Ontologie soumise avec succès !
     ontology_types: Types d'ontologies
     outside: extérieur
