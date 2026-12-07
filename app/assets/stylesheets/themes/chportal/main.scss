@@ -33,7 +33,7 @@ $color-warning: #ffc107;
 }
 
 .browse-ontology-container a.browse-ontology-title {
-  color: #06578e;
+  color: #06578e !important;
 
   &:hover,
   &:focus-visible {
