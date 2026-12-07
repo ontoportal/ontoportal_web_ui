@@ -19,6 +19,29 @@ $color-warning: #ffc107;
   object-fit: contain;
 }
 
+.footer-logo .footer-echoes-logo {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-left: 16px;
+
+  img {
+    display: block;
+    width: 90px;
+    height: auto;
+  }
+}
+
+.browse-ontology-container a.browse-ontology-title {
+  color: #06578e;
+
+  &:hover,
+  &:focus-visible {
+    color: #06578e;
+    text-decoration: underline;
+  }
+}
+
 // Textes et liens en bleu foncé
 .browse-ontology-container .chip_button_container_clickable,
 .browse-ontology-container .chip_button_container_clickable a,

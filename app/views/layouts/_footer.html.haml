@@ -7,9 +7,11 @@
   %footer
     .footer-header
       .footer-logo
-        %img{:src => "#{asset_path("logos/ontoportal.svg")}"}
+        %img{src: asset_path("logos/ontoportal.svg")}
         %p
           = portal_name
+        %a.footer-echoes-logo{href: "https://www.echoes-eccch.eu/", target: "_blank", rel: "noopener noreferrer"}
+          %img{src: asset_path("logos/collaboration/ECHOES_Logo_Color_Horizontal_300px.png"), alt: "ECHOES"}
       .footer-social-media-links
         - $FOOTER_LINKS[:social].each do |link|
           %a{:href => link[:link], :target => "_blank"}
