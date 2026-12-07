@@ -569,19 +569,33 @@ i.fa.fa-caret-square-o-down {
     width: 100px;
     height: 100px;
   }
-  
-/* Agrandir uniquement les logos UE, UKRI et ECHOES */
-.home-support-items {
-  img[src*="EN_Logo"],
-  img[src*="UKRI_Logo"],
-  img[src*="ECHOES_Logo"] {
-    width: 250px;
-    height: 100px;
-    object-fit: contain;
+}
+.home-funding-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 450px));
+  justify-content: center;
+  align-items: start;
+  gap: 24px;
+  margin: 24px 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 450px);
   }
 }
 
+.home-support-items img[src*="ECHOES_Logo"] {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
+
 .home-logo-instances{
   width: 81px;
   height: 72px;

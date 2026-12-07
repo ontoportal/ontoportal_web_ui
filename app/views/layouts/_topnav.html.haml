@@ -1,12 +1,12 @@
 .nav-container.text-white{data: {controller:"topnav-responsiveness"}}
   %nav.top-nav
     .nav-responsiveness-container
-      %a.nav-logo{href: "/"}
-        %img{:src => asset_path("logo-white.svg")}/
-        %p
-          = portal_name
       %a.nav-echoes-logo{href: "https://www.echoes-eccch.eu/", target: "_blank", rel: "noopener noreferrer"}
         %img{src: asset_path("logos/collaboration/ECHOES_Logo_Color_Horizontal_300px.png"), alt: "ECHOES"}
+      %a.nav-logo{href: "/"}
+        %img{src: asset_path("logo-white.svg")}/
+        %p
+          = portal_name
       %input#nav-menu{:type => "checkbox", 'data-topnav-responsiveness-target': 'navMenu'}
       %label.menu-btn{:for => "nav-menu"}
         %i.fas.fa-bars

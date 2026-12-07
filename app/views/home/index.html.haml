@@ -216,10 +216,16 @@
       .text
         = t('home.support_and_collaborations')
       %hr.home-section-line/
+    - funding_logos, partner_logos = ($HOME_PAGE_LOGOS || []).partition { |logo| %w[logos/supports/EN_Logo.webp logos/collaboration/UKRI_Logo.webp].include?(logo[:img_src]) }
+    - if funding_logos.any?
+      .home-funding-items
+        - funding_logos.each do |logo|
+          %a{href: logo[:url], target: "_blank", rel: "noopener noreferrer"}
+            %img{src: asset_path(logo[:img_src]), alt: logo[:alt] || File.basename(logo[:img_src], ".*")}
     .home-support-items
-      - $HOME_PAGE_LOGOS&.each do |logo|
-        %a{href:logo[:url], target: "_blanc"}
-          %img{src: asset_path(logo[:img_src])}
+      - partner_logos.each do |logo|
+        %a{href: logo[:url], target: "_blank", rel: "noopener noreferrer"}
+          %img{src: asset_path(logo[:img_src]), alt: logo[:alt] || File.basename(logo[:img_src], ".*")}
 
 = init_federation_portals_status
 
