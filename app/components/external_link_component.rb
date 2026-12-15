@@ -1,5 +1,6 @@
 class ExternalLinkComponent < ViewComponent::Base
   def initialize(url:, text: nil)
+    super()
     @url = url
     @text = text || url
   end

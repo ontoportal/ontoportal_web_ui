@@ -814,7 +814,7 @@ module OntologiesHelper
 
   def projects_field(projects, ontology_acronym = @ontology.acronym)
     render FieldContainerComponent.new do |f|
-      f.label do
+      f.with_label do
         concat t('ontologies.projects_using_ontology', acronym: ontology_acronym)
         if session[:user] && @ontology.admin?(session[:user])
           concat new_element_link(t('ontologies.add_new_project'), edit_ontology_submission_path(ontology_acronym, @submission_latest&.submissionId, section: 'community'))

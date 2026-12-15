@@ -1,5 +1,6 @@
 class ProjectSearchInputComponent < ViewComponent::Base
   def initialize(id:, name:, selected: nil, placeholder: nil, multiple: true, open_to_add_values: true, ajax_url: nil)
+    super()
     @id = id
     @name = name
     @selected = Array(selected).map { |v| extract_acronym(v.to_s) }

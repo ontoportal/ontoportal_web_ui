@@ -1,5 +1,6 @@
 class ProjectChipComponent < ViewComponent::Base
   def initialize(project:)
+    super()
     @project = project
   end
 

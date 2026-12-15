@@ -10,9 +10,7 @@
         .page-description.mb-0
           = t("projects.page_description", portal: portal_name)
         - rest_url = $REST_URL.to_s.chomp("/")
-        = render RoundedButtonComponent.new(link: "#{rest_url}/projects?apikey=#{get_apikey}", target: '_blank', size: 'medium', title: t('ontologies.go_to_api')) do |btn|
-          - btn.icon_left do
-            = inline_svg_tag "json.svg"
+        = render RoundedButtonComponent.new(link: "#{rest_url}/projects?apikey=#{get_apikey}", target: '_blank', size: 'medium', title: t('ontologies.go_to_api'))
 
     %a#back_top_btn.btn.btn-primary.btn-floating.btn-lg
       %i.fas.fa-arrow-up.text-white
@@ -41,11 +39,11 @@
           %div.pt-1
             - if session[:user].nil?
               = render Buttons::RegularButtonComponent.new(id: "add-project-button", value: t("projects.create_new_project"), variant: "secondary", state: "regular", href: "/login?redirect=/projects/new") do |btn|
-                - btn.icon_left do
+                - btn.with_icon_left do
                   = inline_svg_tag "icons/plus.svg"
             - else
               = render Buttons::RegularButtonComponent.new(id: "add-project-button", value: t("projects.create_new_project"), variant: "secondary", state: "regular", href: new_project_path) do |btn|
-                - btn.icon_left do
+                - btn.with_icon_left do
                   = inline_svg_tag "icons/plus.svg"
           .projects-filters
             %p.browse-filters-title= t("projects.filters")
@@ -60,7 +58,7 @@
             - if @funder_options.present?
               %div{id: "funders_filter_container", data:{controller: "browse_filters"}}
                 = dropdown_component(id: "browse-funders-filter", is_open: false) do |d|
-                  - d.title { content_tag(:div, t('projects.filter.funder'), class: 'browse-filter-title-bar p-3') }
+                  - d.with_title { content_tag(:div, t('projects.filter.funder'), class: 'browse-filter-title-bar p-3') }
                   .radios.project-funder-choices{'data-action': 'change->browse-filters#dispatchFilterEvent'}
                     - check_all = params[:funder].blank? || params[:funder] == ''
                     .funder-choice
@@ -74,13 +72,13 @@
             %div{id: "categories_filter_container", data:{controller: "browse_filters show-filter-count", action: "change->show-filter-count#updateCount change->browse-filters#dispatchFilterEvent"}}
               - objects, checked_values, count = @categories_filters
               = dropdown_component(id: "browse-categories-filter", is_open: count.positive?) do |d|
-                - d.title { browse_filter_section_header(key: t('projects.filter.categories'), count: count)}
+                - d.with_title { browse_filter_section_header(key: t('projects.filter.categories'), count: count)}
                 .browse-filter-checks-container.px-3
                   - objects.each do |category|
                     - category_count = @count_objects&.dig(:categories, category['id']) || 0
                     = render ChipsComponent.new(id: category['value'], name: 'categories', label: category['name'], value: category['value'], checked: checked_values.include?(category['value']), tooltip: category['name']) do |c|
-                      - c.count do
-                        %span{class: "badge ml-1 #{category_count == 0 ? 'text-muted' : 'badge-light'}"}= category_count
+                      - c.with_count do
+                        %span{class: "badge ms-1 #{category_count == 0 ? 'text-muted' : 'text-bg-light'}"}= category_count
         .browse-second-row
           .browse-search-bar
             .browse-search-container
@@ -91,5 +89,5 @@
           
           .browse-projects
             = render TurboFrameComponent.new(id: "projects_list_view-page-1", src: "/projects/projects_filter?page=1&#{request.query_string}", data:{"turbo-frame-target":"frame", "turbo-frame-url-value": "/projects/projects_filter"}) do |list|
-              - list.loader do
+              - list.with_loader do
                 = browser_counter_loader

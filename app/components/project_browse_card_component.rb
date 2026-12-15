@@ -1,5 +1,6 @@
 class ProjectBrowseCardComponent < ViewComponent::Base
   def initialize(project:, ontologies_hash: {})
+    super()
     @project = project
     @ontologies_hash = ontologies_hash
 

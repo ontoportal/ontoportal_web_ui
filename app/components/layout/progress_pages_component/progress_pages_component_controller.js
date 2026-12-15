@@ -46,9 +46,9 @@ export default class extends Controller {
             }
 
         }
+
         this.element.dispatchEvent(new CustomEvent('progress-pages:page-shown', { bubbles: true, detail: { page: targetForm } }))
     }
-
     updateProgressBar(targetForm) {
         const progressItemsDOM = document.querySelectorAll(".progress-item > div");
         const line = document.querySelectorAll(".line");

@@ -18,11 +18,11 @@ export class UseModal {
     }
 
     onShow(element, callback) {
-        return $(element).on('shown.bs.modal', callback)
+        return element.addEventListener('shown.bs.modal', callback)
     }
 
     onShowRemoveEvent(element, callback) {
-        return $(element).off('shown.bs.modal', callback)
+        return element.removeEventListener('shown.bs.modal', callback)
     }
 }
 

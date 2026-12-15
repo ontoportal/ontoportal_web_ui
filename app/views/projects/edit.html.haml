@@ -3,7 +3,7 @@
   .mb-4
     .d-flex.justify-content-between.align-items-center
       %a.btn.btn-link.text-decoration-none{:href => "javascript:history.go(-1)"}
-        = image_tag("arrow-back.svg", class: "lost-password-arrowback mr-2")
+        = image_tag("arrow-back.svg", class: "lost-password-arrowback me-2")
       .text-center
         %h2.mb-2= t('projects.edit.editing_project')
       %div
@@ -19,5 +19,5 @@
       
       .d-flex.justify-content-end.py-3
         = render Buttons::RegularButtonComponent.new(id: 'cancel-project-edit', value: t('concepts.cancel'), variant: 'secondary', state: 'regular', href: project_path(@project.acronym))
-        .ml-3
+        .ms-3
           = render Buttons::RegularButtonComponent.new(id: 'update-project', value: t('components.save_button'), variant: 'primary', type: 'submit', state: 'regular')

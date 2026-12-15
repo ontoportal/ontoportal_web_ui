@@ -98,13 +98,13 @@ export default class extends Controller {
       <div class="d-flex justify-content-between align-items-start">
         <div class="flex-grow-1">
           <div class="d-flex align-items-center mb-1">
-            <h5 class="mb-0 mr-2">${this.escapeHtml(acronym)}</h5>
-            <span class="badge badge-light project-id">${this.escapeHtml(grantNumber)}</span>
+            <h5 class="mb-0 me-2">${this.escapeHtml(acronym)}</h5>
+            <span class="badge text-bg-light project-id">${this.escapeHtml(grantNumber)}</span>
           </div>
           <div class="project-title" title="${this.escapeHtml(fullName)}">${this.escapeHtml(name)}</div>
           <div class="meta-info small d-flex flex-wrap">
-            ${project.organization?.name ? `<span class="mr-3"><i class="fas fa-building mr-1"></i>${this.escapeHtml(project.organization.name)}</span>` : ''}
-            ${project.start_date ? `<span><i class="far fa-calendar-alt mr-1"></i>${this.escapeHtml(this.formatDates(project.start_date, project.end_date))}</span>` : ''}
+            ${project.organization?.name ? `<span class="me-3"><i class="fas fa-building me-1"></i>${this.escapeHtml(project.organization.name)}</span>` : ''}
+            ${project.start_date ? `<span><i class="far fa-calendar-alt me-1"></i>${this.escapeHtml(this.formatDates(project.start_date, project.end_date))}</span>` : ''}
           </div>
         </div>
       </div>

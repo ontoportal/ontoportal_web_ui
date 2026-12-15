@@ -466,6 +466,7 @@ en:
   concepts:
     cancel: Cancel
     close: Close
+    confirm: Confirm
     date_sorted_list_error: Classes or concepts do not provide <strong>creation</strong>
       (dc:created) or <strong>modification</strong> (dc:modified) dates.
     details: Details

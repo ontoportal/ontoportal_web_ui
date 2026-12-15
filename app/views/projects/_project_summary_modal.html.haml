@@ -1,10 +1,9 @@
 .modal-content{'data-controller': 'project-summary', 'data-project-summary-target-modal-value': '#projectSummaryModal'}
   .modal-header
     %h5.modal-title#projectSummaryModalLabel
-      %i.fas.fa-clipboard-check.mr-2
+      %i.fas.fa-clipboard-check.me-2
       = t("projects.form.summary_title")
-    %button.close{ data: { dismiss: 'modal' }, aria: { label: 'Close' } }
-      %span{ aria: { hidden: 'true' } } &times;    
+    %button.btn-close{ type: 'button', data: { bs_dismiss: 'modal' }, aria: { label: 'Close' } }
   .modal-body
     .w-100.mb-2.d-none#validation-alert-container
       = render Display::AlertComponent.new(message: t("projects.form.error-submission-message"), closable: false, type: "danger")
@@ -22,45 +21,45 @@
     .row
       .col-md-6.mb-3
         %span.fw-bold= t("projects.form.homepage") + ":"
-        %a.ml-2#summary-homepage.text-break{href: "#", target: "_blank"} /
+        %a.ms-2#summary-homepage.text-break{href: "#", target: "_blank"} /
         .invalid-feedback.d-none#homepage-error= t("projects.form.field_required", field: t("projects.form.homepage"))
       .col-md-6.mb-3
         %span.fw-bold= t("projects.form.keywords") + ":"
-        %span.ml-2#summary-keywords.text-break /
+        %span.ms-2#summary-keywords.text-break /
         .invalid-feedback.d-none#keywords-error= t("projects.form.field_required", field: t("projects.form.keywords"))
     .row
       .col-12.mb-3
         %span.fw-bold= t("projects.form.description") + ":"
-        %span.ml-2#summary-description /
+        %span.ms-2#summary-description /
         .invalid-feedback.d-none#description-error= t("projects.form.field_required", field: t("projects.form.description"))  
 
     .row
       .col-md-6.mb-3
         %span.fw-bold= t("projects.form.start_date") + ":"
-        %span.ml-2#summary-start-date /
+        %span.ms-2#summary-start-date /
       .col-md-6.mb-3
         %span.fw-bold= t("projects.form.end_date") + ":"
-        %span.ml-2#summary-end-date /
+        %span.ms-2#summary-end-date /
         .invalid-feedback.d-none#date-range-error= t("projects.form.date_range_error")
     .row
       .col-12.mb-3
         %span.fw-bold= t("projects.form.organization") + ":"
-        %span.ml-2#summary-organization /
+        %span.ms-2#summary-organization /
     .row
       .col-12.mb-3
         %span.fw-bold= t("projects.form.contact") + ":"
-        %span.ml-2#summary-contact /
+        %span.ms-2#summary-contact /
     .row
       .col-md-6.mb-3
         %span.fw-bold= t("projects.form.grant_number") + ":"
-        %span.ml-2#summary-grant-number /
+        %span.ms-2#summary-grant-number /
       .col-md-6.mb-3
         %span.fw-bold= t("projects.form.funder") + ":"
-        %span.ml-2#summary-funder /
+        %span.ms-2#summary-funder /
     .row
       .col-12.mb-3
         %span.fw-bold= t("projects.form.ontologies") + ":"
-        %ul#summary-ontologies.mb-0.pl-3
+        %ul#summary-ontologies.mb-0.ps-3
           %li.text-muted /
         .invalid-feedback.d-none#ontologies-error= t("projects.form.selection_required", field: t("projects.form.ontologies"))
 

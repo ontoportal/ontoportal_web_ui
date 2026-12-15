@@ -15,29 +15,29 @@
     "data-project-search-messages-value" => { invalidId: t("projects.project_search.invalid_id"), shortTerm: t("projects.project_search.short_term"), requestFailed: t("projects.project_search.request_failed") }.to_json
   }
     = render TabsContainerComponent.new do |c|
-      - c.item(title: t("projects.project_search.search_by_id"), path: "#search-by-id", selected: true, page_name: "search-by-id")
-      - c.item_content do
+      - c.with_item(title: t("projects.project_search.search_by_id"), path: "#search-by-id", selected: true, page_name: "search-by-id")
+      - c.with_item_content do
         .search-input-container.d-flex.my-4
-          .flex-grow-1.mr-2
+          .flex-grow-1.me-2
             = render Input::TextInputComponent.new(placeholder: t("projects.project_search.id_placeholder"), name: "project_id", data: { "project-search-target" => "projectIdInput", "action" => "keydown.enter->project-search#searchById" })
           .d-flex.align-items-end{'data-action': "click->project-search#searchById"}
             = render Buttons::RegularButtonComponent.new(id: 'search-by-id-button', value: t('projects.funding_search.search_button'), size: 'slim', state: 'regular') do |btn|
-              - btn.icon_right do
+              - btn.with_icon_right do
                 = inline_svg "icons/search.svg"
 
-      - c.item(title: t("projects.project_search.search_by_term"), path: "#search-by-acronym", selected: false, page_name: "search-by-acronym")
-      - c.item_content do
+      - c.with_item(title: t("projects.project_search.search_by_term"), path: "#search-by-acronym", selected: false, page_name: "search-by-acronym")
+      - c.with_item_content do
         .search-input-container.d-flex.my-4
-          .flex-grow-1.mr-2
+          .flex-grow-1.me-2
             = render Input::TextInputComponent.new(placeholder: t("projects.project_search.term_placeholder"), name: "search_term", data: { "project-search-target" => "searchTermInput", "action" => "keydown.enter->project-search#searchByTerm" })
           .d-flex.align-items-end{'data-action': "click->project-search#searchByTerm"}
             = render Buttons::RegularButtonComponent.new(id: 'search-by-term-button', value: t('projects.funding_search.search_button'), size: 'slim', state: 'regular') do |btn|
-              - btn.icon_right do
+              - btn.with_icon_right do
                 = inline_svg "icons/search.svg"
 
     .text-center.py-3.d-none{"data-project-search-target" => "loading"}
       .spinner-border.text-primary.spinner-border-sm{role: "status"}
-        %span.sr-only= t("components.loading")
+        %span.visually-hidden= t("components.loading")
 
     .error-container.d-none{"data-project-search-target" => "errorContainer"}
       = render Display::AlertComponent.new(message: "", type: "info", closable: true)
@@ -46,7 +46,7 @@
       .results-header.d-flex.justify-content-between.align-items-center.mb-2
         %small.text-muted
           = t("projects.project_search.results")
-          %span.ml-1{"data-project-search-target" => "resultsCount"}
+          %span.ms-1{"data-project-search-target" => "resultsCount"}
 
       .results-scrollable-container
         .list-group.project-results{"data-project-search-target" => "resultsList"}

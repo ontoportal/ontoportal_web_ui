@@ -5,36 +5,21 @@ module OntologyUpdater
 
   def update_existent_ontology(acronym)
     @ontology = LinkedData::Client::Models::Ontology.find_by_acronym(acronym).first
-    return [nil, nil, nil] if @ontology.nil?
+    return nil if @ontology.nil?
 
     new_values = ontology_params
     project_messages = { success: [], warning: [] }
-    
     if params[:ontology].key?(:projects)
-      project_messages = handle_project_updates(new_values[:projects] || [])
+      project_messages = handle_project_updates(new_values[:projects])
       new_values = new_values.except(:projects)
     end
 
-    filtered_values = new_values.reject { |k, v| v.blank? || (v.is_a?(Array) && v.all?(&:blank?)) }
-    
-    result = true
-    if filtered_values.present?
-      filtered_values.each do |key, values|
-        if values.is_a?(Array)
-          values = values.reject(&:blank?)
-        end
-        @ontology.send("#{key}=", values)
-      rescue StandardError => e
-        next
-      end
-      
-      begin
-        result = @ontology.update(values: filtered_values, cache_refresh_all: false)
-      rescue StandardError => e
-        result = false
-      end
+    new_values.each do |key, values|
+      @ontology.send("#{key}=", values)
+    rescue StandardError
+      next
     end
-
+    result = new_values.empty? || @ontology.update(values: new_values, cache_refresh_all: false)
     [@ontology, result, project_messages]
   end
 
@@ -105,6 +90,7 @@ module OntologyUpdater
   end
 
   def show_new_errors(object, redirection = 'ontologies/new')
+    # TODO optimize
     @ontologies = LinkedData::Client::Models::Ontology.all(include: 'acronym', include_views: true, display_links: false, display_context: false)
     @categories = LinkedData::Client::Models::Category.all
     @groups = LinkedData::Client::Models::Group.all(display_links: false, display_context: false)
@@ -151,7 +137,6 @@ module OntologyUpdater
   end
 
   private
-
   def reset_agent_attributes
     helpers.agent_attributes.each do |attr|
       current_val = @submission[attr]

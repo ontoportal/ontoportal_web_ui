@@ -13,7 +13,6 @@ export default class extends Controller {
     this.modal = new UseModal()
     this.modalElement = document.querySelector(this.targetModalValue)
     this.boundRefresh = this.refresh.bind(this)
-    // the modal is opened with jQuery (Bootstrap 4), its events don't reach native listeners
     if (this.modalElement) this.modal.onShow(this.modalElement, this.boundRefresh)
   }
 

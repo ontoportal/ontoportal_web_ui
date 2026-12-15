@@ -16,9 +16,12 @@
       .project-details-header-right-container
         = render RoundedButtonComponent.new(link: "#{@project.id}?apikey=#{get_apikey}", target: '_blank', size: 'medium', title: t('ontologies.go_to_api'))
         - if session[:user] && (Array(@project.creator).include?(session[:user].id) || session[:user].admin?)
-          = link_to edit_project_path(@project.acronym), class: 'pill-button d-flex align-items-center ml-1' do
+          = link_to edit_project_path(@project.acronym), class: 'pill-button d-flex align-items-center ms-1' do
             = inline_svg_tag('edit.svg', class: 'project-edit-icon')
             %span.text-primary= t('projects.show.edit_project')
+        - if current_user_admin?
+          = button_to(t("projects.delete_admin_only"), project_path(@project.acronym), method: :delete, class: 'btn btn-link ms-1',
+                      form: { class: 'd-inline', data: { turbo: true, turbo_confirm: t("projects.delete_confirm") } })
 
     .project-container
       .project-main-column
@@ -52,15 +55,15 @@
           - if @project.homePage.present? || @project.grant_number.present? || @project.keywords.present?
             = render Layout::ListComponent.new do |l|
               - if @project.homePage.present?
-                - l.row do
+                - l.with_row do
                   = render FieldContainerComponent.new(label: t('projects.home_page')) do
                     = render ExternalLinkComponent.new(url: @project.homePage)
               - if @project.grant_number.present?
-                - l.row do
+                - l.with_row do
                   = render FieldContainerComponent.new(label: t('projects.grant_number')) do
                     %code.text-dark.small.bg-light.px-2.py-1.rounded= @project.grant_number
               - if @project.keywords.present?
-                - l.row do
+                - l.with_row do
                   = render FieldContainerComponent.new(label: t('projects.keywords')) do
                     = horizontal_list_container(@project.keywords) do |keyword|
                       = render ChipButtonComponent.new(text: keyword.strip, type: "static", style: "background-color: var(--light-color); color: var(--primary-color);")
@@ -73,28 +76,28 @@
           = render Layout::ListComponent.new do |l|
             - if @project.contact.present?
               - Array(@project.contact).each_with_index do |contact, index|
-                - l.row do
+                - l.with_row do
                   = render FieldContainerComponent.new(label: index == 0 ? t('projects.contact') : '') do
                     = agent_chip_component(contact)
             - if @project.organization.present?
-              - l.row do
+              - l.with_row do
                 = render FieldContainerComponent.new(label: t('projects.organization')) do
                   = agent_chip_component(@project.organization)
             - if @project.funder.present?
-              - l.row do
+              - l.with_row do
                 = render FieldContainerComponent.new(label: t('projects.funder')) do
                   = agent_chip_component(@project.funder)
             - unless @project.contact.present? || @project.organization.present? || @project.funder.present?
-              - l.row do
+              - l.with_row do
                 %em.text-muted= t('projects.no_people_organizations')
 
         = dropdown_component(id: 'dates', title: t('projects.dates'), is_open: true) do
           = render Layout::ListComponent.new do |l|
             - if @dates_properties.any?
               - @dates_properties.each do |key, v|
-                - l.row do
+                - l.with_row do
                   = render FieldContainerComponent.new(label: t("projects.#{key}")) do
                     = render DateTimeFieldComponent.new(value: v)
             - else
-              - l.row do
+              - l.with_row do
                 %em.text-muted= t('projects.no_dates')

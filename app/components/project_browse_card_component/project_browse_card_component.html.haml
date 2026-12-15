@@ -6,7 +6,7 @@
           = link_to project_link, class: 'browse-ontology-title text-decoration-none', data: {'turbo': 'false'} do
             .d-flex.align-items-center
               - if project.logo.present?
-                = image_tag project.logo, class: 'mr-2 project-browse-logo'
+                = image_tag project.logo, class: 'me-2 project-browse-logo'
               .d-flex.flex-column
                 %span= project.acronym
                 %span.browse-desc-text.project-browse-name= project.name
@@ -31,10 +31,10 @@
             - if start_date && end_date
               = "#{start_date.strftime('%m/%Y')} - #{end_date.strftime('%m/%Y')}"
             - elsif start_date
-              %span.mr-1= t('projects.start_date')
+              %span.me-1= t('projects.start_date')
               %span.browse-uploaded-date= start_date.strftime('%m/%Y')
             - elsif end_date
-              %span.mr-1= t('projects.end_date')
+              %span.me-1= t('projects.end_date')
               %span.browse-uploaded-date= end_date.strftime('%m/%Y')
 
       - if project.grant_number.present?
