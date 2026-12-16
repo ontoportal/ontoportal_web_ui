@@ -25,7 +25,13 @@ Rails.application.routes.draw do
   resources :agents, constraints: { id: /.+/ }
   post 'agents/:id', to: 'agents#update', constraints: { id: /.+/ }
 
-  resources :projects, constraints: { id: /[^\/]+/ }
+  get 'projects/search_external', to: 'projects#search_external_projects'
+  resources :projects, constraints: { id: /[^\/]+/ } do
+    collection do
+      get :projects_filter
+    end
+  end
+  get '/ajax/projects' => 'projects#ajax_projects'
 
   resources :users, path: :accounts, constraints: { id: /[\d\w\.\@\-\%\+ ]+/ }
 

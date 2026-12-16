@@ -1,11 +1,16 @@
 import {Controller} from "@hotwired/stimulus";
+import { UseModal } from "../../../javascript/mixins/useModal"
 
 export default class extends Controller {
     static targets = ['pageItem','pageContent' ,'backBtn', 'nextBtn', 'finishBtn']
+    static values = { confirmModal: String }
+
     connect() {
         this.pagesItems = this.pageItemTargets
         this.buttons = [this.backBtnTarget, this.nextBtnTarget, this.finishBtnTarget]
         this.currentForm = 1
+        this.modal = new UseModal()
+        this.showForm()
     }
 
     navigateBack(){
@@ -42,6 +47,7 @@ export default class extends Controller {
 
         }
 
+        this.element.dispatchEvent(new CustomEvent('progress-pages:page-shown', { bubbles: true, detail: { page: targetForm } }))
     }
     updateProgressBar(targetForm) {
         const progressItemsDOM = document.querySelectorAll(".progress-item > div");
@@ -83,5 +89,11 @@ export default class extends Controller {
             const shouldShowBtn = btnIds.includes(btn);
             targetBtnDOM.classList.toggle("hide", !shouldShowBtn);
         });
+    }
+
+    showModal(event) {
+        event.preventDefault()
+        const modalElement = this.confirmModalValue && document.querySelector(this.confirmModalValue)
+        if (modalElement) this.modal.showModal(modalElement)
     }
 }

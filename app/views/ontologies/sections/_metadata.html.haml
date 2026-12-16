@@ -50,8 +50,9 @@
         = horizontal_list_container(values) do |v|
           = render LinkFieldComponent.new(value: v, raw: true)
       = properties_dropdown('projects_section',t("ontologies.sections.projects_and_usage_information"),t("ontologies.sections.info_tooltip_projects"), nil) do |c|
-        - c.with_row do
-          = projects_field(@projects)
+        - if projects_enabled?
+          - c.with_row do
+            = projects_field(@projects)
         - properties_list_component(c, @projects_properties)
       :javascript
         var projectsUrl = document.location.hash

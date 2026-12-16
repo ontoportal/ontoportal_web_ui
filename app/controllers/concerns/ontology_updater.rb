@@ -8,13 +8,65 @@ module OntologyUpdater
     return nil if @ontology.nil?
 
     new_values = ontology_params
+    project_messages = { success: [], warning: [] }
+    if params[:ontology].key?(:projects)
+      project_messages = handle_project_updates(new_values[:projects])
+      new_values = new_values.except(:projects)
+    end
+
     new_values.each do |key, values|
       @ontology.send("#{key}=", values)
     rescue StandardError
       next
     end
-    [@ontology, @ontology.update(values: new_values, cache_refresh_all: false)]
+    result = new_values.empty? || @ontology.update(values: new_values, cache_refresh_all: false)
+    [@ontology, result, project_messages]
   end
+
+  private
+
+  def handle_project_updates(new_project_acronyms)
+    return { success: [], warning: [] } unless @ontology
+
+    new_acronyms = Array(new_project_acronyms).reject(&:blank?).map { |p| p.to_s.split('/').last }
+    old_acronyms = load_ontology_projects(@ontology).map { |uri| uri.split('/').last }
+
+    warnings = (new_acronyms - old_acronyms).filter_map { |acronym| update_ontology_project(acronym, :add) }
+    warnings += (old_acronyms - new_acronyms).filter_map { |acronym| update_ontology_project(acronym, :remove) }
+
+    { success: [], warning: warnings }
+  end
+
+  # The API lets the ontology administrators add or remove their ontology in any project, returns a warning if it failed
+  def update_ontology_project(project_acronym, action)
+    path = "/ontologies/#{@ontology.acronym}/projects/#{CGI.escape(project_acronym)}"
+    response = action == :add ? LinkedData::Client::HTTP.put(path, {}) : LinkedData::Client::HTTP.delete(path)
+    return nil unless response_error?(response)
+
+    reason = error_messages(response_errors(response)).join(', ')
+    t("submissions.project_updates.#{action}_failed", project: project_acronym, reason: reason)
+  rescue StandardError => e
+    t("submissions.project_updates.#{action}_failed", project: project_acronym, reason: e.message)
+  end
+
+  # API errors come as nested hashes or structs depending on the client call, keep only the messages
+  def error_messages(errors)
+    case errors
+    when Hash then errors.values.flat_map { |e| error_messages(e) }
+    when OpenStruct then error_messages(errors.to_h)
+    when Array then errors.flat_map { |e| error_messages(e) }
+    else [errors.to_s]
+    end
+  end
+
+  def load_ontology_projects(ontology)
+    full_ontology = LinkedData::Client::Models::Ontology.find_by_acronym(ontology.acronym, include: 'projects').first
+    Array(full_ontology&.projects).compact.select { |p| p.is_a?(String) }
+  rescue
+    []
+  end
+
+  public
 
   def ontology_from_params
     ontology = LinkedData::Client::Models::Ontology.new(values: ontology_params)
@@ -26,12 +78,13 @@ module OntologyUpdater
     return {} unless params[:ontology]
 
     p = params.require(:ontology).permit(:name, :acronym, { administeredBy: [] }, :viewingRestriction, { acl: [] },
-                                         { hasDomain: [] }, :viewOf, :isView, :subscribe_notifications, { group: [] }, { sampleQueries: [] })
+                                         { hasDomain: [] }, :viewOf, :isView, :subscribe_notifications, { group: [] }, { sampleQueries: [] }, { projects: [] })
 
     p[:administeredBy].reject!(&:blank?) if p[:administeredBy]
     # p[:acl].reject!(&:blank?)
     p[:hasDomain].reject!(&:blank?) if p[:hasDomain]
     p[:group].reject!(&:blank?) if p[:group]
+    p[:projects].reject!(&:blank?) if p[:projects]
     p[:viewOf] = '' if p.key?(:viewOf) && !p.key?(:isView)
     p.to_h
   end

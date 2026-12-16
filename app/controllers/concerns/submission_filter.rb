@@ -54,7 +54,9 @@ module SubmissionFilter
                formality_level: request_params[:hasFormalityLevel],
                is_of_type: request_params[:isOfType],
                groups: request_params[:group], categories: request_params[:hasDomain],
-               formats: request_params[:hasOntologyLanguage] }
+               formats: request_params[:hasOntologyLanguage],
+               projects: request_params[:projects]
+              }
 
     submissions = filter_submissions(@ontologies, **params)
 
@@ -90,7 +92,7 @@ module SubmissionFilter
   end
 
 
-  def filter_submissions(ontologies, query:, retired:, show_views:, private_only:, public_only: false, user_ontologies_only: false, languages:, page_size:, formality_level:, is_of_type:, groups:, categories:, formats:, user: false)
+  def filter_submissions(ontologies, query:, retired:, show_views:, private_only:, public_only: false, user_ontologies_only: false, languages:, page_size:, formality_level:, is_of_type:, groups:, categories:, formats:, projects: nil, user: false)
     if user
       # Getting only the submission of the logged in user
       submissions = LinkedData::Client::Models::OntologySubmission.all(acronym: ontologies.map { |o| o[:acronym] }.join('|'), include: BROWSE_ATTRIBUTES.join(','), include_status: "ANY", also_include_views: true, display_links: false, display_context: false)    
@@ -118,6 +120,12 @@ module SubmissionFilter
       out &&= (s[:ontology].viewOf.blank? || (show_views && !s[:ontology].viewOf.blank?))
 
       out &&= (query.blank? || [s[:description], s[:ontology].name, s[:ontology].acronym].any? { |x| (x || '').downcase.include?(query.downcase) })
+
+      if projects.present?
+        project_acronyms = projects.split(',').map(&:strip)
+        ontology_projects = Array(s[:ontology].projects).map { |p| helpers.link_last_part(p) }
+        out = out && (ontology_projects & project_acronyms).any?
+      end
 
       if out
         s[:rank] = 0
@@ -191,6 +199,7 @@ module SubmissionFilter
     filters_values_map = {
       categories: :hasDomain,
       groups: :group,
+      projects: :projects,
       naturalLanguage: :naturalLanguage,
       isOfType: :isOfType,
       format: :hasOntologyLanguage,
@@ -347,8 +356,8 @@ module SubmissionFilter
       [t("submissions.filter.sort_by_fair_score"), 'fair'],
       [t("submissions.filter.sort_by_popularity"), 'visits'],
       [t("submissions.filter.sort_by_notes"), 'notes'],
-      [t("submissions.filter.sort_by_projects"), 'projects'],
-    ]
+      ([t("submissions.filter.sort_by_projects"), 'projects'] if helpers.projects_enabled?)
+    ].compact
 
     init_filters(params)
     # @missingStatus = [
@@ -362,14 +371,16 @@ module SubmissionFilter
     #   {'id' => 'DIFF', 'name' => 'DIFF', 'acronym' => 'DIFF'}
     # ]
 
+    projects = helpers.projects_enabled? ? LinkedData::Client::Models::Project.all(display_links: false, display_context: false) : nil
     {
       categories: object_filter(categories, :categories),
       groups: object_filter(groups, :groups),
+      projects: (object_filter(projects, :projects, 'acronym') if projects),
       naturalLanguage: object_filter(@languages, :naturalLanguage, "value"),
       hasFormalityLevel: object_filter(@formalityLevel, :hasFormalityLevel),
       isOfType: object_filter(@isOfType, :isOfType, "value"),
       # missingStatus: object_filter(@missingStatus, :missingStatus)
-    }
+    }.compact
   end
 
   def check_id(name_value, objects, name_key)

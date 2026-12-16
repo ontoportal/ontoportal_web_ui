@@ -1,4 +1,4 @@
-%div.w-100{'data-controller': 'progress-pages'}
+%div.w-100{'data-controller': 'progress-pages', 'data-progress-pages-confirm-modal-value': @confirm_modal}
   %div
     .d-flex.justify-content-center.flex-column
       .progress-pages-container
@@ -26,7 +26,7 @@
         =  render Buttons::RegularButtonComponent.new(id: 'progress-pages-next-button', value: t('components.next'), size: 'slim', state: 'regular') do |btn|
           - btn.with_icon_right do
             = inline_svg "arrow-right.svg"
-      .progress-pages-next-button.hide{ 'data-progress-pages-target': 'finishBtn'}
-        =  render Buttons::RegularButtonComponent.new(id: 'progress-pages-finish-button', value: t('components.finish'), size: 'slim', type: 'submit') do |btn|
+      .progress-pages-next-button.hide{'data-action': ("click->progress-pages#showModal" if @confirm_modal), 'data-progress-pages-target': 'finishBtn'}
+        =  render Buttons::RegularButtonComponent.new(id: 'progress-pages-finish-button', value: t('components.finish'), size: 'slim', **finish_button_options) do |btn|
           - btn.with_icon_right do
             = inline_svg "icons/white-check.svg"

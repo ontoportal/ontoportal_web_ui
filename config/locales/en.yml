@@ -466,6 +466,7 @@ en:
   concepts:
     cancel: Cancel
     close: Close
+    confirm: Confirm
     date_sorted_list_error: Classes or concepts do not provide <strong>creation</strong>
       (dc:created) or <strong>modification</strong> (dc:modified) dates.
     details: Details
@@ -1338,7 +1339,6 @@ en:
     contact_support: Contact support
     contact_support_at: 'If you have any questions or problems, please email the %{site}
       support team at:'
-    create_new_project: Create new project
     create_new_view: Create new view
     create_new_view_submission: Create new view submission
     created_by: 'Created by:'
@@ -1600,6 +1600,7 @@ en:
     view_license: View license
     views: Views
     your_ontology: your ontology
+    add_new_project: "Add a project"
   ontologies_metadata_curator:
     alert_success_submissions: Submissions were successfully updated
     apply_the_change_for_all: Apply the change for all
@@ -1692,56 +1693,165 @@ en:
     web_user_interface: BioPortal Web User Interface (including ontology visualization,
       widgets, and Annotator UI)
   projects:
+    api_errors:
+      capital_letters: The acronym must be all capital letters
+      existence: '%{field} is required'
+      http_url: '%{field} must be an http or https URL'
+      invalid_date_range: The end date must be after the start date
+      length: The acronym must be sixteen characters or less
+      special_characters: The acronym must only contain letters, numbers, hyphens and underscores
+      start_with_letter: The acronym must start with a letter
+      uri: '%{field} must be a valid URL'
+    call_annotator: "Annotate"
+    contact: Contacts
     contacts: Contacts
+    copy_grant_number: Copy grant number
+    create:
+      error: "There was a problem creating the project"
+      success: "Project created successfully"
     create_new_project: Create new project
     created: Created
     creator: User
+    dates: Dates
     delete_admin_only: Delete (admin only)
     delete_confirm: Are you sure?
     description: Description
+    details: "Project details"
     edit:
+      title: Edit project %{name}
+      editing_project: Edit project
       cancel: Cancel
-      editing_project: Editing project
-      title: Editing Project %{name}
-      update_project: Update Project
+      not_authorized: You are not authorized to edit this project.
     edit_text: Edit
+    end_date: End date
     error_delete_project: 'Project delete failed: %{errors}'
     error_unique_acronym: Project with acronym %{acronym} already exists.  Please
       enter a unique acronym.
+    error_update_project: 'Project update failed: %{message}'
+    filter:
+      all_funders: "All funders"
+      categories: "Categories"
+      funder: "Funder"
+      not_funded: "Not funded"
+      show_active_only: "Show active projects only"
+      show_funded_only: "Show funded projects only"
+    filters: "Filters"
     form:
-      acronym: 'Acronym: *'
+      acronym: "Acronym"
+      acronym_validation:
       administrators: 'Administrators: *'
-      description: Description:*
+      contact: "Contact"
+      date_range_error: "End date must be after start date"
+      description: "Description"
+      end_date: "End date"
+      error-submission-message: "Please fill all required fields before submitting"
       errors_on_form: Errors On Form
       example: 'Example:'
+      field_required: "%{field} is required"
+      funder: "Funder"
+      grant_number: "Grant number"
       home_page: 'Homepage: *'
+      homepage: "Homepage"
+      keywords: "Keywords"
+      logo_url: "Logo URL"
       name: 'Name: *'
+      ontologies: "Ontologies"
+      organization: "Coordinator"
+      organization_tooltip: "This is the project’s organization coordinator."
       select_administrators: Select administrators
-      select_ontologies: Select ontologies used
-    home_page: Home page
+      select_ontologies: Select used ontologies 
+      selection_required: "At least one %{field} must be selected"
+      start_date: "Start date"
+      summary_confirmation: "Please review your project details before submitting."
+      summary_title: "Project summary"
+      title: "Title"
+    funder: Funder
+    funding_search:
+      datasets: "Dataset"
+      description: "Search for your project's funding source."
+      search_button: "Search"
+      source: "Funding source"
+      title: "Funding Source"
+    grant_id: Grant ID
+    grant_number: Grant number
+    home_page: Homepage
     index:
       intro: Browse a selection of projects that use %{site} ontologies
     institutions: Institutions
+    keywords: Keywords
     new:
-      create_project: Create project
       new_project: New project
       title: Add a project
+    no_dates: No dates
+    no_description: No description
+    no_details: No details
+    no_ontologies_associated: No ontologies associated with this project
+    no_people_organizations: No people or organizations
+    not_available: "Projects are not available on this portal"
+    not_funded: Non funded
     ontologies: Ontologies
+    organization: Coordinator
+    page_description: "Browse, filter, and discover projects that use or contribute to ontologies in %{portal}."
+    persons_and_organizations: Persons and organizations
     project_not_found: 'Project not found: %{id}'
+    project_search:
+      anr_title: "ANR project Search"
+      api_error: "Error connecting to the search service"
+      cordis_title: "CORDIS project Search"
+      enter_valid_id: "Please enter a valid project ID"
+      enter_valid_term: "Please enter at least 3 characters"
+      id_placeholder: "Enter project ID"
+      invalid_id: "Please enter a valid project ID"
+      no_results: "No results found"
+      project_id: "Project ID"
+      request_failed: "The search request failed"
+      results: "Search results"
+      search_by_id: "Search by ID"
+      search_by_term: "Search by acronym"
+      short_term: "Please enter a search term with at least 3 characters"
+      term_placeholder: "Enter acronym"
     project_successfully_created: Project successfully created
     project_successfully_deleted: Project successfully deleted
     project_successfully_updated: Project successfully updated
+    project_type_selection:
+      description: "Select the type of project you want to create."
+      funded: "Funded project"
+      not_funded: "Non-funded project"
+      select_type: "Select project type"
+      title: "Project type"
+    search:
+      error_occurred: "An error occurred"
+      found_projects:
+        one: "Found 1 project"
+        other: "Found %{count} projects"
+      invalid_request: "Invalid search: %{reason}"
+      missing_parameters: "Missing required parameters"
+      no_projects_found: "No projects found"
+      no_projects_found_criteria: "No projects found matching search criteria"
+    search_projects: Search by name, acronym or coordinator
+    selector_placeholder: Search a project ...
     self: Projects
     show:
       contacts: 'Contacts:'
       description: 'Description:'
       edit_project: Edit Project
-      home_page: 'Home Page:'
+      home_page: "Homepage:"
       institution: 'Institution:'
       no_ontologies_associated: No ontologies are currently associated with this project
-      ontologies_used: Ontologies Used
+      ontologies_used: Used ontologies 
       title: Project %{name}
-    title: Projects list
+    showing_projects_count:
+      one: "Showing 1 project"
+      other: "Showing %{count} projects"
+      zero: "No projects found"
+    sort:
+      acronym: "Sort by acronym" 
+      end_date: "Sort by end date"
+      name: "Sort by name"
+      ontologies: "Sort by number of ontologies"
+      start_date: "Sort by start date"
+    start_date: Start date
+    title: Projects
     view_projects_help: View projects help
   properties:
     definitions: Definitions
@@ -1934,6 +2044,7 @@ en:
     status: 'Status'
     valid: 'Valid date'
     hasOntologyLanguage: 'Representation language'
+    projects: Projects
   submissions:
     vowl: "Visualise the ontology (WebVOWL)"
     actions: Actions
@@ -1960,6 +2071,9 @@ en:
     id: ID
     modified: Modified
     no_submissions_for_ontology: 'No submissions for ontology: %{ontology}'
+    project_updates:
+      add_failed: 'The ontology could not be added to the project %{project}: %{reason}'
+      remove_failed: 'The ontology could not be removed from the project %{project}: %{reason}'
     save_button: Save
     submission: Submission
     submission_updated_successfully: Submission updated successfully

@@ -246,7 +246,8 @@ module SubmissionsHelper
       [t('submission_inputs.groups'), :group],
       [t('submission_inputs.categories'), :hasDomain],
       [t('submission_inputs.administrators'), :administeredBy],
-      [t('submission_inputs.sample_queries'), :sampleQueries]
+      [t('submission_inputs.sample_queries'), :sampleQueries],
+      [t('submission_inputs.projects'), :projects]
     ]
   end
 
@@ -290,6 +291,12 @@ module SubmissionsHelper
 
     if selected_attribute?('acronym')
       output += ontology_acronym_input(update: true)
+    end
+
+    if selected_attribute?('projects') && projects_enabled?
+      output += attribute_form_group_container('projects') do
+        ontology_projects_input
+      end
     end
 
     if selected_attribute?('name')

@@ -478,6 +478,7 @@ fr:
   concepts:
     cancel: Annuler
     close: Fermer
+    confirm: Confirmer
     date_sorted_list_error: Les classes ou concepts ne fournissent pas de dates de
       <strong>création</strong> (dc:created) ou de <strong>modification</strong> (cd:modified).
     details: Détails
@@ -1371,7 +1372,6 @@ fr:
     contact_support: Contacter le support
     contact_support_at: 'Si vous avez des questions ou des problèmes, veuillez envoyer
       un email à l''équipe de support de %{site} à :'
-    create_new_project: Créer un nouveau projet
     create_new_view: Créer une nouvelle vue
     create_new_view_submission: Créer une nouvelle soumission d'une vue
     created_by: 'Créé par :'
@@ -1647,6 +1647,7 @@ fr:
     view_license: Voir la licence
     views: Vues
     your_ontology: votre ontologie
+    add_new_project: "Ajouter un projet"
   ontologies_metadata_curator:
     alert_success_submissions: Les soumissions ont été mises à jour
     apply_the_change_for_all: Appliquer le changement pour tous
@@ -1741,45 +1742,147 @@ fr:
     web_user_interface: Interface utilisateur web de BioPortal (incluant la visualisation
       d'ontologies, widgets et UI d'Annotateur)
   projects:
+    api_errors:
+      capital_letters: L'acronyme doit être entièrement en majuscules
+      existence: '%{field} est requis'
+      http_url: '%{field} doit être une URL http ou https'
+      invalid_date_range: La date de fin doit être postérieure à la date de début
+      length: L'acronyme ne doit pas dépasser seize caractères
+      special_characters: L'acronyme ne doit contenir que des lettres, des chiffres, des tirets et des tirets bas
+      start_with_letter: L'acronyme doit commencer par une lettre
+      uri: '%{field} doit être une URL valide'
+    call_annotator: "Annoter"
+    contact: Contacts
     contacts: Contacts
+    copy_grant_number: Copier le grant number
+    create:
+      error: "Un problème est survenu lors de la création du projet"
+      success: "Projet créé avec succès"
     create_new_project: Créer un nouveau projet
     created: Créé
     creator: Utilisateur
+    dates: Dates
     delete_admin_only: Supprimer (administrateur seulement)
     delete_confirm: Êtes-vous sûr ?
     description: Description
+    details: "Détails du projet"
     edit:
+      title: Éditer le projet %{name}
+      editing_project: Éditer le projet
       cancel: Annuler
-      editing_project: Édition du projet
-      title: Édition du projet %{name}
-      update_project: Mettre à jour le Projet
+      not_authorized: Vous n'êtes pas autorisé à modifier ce projet.
     edit_text: Éditer
+    end_date: Date de fin
     error_delete_project: 'Échec de la suppression du projet : %{errors}'
     error_unique_acronym: Le projet avec l'acronyme %{acronym} existe déjà. Veuillez
       entrer un acronyme différent.
+    error_update_project: 'Échec de la mise à jour du projet : %{message}'
+    filter:
+      all_funders: "Tous les financeurs"
+      categories: "Catégories"
+      funder: "Financeur"
+      not_funded: "Non financés"
+      show_active_only: "Afficher uniquement les projets actifs"
+      show_funded_only: "Afficher uniquement les projets financés"
+    filters: "Filtres"
     form:
-      acronym: 'Acronyme : *'
+      acronym: "Acronyme"
+      acronym_validation:
       administrators: 'Administrateurs : *'
-      description: Description :*
+      contact: "Contact"
+      coordinator: "Coordinateur"
+      date_range_error: "La date de fin doit être postérieure à la date de début"
+      description: "Description"
+      end_date: "Date de fin"
+      error-submission-message: "Veuillez remplir tous les champs obligatoires avant de soumettre"
       errors_on_form: Erreurs dans le formulaire
       example: 'Exemple :'
+      field_required: "%{field} est requis"
+      funder: "Financeur"
+      funding_details: "Détails du financement"
+      funding_program: "Programme de financement"
+      grant_number: "Grant number"
       home_page: 'Page d''accueil : *'
+      homepage: "Homepage"
+      institution: "Institution"
+      keywords: "Mots-clés"
+      logo_url: "URL du logo"
       name: 'Nom : *'
+      ontologies: "Ontologies"
+      organization: "Coordinateur"
+      organization_tooltip: "C'est l'organisation coordinatrice du projet."
       select_administrators: Sélectionner les administrateurs
       select_ontologies: Sélectionner les ontologies utilisées
+      selection_required: "Au moins un %{field} doit être sélectionné"
+      start_date: "Date de début"
+      summary_confirmation: "Veuillez vérifier les détails de votre projet avant de soumettre."
+      summary_title: "Résumé du projet"
+      title: "Titre"
+    funder: Financeur
+    funding_search:
+      datasets: "Jeu de données"
+      description: "Recherchez la source de financement de votre projet."
+      search_button: "Rechercher"
+      source: "Source de financement"
+      title: "Source de financement"
+    grant_id: Grant ID
+    grant_number: Grant number
     home_page: Page d'accueil
     index:
       intro: Parcourez une sélection de projets utilisant les ontologies de %{site}
     institutions: Institutions
+    keywords: Mots-clés
     new:
-      create_project: Créer le un nouveau Projet projet
       new_project: Nouveau projet
       title: Ajouter un projet
+    no_dates: Aucune date
+    no_description: Aucune description
+    no_details: Aucun détail
+    no_ontologies_associated: Aucune ontologie associée à ce projet
+    no_people_organizations: Aucune personne ni organisation
+    not_available: "Les projets ne sont pas disponibles sur ce portail"
+    not_funded: Non financé
     ontologies: Ontologies
+    organization: Coordinateur
+    page_description: "Parcourez, filtrez et découvrez des projets qui utilisent ou contribuent aux ontologies dans %{portal}."
+    persons_and_organizations: Personnes et organisations
     project_not_found: 'Projet non trouvé : %{id}'
+    project_search:
+      anr_title: "Recherche de projet ANR"
+      api_error: "Erreur de connexion au service de recherche"
+      cordis_title: "Recherche de projet CORDIS"
+      enter_valid_id: "Veuillez entrer un ID de projet valide"
+      enter_valid_term: "Veuillez entrer au moins 3 caractères"
+      id_placeholder: "Entrez l'ID du projet"
+      invalid_id: "Veuillez saisir un identifiant de projet valide"
+      no_results: "Aucun résultat trouvé"
+      project_id: "ID du Projet"
+      request_failed: "La recherche a échoué"
+      results: "Résultats de recherche"
+      search_by_id: "Rechercher par ID"
+      search_by_term: "Rechercher par acronyme"
+      short_term: "Veuillez saisir un terme de recherche d’au moins 3 caractères"
+      term_placeholder: "Entrez l'acronyme"
     project_successfully_created: Projet créé
     project_successfully_deleted: Projet supprimé
     project_successfully_updated: Projet mis à jour
+    project_type_selection:
+      description: "Sélectionnez le type de projet que vous souhaitez créer."
+      funded: "Projet financé"
+      not_funded: "Projet non financé"
+      select_type: "Sélectionner le type de projet"
+      title: "Type de projet"
+    search:
+      error_occurred: "Une erreur s'est produite"
+      found_projects:
+        one: "1 projet trouvé"
+        other: "%{count} projets trouvés"
+      invalid_request: "Recherche invalide : %{reason}"
+      missing_parameters: "Paramètres requis manquants"
+      no_projects_found: "Aucun projet trouvé"
+      no_projects_found_criteria: "Aucun projet trouvé correspondant aux critères de recherche"
+    search_projects: Rechercher par nom, acronyme ou organisation
+    selector_placeholder: Rechercher un projet ...
     self: Projets
     show:
       contacts: 'Contacts :'
@@ -1791,7 +1894,18 @@ fr:
         projet
       ontologies_used: Ontologies utilisées
       title: Projet %{name}
-    title: Liste des projets
+    showing_projects_count:
+      one: "Affichage d'un projet"
+      other: "Affichage de %{count} projets"
+      zero: "Aucun projet trouvé"
+    sort:
+      acronym: "Trier par acronyme" 
+      end_date: "Trier par date de fin"
+      name: "Trier par nom"
+      ontologies: "Trier par nombre d'ontologies"
+      start_date: "Trier par date de début"
+    start_date: Date de début
+    title: Projets
     view_projects_help: Voir l'aide des projets
   properties:
     definitions: Définitions
@@ -1984,6 +2098,7 @@ fr:
     subjects_notice: "Les 'Subjets' doivent être sélectionnés dans l'ensemble d'ontologies suivant: %{ontologies}. Si vous souhaitez ajouter un autre mot-clé ou terme de vocabulaire, utilisez la propriété 'Mots-clés'."
     attributes:
       description: Description
+    projects: Projets
   submissions:
     vowl: "Visualiser l'ontologie (WebVOWL)"
     actions: Actions
@@ -2010,6 +2125,9 @@ fr:
     id: ID
     modified: Modifié
     no_submissions_for_ontology: 'Aucune soumission pour l''ontologie : %{ontology}'
+    project_updates:
+      add_failed: "L'ontologie n'a pas pu être ajoutée au projet %{project} : %{reason}"
+      remove_failed: "L'ontologie n'a pas pu être retirée du projet %{project} : %{reason}"
     save_button: Sauvegarder
     submission: Soumission
     submission_updated_successfully: Soumission mise à jour

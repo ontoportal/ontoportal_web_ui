@@ -1,0 +1,63 @@
+= hidden_field_tag "project[source]", @project&.source || "", id: "project_source", data: { "project-creation-target": "source" }
+= hidden_field_tag "project[project_type]", "", data: { "project-creation-target": "projectType" }
+.upload-ontology-input-field-container{"data-project-creation-target" => "name"}
+  = render Input::TextInputComponent.new(label: label_required(t("projects.form.title")), name: "project[name]", value: @project&.name)
+.upload-ontology-input-field-container{"data-project-creation-target" => "acronym"}
+  = render Input::TextInputComponent.new(label: label_required(t("projects.form.acronym")), name: "project[acronym]", value: @project&.acronym, disabled: @edit_mode)
+.upload-ontology-input-field-container{"data-project-creation-target" => "description"}
+  = render Input::TextAreaComponent.new(label: label_required(t("projects.form.description")), name: "project[description]", value: @project&.description, rows: 4, resize: true)
+.row
+  .col-md-6
+    .upload-ontology-input-field-container{"data-project-creation-target" => "startDate"}
+      - start_date = @project&.start_date&.to_s&.split('T')&.first
+      = render Input::DateComponent.new(label: t("projects.form.start_date"), name: "project[start_date]", value: start_date)
+  .col-md-6
+    .upload-ontology-input-field-container{"data-project-creation-target" => "endDate"}
+      - end_date = @project&.end_date&.to_s&.split('T')&.first
+      = render Input::DateComponent.new(label: t("projects.form.end_date"), name: "project[end_date]", value: end_date)
+
+.upload-ontology-input-field-container.organization-project-input-field{"data-project-creation-target" => "organization"}
+  - random_id = rand(100_000..999_999).to_s
+  = render Input::InputFieldComponent.new(name: '', label: t("projects.form.organization"), error_message: nil) do
+    = render TurboFrameComponent.new(id: "project_organization_#{random_id}") do
+      - if @project&.organization.present?
+        = render partial: 'agents/agent_show', locals: {agent_id: random_id,agent: @project.organization,name_prefix: 'project[organization]',parent_id: "project_organization",editable: true,edit_on_modal: false,deletable: true             }
+      - else
+        = render AgentSearchInputComponent.new(id: random_id,agent_type: 'organization',parent_id: "project_organization",edit_on_modal: false,name_prefix: 'project[organization]',deletable: true            )
+
+.contact-project-input-field
+  = render NestedAgentSearchInputComponent.new(label: t("projects.form.contact"), agents: Array(@project&.contact).compact, agent_type: 'person', name_prefix: 'project[contacts_attributes]', show_affiliations: true, editable: true, edit_on_modal: false, parent_id: "project_contact", create_new_agent_action: true)
+
+.upload-ontology-input-field-container{"data-project-creation-target" => "homePage"}
+  = render Input::UrlComponent.new(label: label_required(t("projects.form.homepage")), name: "project[homePage]", value: @project&.homePage)
+.upload-ontology-input-field-container{"data-project-creation-target" => "keywords"}
+  %label.text-input-label{for: "select_project_keywords"}
+    = label_required(t("projects.form.keywords"))
+  - keywords_array = @project&.keywords.is_a?(Array) ? @project.keywords : (@project&.keywords.to_s.split(',').map(&:strip) rescue [])
+  = render SelectInputComponent.new(id: "project_keywords", name: "project[keywords][]", values: keywords_array, selected: keywords_array, multiple: true, open_to_add_values: true)
+.upload-ontology-input-field-container.logo-url-container{data: { action: "input->project-creation#updateLogoPreview" }}
+  = render Input::UrlComponent.new(label: t("projects.form.logo_url"), name: "project[logo]", value: @project&.logo)
+  .logo-preview.mt-2
+    - has_logo = @project&.logo.present?
+    .logo-preview-placeholder{"data-project-creation-target" => "logoPlaceholder", class: has_logo ? "d-none" : ""}
+    %img.img-thumbnail{"data-project-creation-target" => "logoPreview", src: @project&.logo, class: has_logo ? "" : "d-none"}
+
+-# a non funded project has no grant to show when it is edited
+.row.mt-4.funding-related-field{class: ('d-none' if @edit_mode && @project&.projectType == 'NonFundedProject'), "data-project-creation-target" => "fundingFields"}
+  .col-md-6
+    .upload-ontology-input-field-container{"data-project-creation-target" => "grantNumber"}
+      = render Input::TextInputComponent.new(label: t("projects.form.grant_number"), name: "project[grant_number]", value: @project&.grant_number, disabled: @edit_mode)
+  - unless @edit_mode
+    .col-md-6
+      .upload-ontology-input-field-container{"data-project-creation-target" => "funder"}
+        - funder = @project&.funder
+        = hidden_field_tag "project[funders_attributes][0][id]", (funder.respond_to?(:id) ? funder.id : funder) || "", id: "project_funders_attributes_0_id"
+        = render Input::TextInputComponent.new(label: t("projects.form.funder"), name: "project_funder_display", value: funder.respond_to?(:name) ? funder.name : nil)
+
+.upload-ontology-input-field-container.mt-3
+  %label.text-input-label
+    = t("projects.form.ontologies")
+    %span.text-danger *
+  .field.w-100
+    -# the options are acronyms, the project keeps ontology URIs (or acronyms when the form is shown again after an error)
+    = ontologies_selector(id: 'project_ontologies', name: 'project[ontologyUsed][]', selected: Array(@project&.ontologyUsed).map { |id| id.to_s.split('/').last }, ontologies: onts_for_select(include_views: true))

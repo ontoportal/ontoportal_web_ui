@@ -19,7 +19,8 @@ Flipper::UI.configure do |config|
     {
       "SPARQL" => "Enables the SPARQL endpoint feature. Requires SPARQL_ENDPOINT_URL environment variable to be configured.",
       "FOOPS" => "Enables the FOOPS! FAIRness assessment on the ontology summary page. Shows the report stored by the API; hidden when none exists.",
-      "ENTITY_GRAPH" => "Adds a Graph tab to the class page: the is-a ancestors and relationships of the selected class. Off by default; each graph costs dozens of API calls on a cache miss."
+      "ENTITY_GRAPH" => "Adds a Graph tab to the class page: the is-a ancestors and relationships of the selected class. Off by default; each graph costs dozens of API calls on a cache miss.",
+      "Projects" => "Enables the projects pages and the links between projects and ontologies."
     }
   end
 

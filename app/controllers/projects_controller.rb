@@ -1,169 +1,167 @@
 class ProjectsController < ApplicationController
-  # GET /projects
-  # GET /projects.xml
+  include ProjectFilter
+  include ProjectUpdater
 
   layout :determine_layout
 
+  before_action :check_projects_enabled
+  before_action :redirect_to_login_unless_logged_in, only: [:new, :create, :edit, :update, :destroy]
+  before_action :load_project_and_authorize_edition, only: [:edit, :update, :destroy]
+
+  # GET /projects, the list is loaded by projects_filter
   def index
-    @projects = LinkedData::Client::Models::Project.all
-    @projects.reject! { |p| p.name.nil? }
-    @projects.sort! { |a,b| a.name.downcase <=> b.name.downcase }
-    @ontologies = LinkedData::Client::Models::Ontology.all(include_views: true)
-    @ontologies_hash = Hash[@ontologies.map {|ont| [ont.id, ont]}]
-    if request.xhr?
-      render action: "index", layout: false
-    else
-      render action: "index"
-    end
+    load_projects
+    load_project_facets
+    @search = params[:search] || ''
+    @active_only = params[:active_only] == 'true'
+    @funded_only = params[:funded_only] == 'true'
+    @sort_by = params[:sort_by] || 'name'
+    @sorts_options = projects_sort_options
   end
 
-  # GET /projects/1
-  # GET /projects/1.xml
+  def projects_filter
+    load_projects
+    render partial: 'projects_list', locals: { projects: filter_projects(@projects) }
+  end
+
   def show
-    projects = LinkedData::Client::Models::Project.find_by_acronym(params[:id])
-    if projects.nil? || projects.empty?
-      flash[:notice] = flash_error(t('projects.project_not_found', id: params[:id]))
-      redirect_to projects_path
-      return
-    end
+    @project = find_project_or_redirect
+    return unless @project
 
-    @project = projects.first
-    @ontologies_used = []
-    onts_used = @project.ontologyUsed
-    onts_used.each do |ont_used|
-      ont = LinkedData::Client::Models::Ontology.find(ont_used)
-      unless ont.nil? || ont.errors
-        @ontologies_used << Hash["name", ont.name, "acronym", ont.acronym]
-      end
-    end
-    @ontologies_used.sort_by!{ |o| o["name"].downcase }
+    @dates_properties = { start_date: @project.start_date, end_date: @project.end_date }.compact_blank
+    ontologies = (LinkedData::Client::Models::Ontology.all(include_views: true) || []).index_by(&:id)
+    @ontologies_used = Array(@project.ontologyUsed).filter_map { |id| ontologies[id] }
+                                                   .map { |ont| { 'name' => ont.name, 'acronym' => ont.acronym } }
+                                                   .sort_by { |ont| ont['name'].downcase }
   end
 
-  # GET /projects/new
-  # GET /projects/new.xml
   def new
-    if session[:user].nil?
-      redirect_to :controller => 'login', :action => 'index'
-    else
-      @project = LinkedData::Client::Models::Project.new
-      @user_select_list = LinkedData::Client::Models::User.all.map {|u| [u.username, u.id]}
-      @user_select_list.sort! {|a,b| a[1].downcase <=> b[1].downcase}
-    end
+    @project = LinkedData::Client::Models::Project.new
   end
 
-  # GET /projects/1/edit
   def edit
-    projects = LinkedData::Client::Models::Project.find_by_acronym(params[:id])
-    if projects.nil? || projects.empty?
-      flash[:notice] = flash_error(t('projects.project_not_found', id: params[:id]))
-      redirect_to projects_path
-      return
-    end
-    @project = projects.first
-    @user_select_list = LinkedData::Client::Models::User.all.map {|u| [u.username, u.id]}
-    @user_select_list.sort! {|a,b| a[1].downcase <=> b[1].downcase}
-    @usedOntologies = @project.ontologyUsed&.map{|o| o.split('/').last}
-    @ontologies = LinkedData::Client::Models::Ontology.all
   end
 
-  # POST /projects
-  # POST /projects.xml
   def create
-    if params['commit'] == 'Cancel'
-      redirect_to projects_path
-      return
-    end
+    @project = LinkedData::Client::Models::Project.new(values: project_creation_values)
+    response = @project.save
 
-    @project = LinkedData::Client::Models::Project.new(values: project_params)
-    @project_saved = @project.save
-
-    # Project successfully created.
-    if response_success?(@project_saved)
-      flash[:notice] = t('projects.project_successfully_created')
-      redirect_to project_path(@project.acronym)
-      return
-    end
-
-    # Errors creating project.
-    if @project_saved.status == 409
-      error = OpenStruct.new existence: t('projects.error_unique_acronym', acronym: params[:project][:acronym])
-      @errors = Hash[:error, OpenStruct.new(acronym: error)]
+    if response_success?(response)
+      redirect_to project_path(@project.acronym), notice: t('projects.project_successfully_created')
     else
-      @errors = response_errors(@project_saved)
+      @errors = project_errors(response)
+      render :new
     end
-
-    @project = LinkedData::Client::Models::Project.new(values: project_params)
-    @user_select_list = LinkedData::Client::Models::User.all.map {|u| [u.username, u.id]}
-    @user_select_list.sort! {|a,b| a[1].downcase <=> b[1].downcase}
-    render action: "new"
   end
 
-  # PUT /projects/1
-  # PUT /projects/1.xml
   def update
-    if params['commit'] == 'Cancel'
-      redirect_to projects_path
-      return
-    end
-    projects = LinkedData::Client::Models::Project.find_by_acronym(params[:id])
-    if projects.nil? || projects.empty?
-      flash[:notice] = flash_error(t('projects.project_not_found', id: params[:id]))
-      redirect_to projects_path
-      return
-    end
-    @project = projects.first
-    @project.update_from_params(project_params)
-    @user_select_list = LinkedData::Client::Models::User.all.map {|u| [u.username, u.id]}
-    @user_select_list.sort! {|a,b| a[1].downcase <=> b[1].downcase}
-    @usedOntologies = @project.ontologyUsed || []
-    @ontologies = LinkedData::Client::Models::Ontology.all
-    error_response = @project.update
-    if response_error?(error_response)
-      @errors = response_errors(error_response)
-      render :edit
+    values = project_update_values
+    response = @project.update(values: values)
+
+    if response_success?(response)
+      redirect_to project_path(@project.acronym), notice: t('projects.project_successfully_updated')
     else
-      flash[:notice] = t('projects.project_successfully_updated')
-      redirect_to project_path(@project.acronym)
+      @errors = project_errors(response)
+      render_edit_with(values)
+    end
+  rescue StandardError => e
+    @errors = { error: t('projects.error_update_project', message: e.message) }
+    render_edit_with(values)
+  end
+
+  def destroy
+    response = @project.delete
+
+    if response_success?(response)
+      redirect_to projects_path, notice: t('projects.project_successfully_deleted')
+    else
+      redirect_to project_path(@project.acronym), alert: t('projects.error_delete_project', errors: response_errors(response).values.join(', '))
     end
   end
 
-  # DELETE /projects/1
-  # DELETE /projects/1.xml
-  def destroy
-    projects = LinkedData::Client::Models::Project.find_by_acronym(params[:id])
-    if projects.nil? || projects.empty?
-      flash[:notice] = flash_error(t('projects.project_not_found', id: params[:id]))
-      redirect_to projects_path
-      return
-    end
-    @project = projects.first
-    error_response = @project.delete
-    if response_error?(error_response)
-      @errors = response_errors(error_response)
-      flash[:notice] = t('projects.error_delete_project', errors: @errors)
-      respond_to do |format|
-        format.html { redirect_to projects_path }
-        format.xml  { head :internal_server_error }
-      end
-    else
-      flash[:notice] = t('projects.project_successfully_deleted')
-      respond_to do |format|
-        format.html { redirect_to projects_path }
-        format.xml  { head :ok }
+  # Projects proposed by the projects input of the ontology form
+  def ajax_projects
+    query = params[:query].to_s.strip.downcase
+    projects = LinkedData::Client::Models::Project.all || []
+    if query.present?
+      projects = projects.select do |project|
+        [project.name, project.acronym, project.description].any? { |text| text.to_s.downcase.include?(query) }
       end
     end
 
+    limit = params[:limit].presence&.to_i || 20
+    render json: projects.first(limit).map { |project| { value: project.acronym, text: "#{project.name} (#{project.acronym})" } }
+  end
+
+  # Funded projects found by the API connectors (CORDIS, ANR, ...)
+  def search_external_projects
+    if params[:source].blank? || params[:term].blank?
+      return render json: external_search_response(t('projects.search.missing_parameters'))
+    end
+
+    search_type = params[:type] == 'id' ? :id : :acronym
+    body = JSON.parse(LinkedData::Client::HTTP.get("#{rest_url}/connector/projects",
+                                                    { source: params[:source], search_type => params[:term] }, raw: true))
+
+    if body.is_a?(Hash) && body['collection']
+      projects = body['collection']
+      render json: external_search_response(t('projects.search.found_projects', count: projects.size), projects)
+    elsif body.is_a?(Hash) && body['status'].to_i == 404
+      render json: external_search_response(t('projects.search.no_projects_found_criteria'))
+    elsif body.is_a?(Hash) && body['status'].to_i == 400
+      reason = Array(body['errors']).map { |error| error.is_a?(Hash) ? error['error'] : error }.compact.join(', ')
+      render json: external_search_response(t('projects.search.invalid_request', reason: reason))
+    else
+      render json: external_search_response(t('projects.search.error_occurred'))
+    end
+  rescue StandardError => e
+    Rails.logger.error("External projects search failed: #{e.message}")
+    render json: external_search_response(t('projects.search.error_occurred'))
   end
 
   private
 
-  def project_params
-    p = params.require(:project).permit(:name, :acronym, :institution, :contacts, { creator:[] }, :homePage,
-                                        :description, { ontologyUsed:[] })
-                                        
-    p[:creator]&.reject!(&:blank?)
-    p[:ontologyUsed] ||= []
-    p = p.to_h
+  def external_search_response(message, projects = [])
+    { success: projects.any?, results: projects, message: message }
+  end
+
+  # Shows the submitted values again in the form
+  def render_edit_with(values)
+    Hash(values).slice(*FORM_ATTRIBUTES).each { |attribute, value| @project.send("#{attribute}=", value) }
+    render :edit
+  end
+
+  def check_projects_enabled
+    return if helpers.projects_enabled? || current_user_admin?
+
+    redirect_to root_path, alert: t('projects.not_available')
+  end
+
+  def redirect_to_login_unless_logged_in
+    return unless session[:user].nil?
+
+    back_to = request.get? ? request.fullpath : projects_path
+    redirect_to "/login?redirect=#{CGI.escape(back_to)}"
+  end
+
+  def load_project_and_authorize_edition
+    @project = find_project_or_redirect
+    return unless @project
+
+    user = session[:user]
+    return if user.admin? || Array(@project.creator).include?(user.id)
+
+    flash[:alert] = t('projects.edit.not_authorized')
+    redirect_to project_path(@project.acronym)
+  end
+
+  def find_project_or_redirect
+    project = LinkedData::Client::Models::Project.find_by_acronym(params[:id])&.first
+    return project if project
+
+    flash[:notice] = flash_error(t('projects.project_not_found', id: params[:id]))
+    redirect_to projects_path
+    nil
   end
 
   def flash_error(msg)
@@ -172,5 +170,4 @@ class ProjectsController < ApplicationController
     html << msg
     html << '</span>'.html_safe
   end
-
 end

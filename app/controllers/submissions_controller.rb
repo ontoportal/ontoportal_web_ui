@@ -78,6 +78,7 @@ class SubmissionsController < ApplicationController
     category_attributes["usage"].delete("hasDomain")
     # The settings section of the ontology administration page edits them
     category_attributes['content'] -= settings_attributes
+    category_attributes['community'] << 'projects' if helpers.projects_enabled?
     @selected_attributes = Array(params[:properties])
     if @selected_attributes.empty?
       # No 'object description properties': the ontology administration page edits them
@@ -93,11 +94,18 @@ class SubmissionsController < ApplicationController
     acronym = params[:ontology_id] || params[:acronym]
     submission_id = params[:id]
     if params[:ontology]
-      @ontology, response = update_existent_ontology(acronym)
+      @ontology, response, project_messages = update_existent_ontology(acronym)
 
       if response.nil? || response_error?(response)
         show_new_errors(response, partial: 'submissions/form_content', id: 'test')
         return
+      else
+        if project_messages && project_messages[:warning].any?
+          all_warnings = Array(flash[:alert]) + Array(project_messages[:warning])
+          flash[:alert] = all_warnings.uniq.join(' ')
+        elsif project_messages && project_messages[:success].any?
+          project_messages[:success].each { |msg| flash[:notice] = [flash[:notice], msg].compact.join(' ') }
+        end
       end
     end
     headers = {
